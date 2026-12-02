@@ -92,6 +92,9 @@
       ::view-transition-new(*) {
         animation: none !important;
       }
+      .animate-pulse {
+        animation: none !important;
+      }
     }
     /* Tabular figures for technical data alignment */
     .tabular-nums {
@@ -148,50 +151,50 @@
 
   <!-- TOP HEADER / NAV -->
   <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
         <!-- Technical Vector Icon -->
-        <div class="w-9 h-9 rounded-lg bg-blue-600 dark:bg-blue-500 text-white flex items-center justify-center shadow-sm">
+        <div class="w-9 h-9 flex-shrink-0 rounded-lg bg-blue-600 dark:bg-blue-500 text-white flex items-center justify-center shadow-sm">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
           </svg>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
             <span class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white">APHELION</span>
             <span class="text-xs px-2 py-0.5 rounded font-mono font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">IK-2B</span>
-            <span class="text-xs px-2 py-0.5 rounded font-mono font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50 flex items-center gap-1">
+            <span class="hidden sm:flex text-xs px-2 py-0.5 rounded font-mono font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50 items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Form Submitted
             </span>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">Praktikum Internet of Things — D3 Teknik Informatika POLINES</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Praktikum Internet of Things - D3 TI POLINES</p>
         </div>
       </div>
 
       <!-- Action Utilities -->
-      <div class="flex items-center gap-2">
-        <a href="./prd.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800/70 transition-colors">
-          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-          <span>PRD v1.2</span>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="./prd.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] text-xs font-semibold rounded-lg text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800/70 transition-colors">
+          <i data-lucide="file-text" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>PRD v1.3</span>
         </a>
 
-        <a href="https://www.figma.com/design/KNT6Fqa95sPCVkk8TjrYeI/APHELION-%E2%80%94-Flutter-UI--LEWS-Dashboard-?node-id=0-1&t=OntekiVigaBswWPx-1" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
-          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-indigo-500"></i>
+        <a href="https://www.figma.com/design/KNT6Fqa95sPCVkk8TjrYeI/APHELION-%E2%80%94-Flutter-UI--LEWS-Dashboard-?node-id=0-1&t=OntekiVigaBswWPx-1" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] text-xs font-medium rounded-lg text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-indigo-500" aria-hidden="true"></i>
           <span>Figma UI</span>
         </a>
 
-        <a href="https://drive.google.com/drive/folders/1CsTYm6rdI3VoiBxaThOvDgkVbYqF9887?usp=sharing" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
-          <i data-lucide="folder-git-2" class="w-3.5 h-3.5 text-blue-500"></i>
+        <a href="https://drive.google.com/drive/folders/1CsTYm6rdI3VoiBxaThOvDgkVbYqF9887?usp=sharing" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] text-xs font-medium rounded-lg text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
+          <i data-lucide="folder-git-2" class="w-3.5 h-3.5 text-blue-500" aria-hidden="true"></i>
           <span>Drive Kode</span>
         </a>
 
-        <a href="https://youtu.be/6CwVYXepY2Q" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
-          <i data-lucide="play" class="w-3.5 h-3.5 text-red-500"></i>
+        <a href="https://youtu.be/6CwVYXepY2Q" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] text-xs font-medium rounded-lg text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
+          <i data-lucide="play" class="w-3.5 h-3.5 text-red-500" aria-hidden="true"></i>
           <span>Demo Kating</span>
         </a>
 
-        <button onclick="window.print()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
-          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+        <button onclick="window.print()" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] cursor-pointer text-xs font-medium rounded-lg text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors">
+          <i data-lucide="printer" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Cetak</span>
         </button>
 
@@ -212,26 +215,28 @@
             <span>PROYEK AKHIR SEMESTER 3</span>
             <span>•</span>
             <span>DOSEN: MR. LILIEK TRIYONO</span>
+            <span>•</span>
+            <span>UPDATE: 2 DES 2026</span>
           </div>
           <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
             Sistem Deteksi Dini Tanah Longsor Berbasis ESP32 & Flutter
           </h1>
           <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Implementasi telemetri geoteknik real-time menggunakan modul akrometri/gyro MPU-6050, Capacitive Soil Moisture v1.2, Google Firebase Realtime Database, dan Dashboard Mobile Flutter. Acuan: <em>Geoscience Frontiers</em> (Elsevier 2026, Q1).
+            Implementasi telemetri geoteknik real-time pada ESP32-D 38-Pin (+ Shield) menggunakan ADXL345 Soft-I2C (kemiringan &amp; getaran 20 Hz, MPU-6050 cadangan), Soil Moisture PCB Komparator (AO terkalibrasi 4000/1550), Custom 2-Box Enclosure, Firebase Auth + RTDB, serta aplikasi mobile Flutter <strong>TERRA</strong>. Acuan: <em>Geoscience Frontiers</em> (Elsevier 2026, Q1).
           </p>
 
           <!-- Core Tech Badges -->
           <div class="mt-4 flex flex-wrap items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
-            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">ESP32-WROOM-32</span>
-            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">MPU-6050 (I2C)</span>
-            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Soil Moisture v1.2</span>
-            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Firebase RTDB</span>
-            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Flutter 3.x</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">ESP32-D 38-Pin</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">ADXL345 (Soft-I2C)</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Soil AO (GPIO 35)</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Firebase Auth + RTDB</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Flutter TERRA + ML (697 sampel)</span>
           </div>
         </div>
 
         <!-- PROGRESS & METRICS PANEL -->
-        <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5 min-w-[280px] lg:w-80 shadow-sm">
+        <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl p-4 sm:p-5 w-full lg:w-[340px] flex-shrink-0 shadow-sm">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
             <span>PROGRESS PENGERJAAN</span>
             <span id="progressPercent" class="font-mono text-blue-600 dark:text-blue-400 font-bold tabular-nums">0%</span>
@@ -241,12 +246,12 @@
             <div id="progressBar" class="bg-blue-600 dark:bg-blue-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-2">
-            <span id="taskCompletedCount" class="font-mono tabular-nums">0/24 Subtugas</span>
-            <span class="font-mono text-amber-600 dark:text-amber-400 font-medium">Sprint 4 Sedang Berjalan</span>
+            <span id="taskCompletedCount" class="font-mono tabular-nums">0/29 Subtugas</span>
+            <span class="font-mono text-blue-600 dark:text-blue-400 font-medium">Minggu 6 Sedang Berjalan</span>
           </div>
-          <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs">
-            <span class="text-slate-500">Realisasi Keluar:</span>
-            <span class="font-mono font-semibold text-slate-900 dark:text-white">Rp 310.685 <span class="text-slate-400 font-normal">(~Rp 51,8k/org)</span></span>
+          <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs gap-2">
+            <span class="text-slate-500 whitespace-nowrap">Total Proyek (+Box):</span>
+            <span class="font-mono font-semibold text-slate-900 dark:text-white tabular-nums whitespace-nowrap">Rp 388.157 <span class="text-slate-400 font-normal">(~Rp 64,7k/org)</span></span>
           </div>
         </div>
       </div>
@@ -259,27 +264,27 @@
       <div class="flex items-center justify-between overflow-x-auto py-2.5 gap-4">
         <!-- View Switcher -->
         <nav class="flex items-center gap-1.5" id="viewControls">
-          <button onclick="switchTab('roadmap')" id="tab-roadmap" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition-colors">
+          <button onclick="switchTab('roadmap')" id="tab-roadmap" type="button" class="tab-btn cursor-pointer px-3.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition-colors">
             Roadmap 8 Minggu
           </button>
-          <button onclick="switchTab('tupoksi')" id="tab-tupoksi" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <button onclick="switchTab('tupoksi')" id="tab-tupoksi" type="button" class="tab-btn cursor-pointer px-3.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
             Tupoksi Anggota (6 PIC)
           </button>
-          <button onclick="switchTab('architecture')" id="tab-architecture" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <button onclick="switchTab('architecture')" id="tab-architecture" type="button" class="tab-btn cursor-pointer px-3.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
             Skematik Pinout
           </button>
-          <button onclick="switchTab('budget')" id="tab-budget" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <button onclick="switchTab('budget')" id="tab-budget" type="button" class="tab-btn cursor-pointer px-3.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
             Pengadaan & Budget
           </button>
-          <button onclick="switchTab('kating')" id="tab-kating" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <button onclick="switchTab('kating')" id="tab-kating" type="button" class="tab-btn cursor-pointer px-3.5 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
             Catatan Alumni
           </button>
         </nav>
 
         <!-- Member Quick Filter (Only visible on roadmap tab) -->
         <div id="memberFilterWrapper" class="flex items-center gap-1.5 flex-shrink-0 text-xs">
-          <span class="text-slate-400 text-[11px] hidden md:inline">Filter PIC:</span>
-          <select id="picFilter" onchange="filterByPic(this.value)" class="text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500">
+          <label for="picFilter" class="text-slate-400 text-[11px] hidden md:inline">Filter PIC:</label>
+          <select id="picFilter" onchange="filterByPic(this.value)" class="cursor-pointer text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500">
             <option value="all">Semua Anggota</option>
             <option value="Jizdan">Jizdan (Ketua / Firmware)</option>
             <option value="Haqqi">Haqqi (Hardware / Liaison)</option>
@@ -305,10 +310,49 @@
           <h2 class="text-lg font-bold text-slate-900 dark:text-white">Roadmap Sprint Pengerjaan (8 Minggu)</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400">Centang checklist tugas di bawah untuk update progres tim secara real-time (tersimpan otomatis).</p>
         </div>
-        <button onclick="resetTasks()" class="self-start text-[11px] text-slate-400 hover:text-red-500 transition-colors flex items-center gap-1">
-          <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Reset Checklist
+        <button onclick="resetTasks()" type="button" class="self-start cursor-pointer text-[11px] text-slate-400 hover:text-red-500 transition-colors flex items-center gap-1 py-1">
+          <i data-lucide="rotate-ccw" class="w-3 h-3" aria-hidden="true"></i> Reset Checklist
         </button>
       </div>
+
+      <!-- LOG AKTIVITAS & KEPUTUSAN TIM TERBARU -->
+      <section aria-labelledby="recentLogHeading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <h3 id="recentLogHeading" class="text-sm font-bold text-slate-900 dark:text-white">Log Diskusi & Keputusan Tim Terbaru (27 Nov - 2 Des 2026)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Sinkronisasi kalibrasi lab, akun Firebase ESP32, dataset ML, order custom 2 box Temins, dan rencana kerkom.</p>
+          </div>
+          <span class="self-start sm:self-center text-[11px] font-mono px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+            Agenda: Kerkom Kam 3 Des (Sore)
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70">
+            <div class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">27 NOV · UJI KALIBRASI</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              Uji langsung di rumah Haqqi mengunci kalibrasi Soil (<code>4000/1550</code>, batas <code>55%/78%</code>) dan getaran ADXL 20 Hz (<code>0.50g/2.00g</code>), NVS <code>'c'</code>, serta simulasi erosi Servo P19.
+            </p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70">
+            <div class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">30 NOV · AUTH & TEMINS</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              Akun Firebase Auth ESP32 (<code>esp32-node01</code>) aktif dengan rules private (<code>auth != null</code>). Kafka merapikan wiring dan menitipkan alat ke Temins untuk order custom 2 box (Box A panel + Box B board).
+            </p>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70">
+            <div class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">1 DES · DATASET ML & SERVO</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              Kontrol servo dihapus sementara di firmware Kafka karena pemakaiannya belum final. Ekspor <code>Dataset_Uji_Sensor_27Nov2026</code> (697 sampel: AMAN 357, WASPADA 99, BAHAYA 241) ke Drive &amp; WA untuk training ML.
+            </p>
+          </div>
+          <div class="p-3 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70">
+            <div class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 mb-1">2 DES · CUSTOM BOX & KERKOM</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              Sepakat ambil opsi Temins <strong>Rp 60.000</strong> (lubangi 2 box saja, jadi <strong>Kamis 3 Des</strong>; bukan Rp 150rb jadi Sabtu). Anisa pesan 6 pcs gantungan Taffware (<strong>Rp 17.472</strong>, SPX Instant). Lanjut <strong>kerkom Kamis sore</strong> sepulang Bahasa Inggris.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <!-- SPRINT CARDS GRID -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="sprintGrid">
@@ -323,7 +367,7 @@
               </span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Inisiasi & Pengajuan Judul</h3>
-            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">28 Okt – 3 Nov 2026</p>
+            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">28 Okt - 3 Nov 2026</p>
 
             <div class="space-y-2 text-xs">
               <label class="flex items-start gap-2 cursor-pointer">
@@ -346,7 +390,7 @@
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
             <span>PIC: Jizdan & Tim</span>
-            <span class="font-mono text-emerald-600 font-semibold">100%</span>
+            <span class="sprint-rate font-mono text-emerald-600 font-semibold">100%</span>
           </div>
         </div>
 
@@ -360,7 +404,7 @@
               </span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Riset Kating & Pengadaan Alat</h3>
-            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">4 Nov – 10 Nov 2026</p>
+            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">4 Nov - 10 Nov 2026</p>
 
             <div class="space-y-2 text-xs">
               <label class="flex items-start gap-2 cursor-pointer">
@@ -387,12 +431,12 @@
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
             <span>PIC: Haqqi, Jizdan & Anisa</span>
-            <span class="font-mono text-emerald-600 font-semibold" id="sprint2-rate">100%</span>
+            <span class="sprint-rate font-mono text-emerald-600 font-semibold">100%</span>
           </div>
         </div>
 
         <!-- SPRINT 3 (DONE) -->
-        <div class="sprint-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between" data-pics="Haqqi,Anisa,Jizdan,Raffael">
+        <div class="sprint-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between" data-pics="Haqqi,Jizdan,Kafka,Raffael">
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">MINGGU 3</span>
@@ -400,8 +444,8 @@
                 Selesai
               </span>
             </div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Perakitan Sensor & Kalibrasi</h3>
-            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">11 Nov – 23 Nov 2026</p>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Perakitan Awal, Pinout & Setup Cloud</h3>
+            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">11 Nov - 23 Nov 2026</p>
 
             <div class="space-y-2 text-xs">
               <label class="flex items-start gap-2 cursor-pointer">
@@ -410,116 +454,128 @@
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-3-1" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Wiring ESP32, MPU-6050, SW-420, DHT22, LED, Buzzer & LCD</span>
+                <span class="text-slate-700 dark:text-slate-300">Wiring ESP32-D 38-Pin, ADXL345 Soft-I2C, Soil AO, DHT22, LED, Buzzer & LCD</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-3-2" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Uji ADC Soil Moisture & log Serial Monitor</span>
+                <span class="text-slate-700 dark:text-slate-300">Desain Figma TERRA, setup Firebase RTDB + rules private</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-3-3" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Uji status AMAN / WASPADA / BAHAYA (Roll & Pitch)</span>
+                <span class="text-slate-700 dark:text-slate-300">Daftarkan SHA-1 debug & update google-services.json TERRA</span>
               </label>
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
-            <span>PIC: Raffael, Haqqi & Anisa</span>
-            <span class="font-mono text-emerald-600 font-semibold">100%</span>
+            <span>PIC: Raffael, Haqqi & Kafka</span>
+            <span class="sprint-rate font-mono text-emerald-600 font-semibold">100%</span>
           </div>
         </div>
 
-        <!-- SPRINT 4 (ACTIVE) -->
-        <div class="sprint-card bg-white dark:bg-slate-900 border-2 border-blue-500 dark:border-blue-500 rounded-xl p-4 flex flex-col justify-between shadow-sm" data-pics="Jizdan,Kafka">
+        <!-- SPRINT 4 (DONE) -->
+        <div class="sprint-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between" data-pics="Jizdan,Haqqi,Anisa">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400">MINGGU 4</span>
-              <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span> Berjalan
+              <span class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">MINGGU 4</span>
+              <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                Selesai
               </span>
             </div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Firebase RTDB & UI Flutter</h3>
-            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">24 Nov – 1 Des 2026</p>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Kalibrasi Empiris & Dataset Uji</h3>
+            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">24 Nov - 29 Nov 2026</p>
 
             <div class="space-y-2 text-xs">
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-4-1" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Setup Firebase RTDB project & security rules</span>
+                <span class="text-slate-700 dark:text-slate-300">Kalibrasi Soil Moisture (4000/1550; batas 55% &amp; 78%) di rumah Haqqi</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="task-4-2" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Firmware ESP32 publish JSON payload via Wi-Fi</span>
+                <input type="checkbox" id="task-4-2" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <span class="text-slate-700 dark:text-slate-300">Kalibrasi getaran ADXL 20 Hz (0.50g / 2.00g) &amp; NVS kalibrasi 'c'</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="task-4-3" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Flutter Mobile UI (TERRA): Gauge & notifikasi alert</span>
+                <input type="checkbox" id="task-4-3" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <span class="text-slate-700 dark:text-slate-300">Uji erosi tanah Servo P19 &amp; upload firmware 27 Nov ke Drive</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" id="task-4-4" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <span class="text-slate-700 dark:text-slate-300">Rekam 697 sampel Serial Monitor untuk kalibrasi &amp; dataset ML</span>
+              </label>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
+            <span>PIC: Jizdan, Haqqi & Anisa</span>
+            <span class="sprint-rate font-mono text-emerald-600 font-semibold">100%</span>
+          </div>
+        </div>
+
+        <!-- SPRINT 5 (DONE) -->
+        <div class="sprint-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between" data-pics="Jizdan,Kafka">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">MINGGU 5</span>
+              <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                Selesai
+              </span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Firebase Auth & Order Custom Box</h3>
+            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">30 Nov - 1 Des 2026</p>
+
+            <div class="space-y-2 text-xs">
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" id="task-5-1" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <span class="text-slate-700 dark:text-slate-300">Aktifkan Email/Password Auth &amp; buat akun esp32-node01 (auth != null)</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" id="task-5-2" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <span class="text-slate-700 dark:text-slate-300">Rapikan kabel rangkaian &amp; titip unit ke Temins untuk custom 2 box</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" id="task-5-3" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <span class="text-slate-700 dark:text-slate-300">Kirim Dataset ML 697 baris (CSV + log ZIP) ke Kafka &amp; Google Drive</span>
               </label>
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
             <span>PIC: Jizdan & Kafka</span>
-            <span class="font-mono text-blue-600 font-semibold">33%</span>
+            <span class="sprint-rate font-mono text-emerald-600 font-semibold">100%</span>
           </div>
         </div>
 
-        <!-- SPRINT 5 -->
-        <div class="sprint-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between" data-pics="Nazriel,Haqqi">
+        <!-- SPRINT 6 (ACTIVE) -->
+        <div class="sprint-card bg-white dark:bg-slate-900 border-2 border-blue-500 dark:border-blue-500 rounded-xl p-4 flex flex-col justify-between shadow-sm" data-pics="Kafka,Jizdan,Anisa,Nazriel,Haqqi">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-mono font-bold text-slate-400">MINGGU 5</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Mendatang</span>
+              <span class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400">MINGGU 6</span>
+              <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span> Berjalan
+              </span>
             </div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Wadah Miniatur Lereng Tanah</h3>
-            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">25 Nov – 1 Des 2026</p>
-
-            <div class="space-y-2 text-xs">
-              <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="task-5-1" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Pembuatan box miniatur lereng bertingkat</span>
-              </label>
-              <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="task-5-2" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Mekanisme kemiringan bertahap (anti-guncang manual)</span>
-              </label>
-              <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="task-5-3" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Pemasangan Active Buzzer 5V & Tri-State LED</span>
-              </label>
-            </div>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
-            <span>PIC: Nazriel & Haqqi</span>
-            <span class="font-mono text-slate-400">0%</span>
-          </div>
-        </div>
-
-        <!-- SPRINT 6 -->
-        <div class="sprint-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between" data-pics="Raffael,Anisa">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-mono font-bold text-slate-400">MINGGU 6</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Mendatang</span>
-            </div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Pengujian Ilmiah & Akurasi</h3>
-            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">2 Des – 8 Des 2026</p>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Enclosure Box, Wi-Fi Cloud & TERRA</h3>
+            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">2 Des - 8 Des 2026</p>
 
             <div class="space-y-2 text-xs">
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-6-1" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Uji akurasi sudut kemiringan MPU-6050 vs Busur</span>
+                <span class="text-slate-700 dark:text-slate-300">Ambil custom 2 box Temins (Rp 60rb, jadi Kam 3 Des) &amp; terima gantungan Taffware</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-6-2" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Pengukuran Latensi QoS jaringan (Delay ms)</span>
+                <span class="text-slate-700 dark:text-slate-300">Kerkom Kam 3 Des (sore): pasang komponen ke Box A/B &amp; uji papan miring TC-09</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-6-3" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Pencatatan data pengujian untuk bab Analisis</span>
+                <span class="text-slate-700 dark:text-slate-300">Integrasi Wi-Fi + Auth esp32-node01 publish ke /realtime &amp; /history</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input type="checkbox" id="task-6-4" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <span class="text-slate-700 dark:text-slate-300">Integrasi TERRA Flutter UI + model ML 697 sampel (putuskan servo final/tidak)</span>
               </label>
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
-            <span>PIC: Raffael & Anisa</span>
-            <span class="font-mono text-slate-400">0%</span>
+            <span>PIC: Kafka, Jizdan & Tim</span>
+            <span class="sprint-rate font-mono text-blue-600 font-semibold">0%</span>
           </div>
         </div>
 
@@ -530,27 +586,27 @@
               <span class="text-[11px] font-mono font-bold text-slate-400">MINGGU 7</span>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Mendatang</span>
             </div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Paper Laporan & Video Demo</h3>
-            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">9 Des – 15 Des 2026</p>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Uji QoS, Paper & Video Demo</h3>
+            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">9 Des - 15 Des 2026</p>
 
             <div class="space-y-2 text-xs">
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-7-1" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Penyusunan laporan lengkap berstandar IEEE/Q1</span>
+                <span class="text-slate-700 dark:text-slate-300">Uji akurasi kemiringan vs busur &amp; ukur QoS (Latency, Packet Loss 2 jam)</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-7-2" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Produksi video demo pengujian alat (YouTube)</span>
+                <span class="text-slate-700 dark:text-slate-300">Penyusunan laporan lengkap &amp; paper ilmiah berstandar IEEE/Q1</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-7-3" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Clean code review repositori GitHub proyek</span>
+                <span class="text-slate-700 dark:text-slate-300">Produksi video demo pengujian alat (YouTube) &amp; review repo GitHub</span>
               </label>
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
-            <span>PIC: Anisa, Raffael & Nazriel</span>
-            <span class="font-mono text-slate-400">0%</span>
+            <span>PIC: Raffael, Anisa & Nazriel</span>
+            <span class="sprint-rate font-mono text-slate-400">0%</span>
           </div>
         </div>
 
@@ -562,12 +618,12 @@
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Showtime</span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Demo Langsung di Depan Dosen</h3>
-            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">16 Des – 22 Des 2026</p>
+            <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">16 Des - 22 Des 2026</p>
 
             <div class="space-y-2 text-xs">
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-8-1" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Gladi bersih demonstrasi alat dan presentasi</span>
+                <span class="text-slate-700 dark:text-slate-300">Gladi bersih demonstrasi miniatur, Box A/B, &amp; aplikasi TERRA</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-8-2" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
@@ -577,7 +633,7 @@
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
             <span>PIC: Semua Anggota</span>
-            <span class="font-mono text-slate-400">0%</span>
+            <span class="sprint-rate font-mono text-slate-400">0%</span>
           </div>
         </div>
 
@@ -642,11 +698,11 @@
               </li>
               <li class="flex items-start gap-1.5">
                 <span class="text-emerald-500 font-bold">•</span>
-                <span>Perakitan sirkuit sensor MPU-6050, Soil Moisture, DHT22</span>
+                <span>Perakitan sirkuit sensor ADXL345, Soil Moisture, DHT22 (+ MPU-6050 cadangan)</span>
               </li>
               <li class="flex items-start gap-1.5">
                 <span class="text-emerald-500 font-bold">•</span>
-                <span>Kalibrasi pembacaan ADC sensor kelembapan tanah basah/kering</span>
+                <span>Kalibrasi pembacaan ADC tanah &amp; uji getaran/kemiringan langsung</span>
               </li>
             </ul>
           </div>
@@ -661,19 +717,19 @@
             </div>
           </div>
           <div class="mt-3">
-            <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 block mb-1.5">Flutter Mobile App Engineer</span>
+            <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 block mb-1.5">Flutter Mobile App, ML & Enclosure Temins</span>
             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
               <li class="flex items-start gap-1.5">
                 <span class="text-indigo-500 font-bold">•</span>
-                <span>Desain arsitektur UI/UX dashboard mobile dengan Flutter</span>
+                <span>UI/UX Flutter TERRA &amp; integrasi stream Firebase Auth + RTDB</span>
               </li>
               <li class="flex items-start gap-1.5">
                 <span class="text-indigo-500 font-bold">•</span>
-                <span>Stream listener data realtime dari Firebase RTDB</span>
+                <span>Training model Machine Learning dari dataset uji 697 sampel</span>
               </li>
               <li class="flex items-start gap-1.5">
                 <span class="text-indigo-500 font-bold">•</span>
-                <span>Visual gauge sudut kemiringan (Roll/Pitch) & notifikasi status</span>
+                <span>Perapian wiring &amp; koordinasi order custom 2 box di Temins</span>
               </li>
             </ul>
           </div>
@@ -696,7 +752,7 @@
               </li>
               <li class="flex items-start gap-1.5">
                 <span class="text-rose-500 font-bold">•</span>
-                <span>Uji respons alarm lokal (Active Buzzer & LED Tri-state)</span>
+                <span>Pengadaan akuarium, buzzer, gantungan Box A &amp; uji alarm lokal</span>
               </li>
               <li class="flex items-start gap-1.5">
                 <span class="text-rose-500 font-bold">•</span>
@@ -778,23 +834,23 @@
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
           <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
             <span class="text-[10px] font-mono text-blue-500 font-bold uppercase">Lapisan 1: Sensor</span>
-            <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">MPU-6050 & Soil v1.2</h4>
-            <p class="text-xs text-slate-500 mt-1">Deteksi sudut lereng (X/Y) & kadar air tanah</p>
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">ADXL345 &amp; Soil AO</h4>
+            <p class="text-xs text-slate-500 mt-1">Kemiringan, getaran 20 Hz, &amp; kadar air tanah (MPU-6050 cadangan)</p>
           </div>
           <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
             <span class="text-[10px] font-mono text-emerald-500 font-bold uppercase">Lapisan 2: Edge Controller</span>
-            <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">ESP32 DevKit V1</h4>
-            <p class="text-xs text-slate-500 mt-1">Sampling 100ms, filter data, & WiFi Publisher</p>
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">ESP32-D 38-Pin + 2 Box</h4>
+            <p class="text-xs text-slate-500 mt-1">Box A (LCD/LED/Buzzer/DHT) + Box B (Board/Soil PCB), NVS &amp; Auth</p>
           </div>
           <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
             <span class="text-[10px] font-mono text-amber-500 font-bold uppercase">Lapisan 3: Cloud Broker</span>
-            <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">Firebase RTDB</h4>
-            <p class="text-xs text-slate-500 mt-1">Sinkronisasi payload JSON latensi rendah (Free Tier)</p>
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">Firebase Auth + RTDB</h4>
+            <p class="text-xs text-slate-500 mt-1">Login esp32-node01, rules private (<code>auth != null</code>), region SG</p>
           </div>
           <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
             <span class="text-[10px] font-mono text-indigo-500 font-bold uppercase">Lapisan 4: Visualisasi</span>
-            <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">Aplikasi Flutter</h4>
-            <p class="text-xs text-slate-500 mt-1">Tampilan gauge derajat kemiringan & peringatan bahaya</p>
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">Flutter TERRA + ML</h4>
+            <p class="text-xs text-slate-500 mt-1">Gauge real-time, riwayat status, &amp; klasifikasi berbasis dataset 697 sampel</p>
           </div>
         </div>
       </div>
@@ -802,7 +858,7 @@
       <!-- PINOUT WIRING TABLE -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tabel Alokasi Pinout ESP32 (Wiring Standard)</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tabel Alokasi Pinout ESP32-D 38-Pin (Aktif per 2 Des 2026)</h3>
           <span class="text-xs font-mono text-slate-400">Tegangan Logika: 3.3V DC</span>
         </div>
         <div class="overflow-x-auto">
@@ -822,56 +878,56 @@
                 <td class="py-2.5 px-4 font-mono">VCC, GND, SDA, SCL</td>
                 <td class="py-2.5 px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">5V (VIN), GND, GPIO 32, GPIO 33</td>
                 <td class="py-2.5 px-4 font-mono">I2C Bus 0 (Wire)</td>
-                <td class="py-2.5 px-4 text-slate-500">Baris S extension board; wajib 5V agar kontras terang</td>
+                <td class="py-2.5 px-4 text-slate-500">Dipasang di <strong>Box A (Panel)</strong>; wajib 5V agar kontras terang</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-4 font-semibold">MPU-6050 (0x68)</td>
-                <td class="py-2.5 px-4 font-mono">VCC, GND, SDA, SCL</td>
-                <td class="py-2.5 px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">3V3, GND, GPIO 21, GPIO 22</td>
-                <td class="py-2.5 px-4 font-mono">I2C Bus 1 (TwoWire)</td>
-                <td class="py-2.5 px-4 text-slate-500">Parameter Inti 1: kemiringan lereng (Roll &amp; Pitch); AD0/XDA/XCL/INT kosong</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-4 font-semibold">ADXL345 (0x53)</td>
+                <td class="py-2.5 px-4 font-semibold">ADXL345 (0x53) [Aktif]</td>
                 <td class="py-2.5 px-4 font-mono">VCC, GND, SDA, SCL, CS, SDO</td>
                 <td class="py-2.5 px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">3V3, GND, GPIO 13, GPIO 23, 3V3, GND</td>
-                <td class="py-2.5 px-4 font-mono">Soft-I2C (0x53)</td>
-                <td class="py-2.5 px-4 text-slate-500">Parameter Inti 2: getaran tanah (WAJIB CS → 3V3 mode I2C; SDO → GND/kosong; INT1/INT2 kosong)</td>
+                <td class="py-2.5 px-4 font-mono">Soft-I2C (0x53, 20 Hz)</td>
+                <td class="py-2.5 px-4 text-slate-500">Parameter 1 &amp; 2 aktif: kemiringan (20°/35° tmp) + getaran (0.50g/2.00g), NVS offset 'c'</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold">MPU-6050 (0x68) [Cadangan]</td>
+                <td class="py-2.5 px-4 font-mono">VCC, GND, SDA, SCL</td>
+                <td class="py-2.5 px-4 font-mono text-slate-500 font-semibold">3V3, GND, GPIO 21, GPIO 22</td>
+                <td class="py-2.5 px-4 font-mono">I2C Bus 1 (TwoWire)</td>
+                <td class="py-2.5 px-4 text-slate-500">Dilepas sementara saat uji firmware ADXL-only (tetap disiapkan sebagai cadangan)</td>
               </tr>
               <tr>
                 <td class="py-2.5 px-4 font-semibold">Soil Moisture (PCB Komparator)</td>
                 <td class="py-2.5 px-4 font-mono">VCC, GND, AO (AOUT)</td>
                 <td class="py-2.5 px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">3V3, GND, GPIO 35 (ADC1)</td>
                 <td class="py-2.5 px-4 font-mono">Analog Input (ADC1_CH7)</td>
-                <td class="py-2.5 px-4 text-slate-500">Parameter Inti 3: kelembapan tanah (pakai AO, JANGAN DO; ADC1 aman Wi-Fi)</td>
+                <td class="py-2.5 px-4 text-slate-500">Parameter 3 (<strong>Box B</strong>): kalibrasi 4000 (0%) s/d 1550 (100%); WASPADA ≥ 55%, BAHAYA ≥ 78%</td>
               </tr>
               <tr>
                 <td class="py-2.5 px-4 font-semibold">Sensor DHT22</td>
                 <td class="py-2.5 px-4 font-mono">VCC, GND, DATA (OUT)</td>
                 <td class="py-2.5 px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">3V3, GND, GPIO 4</td>
                 <td class="py-2.5 px-4 font-mono">Single-Bus Digital</td>
-                <td class="py-2.5 px-4 text-slate-500">Info suhu &amp; kelembapan udara di dashboard (non-pemicu alarm)</td>
+                <td class="py-2.5 px-4 text-slate-500">Dipasang di <strong>Box A (Panel)</strong>; info suhu &amp; kelembapan udara (non-pemicu alarm)</td>
               </tr>
               <tr>
                 <td class="py-2.5 px-4 font-semibold">Buzzer Aktif (2-Pin)</td>
                 <td class="py-2.5 px-4 font-mono">(+), (-)</td>
                 <td class="py-2.5 px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">GPIO 18, GND</td>
                 <td class="py-2.5 px-4 font-mono">Digital Output</td>
-                <td class="py-2.5 px-4 text-slate-500">Alarm lokal (WASPADA bip lambat, BAHAYA kedip 250 ms; jangan terbalik polaritas)</td>
+                <td class="py-2.5 px-4 text-slate-500">Dipasang di <strong>Box A (Panel)</strong>; WASPADA bip lambat, BAHAYA kedip 250 ms</td>
               </tr>
               <tr>
                 <td class="py-2.5 px-4 font-semibold">Indikator LED Tri-State</td>
                 <td class="py-2.5 px-4 font-mono">Biru, Kuning, Merah</td>
                 <td class="py-2.5 px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">GPIO 14, GPIO 26, GPIO 5</td>
                 <td class="py-2.5 px-4 font-mono">Digital Output (GPIO)</td>
-                <td class="py-2.5 px-4 text-slate-500">AMAN (14), WASPADA (26), BAHAYA (5) — WAJIB resistor 220–330 ohm seri</td>
+                <td class="py-2.5 px-4 text-slate-500"><strong>Box A (Panel)</strong>: AMAN (14), WASPADA (26), BAHAYA (5), wajib resistor 220-330 ohm seri</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-4 font-semibold">Pin Bebas Aman (Cadangan)</td>
-                <td class="py-2.5 px-4 font-mono">Servo MG996R / Tombol</td>
-                <td class="py-2.5 px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">GPIO 16, 17, 19, 25, 27</td>
-                <td class="py-2.5 px-4 font-mono">PWM / GPIO Bebas</td>
-                <td class="py-2.5 px-4 text-slate-500">Servo pakai 5V eksternal + common GND; DILARANG: GPIO 0, 1, 2, 3, 6–11, 12, 15</td>
+                <td class="py-2.5 px-4 font-semibold">Servo / Pin Cadangan [Opsional]</td>
+                <td class="py-2.5 px-4 font-mono">Sinyal Servo / Tombol</td>
+                <td class="py-2.5 px-4 font-mono text-amber-600 dark:text-amber-400 font-semibold">GPIO 19 (Cadangan: 16, 17, 25, 27)</td>
+                <td class="py-2.5 px-4 font-mono">PWM LEDC 50 Hz / GPIO</td>
+                <td class="py-2.5 px-4 text-slate-500">Status 1 Des: kontrol servo dihapus sementara di firmware produksi (penggunaan masih opsional); DILARANG: 0, 1, 2, 3, 6-11, 12, 15</td>
               </tr>
             </tbody>
           </table>
@@ -896,21 +952,26 @@
           <p class="text-xs text-slate-500 mt-2">Biaya membengkak karena sewa VPS hosting, domain, & banyak komponen trial.</p>
         </div>
         <div class="p-5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/20">
-          <div class="text-xs font-mono uppercase text-emerald-600 dark:text-emerald-400 font-semibold">Realisasi Keluar Kelompok Aphelion</div>
-          <div class="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">Rp 310.685,-</div>
-          <p class="text-xs text-emerald-700/80 dark:text-emerald-300/80 mt-2">Termasuk akuarium 40×25×28 cm, 2x Servo Horn 25T metal, ADXL345, sensor utama, & buzzer (~Rp 51.800 / anak).</p>
+          <div class="text-xs font-mono uppercase text-emerald-600 dark:text-emerald-400 font-semibold">Total Proyek Aphelion (+Order Box)</div>
+          <div class="text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">Rp 388.157,-</div>
+          <p class="text-xs text-emerald-700/80 dark:text-emerald-300/80 mt-2">Sudah dibayar Rp 328.157 + order custom 2 box Temins Rp 60.000 (atau Rp 383.657 jika Buzzer Rp 4.500 tidak di-reimburse Anisa).</p>
         </div>
         <div class="p-5 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/40 dark:bg-blue-950/20">
-          <div class="text-xs font-mono uppercase text-blue-600 dark:text-blue-400 font-semibold">Rekap Talangan (Reimburse)</div>
-          <div class="mt-2 space-y-1.5 text-xs">
-            <div class="flex justify-between">
-              <span class="text-slate-600 dark:text-slate-300">Anisa (Aquarium + Buzzer):</span>
-              <span class="font-mono font-bold text-slate-900 dark:text-white">Rp 182.200</span>
+          <div class="text-xs font-mono uppercase text-blue-600 dark:text-blue-400 font-semibold">Rekap Talangan & Order (Update 2 Des)</div>
+          <div class="mt-2 space-y-1.5 text-xs tabular-nums">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-600 dark:text-slate-300">Anisa (Aquarium + Taffware + Buzzer*):</span>
+              <span class="font-mono font-bold text-slate-900 dark:text-white">Rp 199.672</span>
             </div>
-            <div class="flex justify-between">
+            <div class="flex justify-between gap-2">
               <span class="text-slate-600 dark:text-slate-300">Jizdan (Sensor + 2x Horn + ADXL345):</span>
               <span class="font-mono font-bold text-slate-900 dark:text-white">Rp 128.485</span>
             </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-600 dark:text-slate-300">Order Temins (Custom 2 Box, bayar 3 Des):</span>
+              <span class="font-mono font-bold text-amber-600 dark:text-amber-400">Rp 60.000</span>
+            </div>
+            <p class="text-[11px] text-slate-500 pt-1 border-t border-blue-200/60 dark:border-blue-800/60">*Catatan 2 Des: Anisa bilang Buzzer Rp 4.500 tidak perlu diganti (reimburse net Anisa Rp 195.172).</p>
           </div>
         </div>
       </div>
@@ -920,9 +981,9 @@
         <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Bill of Materials (BOM) & Tracking Reimburse</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Total realisasi saat ini: <span class="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">Rp 310.685</span> (Anisa Rp 182.200 + Jizdan Rp 128.485)</p>
+            <p class="text-xs text-slate-500 mt-0.5">Total proyek: <span class="font-mono text-emerald-600 dark:text-emerald-400 font-semibold tabular-nums">Rp 388.157</span> (Lunas Rp 328.157 + Order Temins Rp 60.000; Rp 383.657 tanpa reimburse Buzzer)</p>
           </div>
-          <span class="text-xs font-mono text-slate-500 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded">Iuran Sementara: ± Rp 51.800 / anak (6 org)</span>
+          <span class="text-xs font-mono text-slate-500 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded tabular-nums">Iuran Estimasi: ~Rp 64.000 - Rp 64.700 / anak (6 org)</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse">
@@ -976,13 +1037,31 @@
                 <td class="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">Modul Active Buzzer Alarm (3-Pin Driver)</td>
                 <td class="py-2.5 px-4 font-mono">1 pcs</td>
                 <td class="py-2.5 px-4 font-mono text-emerald-600 dark:text-emerald-400 font-semibold">Rp 4.500</td>
-                <td class="py-2.5 px-4 font-medium text-blue-600 dark:text-blue-400">Anisa (Reimburse)</td>
+                <td class="py-2.5 px-4 font-medium text-blue-600 dark:text-blue-400">Anisa (Gratis / Tidak Usah Diganti*)</td>
                 <td class="py-2.5 px-4 text-right">
                   <span class="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">Tersedia (Milik Anisa)</span>
                 </td>
               </tr>
               <tr class="bg-emerald-50/30 dark:bg-emerald-950/10">
-                <td class="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">ESP32 DevKit, Breadboard, Jumper, DHT & LCD 1602</td>
+                <td class="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">Taffware Gantungan Dinding Serbaguna (Anggi Smart Store, SPX Instant)</td>
+                <td class="py-2.5 px-4 font-mono">1 pack (6 pcs)</td>
+                <td class="py-2.5 px-4 font-mono font-semibold text-emerald-600 dark:text-emerald-400">Rp 17.472</td>
+                <td class="py-2.5 px-4 font-medium text-blue-600 dark:text-blue-400">Anisa (Reimburse)</td>
+                <td class="py-2.5 px-4 text-right">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-200 border border-blue-300 dark:border-blue-700">Dipesan 2 Des (SPX Instant)</span>
+                </td>
+              </tr>
+              <tr class="bg-amber-50/40 dark:bg-amber-950/15">
+                <td class="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">Jasa Custom Lubang 2 Box Enclosure (Box A Panel + Box B Board, Temins)</td>
+                <td class="py-2.5 px-4 font-mono">2 box (opsi lubangi)</td>
+                <td class="py-2.5 px-4 font-mono font-semibold text-amber-600 dark:text-amber-400">Rp 60.000</td>
+                <td class="py-2.5 px-4 font-medium text-amber-600 dark:text-amber-400">Order via Kafka (Bayar 3 Des)</td>
+                <td class="py-2.5 px-4 text-right">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-700">Estimasi Jadi Kam 3 Des</span>
+                </td>
+              </tr>
+              <tr class="bg-emerald-50/30 dark:bg-emerald-950/10">
+                <td class="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">ESP32-D 38-Pin + Shield, Breadboard, Jumper, DHT22 &amp; LCD 16x2</td>
                 <td class="py-2.5 px-4 font-mono">1 paket</td>
                 <td class="py-2.5 px-4 font-mono text-emerald-600 dark:text-emerald-400 font-bold">Rp 0</td>
                 <td class="py-2.5 px-4">Kafka & Raffael</td>
@@ -1048,7 +1127,7 @@
           <div class="text-[11px] font-mono font-bold text-red-500 uppercase mb-2">Evaluasi Pengujian Demo</div>
           <h3 class="text-sm font-bold text-slate-900 dark:text-white">Flaw: Akuarium Digoyang Tangan</h3>
           <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-            <em>"Dulu untuk longsornya buatan, jadi prototype aquariumnya digoyang-goyang sampai tanahnya longsor."</em> — Mas Faisal Aldi.
+            <em>"Dulu untuk longsornya buatan, jadi prototype aquariumnya digoyang-goyang sampai tanahnya longsor."</em> - Mas Faisal Aldi.
           </p>
           <div class="mt-3 p-2.5 rounded bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 text-xs text-blue-900 dark:text-blue-300">
             <strong>Solusi Aphelion:</strong> Wadah miniatur lereng dibuat dengan engsel pengatur sudut putar bertahap (0°–45°), sehingga longsor terpicu oleh gravitasi dan kejenuhan air alami saat demo di depan Mr. Liliek.
@@ -1058,24 +1137,24 @@
         <!-- INSIGHT 2 -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
           <div class="text-[11px] font-mono font-bold text-amber-500 uppercase mb-2">Evaluasi Sensor Tanah</div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Korosi Modul Resistif (FC-28)</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Korosi Probe Resistif &amp; Kalibrasi Ulang</h3>
           <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-            Sensor tanah murah tipe resistif (probe tembaga terbuka) terkorosi dan rusak dalam waktu 3–5 hari karena elektrolisis tanah basah.
+            Probe tembaga terbuka rentan terkorosi bila terendam terus-menerus, sementara hasil uji 27 Nov menunjukkan ADC tanah jenuh aktual mentok di ~1505-1725 (bukan 1200).
           </p>
           <div class="mt-3 p-2.5 rounded bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 text-xs text-blue-900 dark:text-blue-300">
-            <strong>Solusi Aphelion:</strong> Wajib menggunakan <em>Capacitive Soil Moisture Sensor v1.2</em>. Pengukuran kapasitansi tidak mengekspos tembaga langsung ke air tanah, sehingga umur pakai jauh lebih awet dan stabil.
+            <strong>Solusi Aphelion:</strong> Pakai modul <em>Soil Moisture PCB Komparator</em> jalur analog <code>AO</code> dengan konstanta kalibrasi empiris (<code>4000 / 1550</code>) dan bersihkan/keringkan probe setiap selesai uji.
           </div>
         </div>
 
         <!-- INSIGHT 3 -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
           <div class="text-[11px] font-mono font-bold text-emerald-500 uppercase mb-2">Evaluasi Firmware</div>
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Wi-Fi ADC Conflict pada ESP32</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Wi-Fi ADC Conflict &amp; Isolasi Bus Sensor</h3>
           <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-            Saat modul Wi-Fi ESP32 aktif mentransmisikan data, ADC2 otomatis terkunci oleh driver Wi-Fi internal. Jika sensor dicolok ke pin ADC2, pembacaan analog akan langsung error.
+            Saat modul Wi-Fi ESP32 aktif mentransmisikan data, ADC2 otomatis terkunci oleh driver Wi-Fi internal sehingga sensor analog yang dicolok ke ADC2 akan error.
           </p>
           <div class="mt-3 p-2.5 rounded bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900 text-xs text-blue-900 dark:text-blue-300">
-            <strong>Solusi Aphelion:</strong> Sensor tanah dialokasikan khusus ke <strong>GPIO 34 (ADC1_CH6)</strong> yang independen dari subsistem radio Wi-Fi.
+            <strong>Solusi Aphelion:</strong> Sensor tanah dikunci ke <strong>GPIO 35 (ADC1_CH7)</strong> yang bebas konflik Wi-Fi, sementara LCD (32/33) dan ADXL345 Soft-I2C (13/23) dipisah busnya.
           </div>
         </div>
 
@@ -1165,13 +1244,13 @@
         if (cb.checked) completed++;
       });
 
-      localStorage.setItem('aphelion_tasks_state_v6', JSON.stringify(state));
+      localStorage.setItem('aphelion_tasks_state_v7', JSON.stringify(state));
       updateProgressUI(completed, checkboxes.length);
       if (window.aphelionInkInvalidate) window.aphelionInkInvalidate();
     }
 
     function loadTaskState() {
-      const saved = localStorage.getItem('aphelion_tasks_state_v6');
+      const saved = localStorage.getItem('aphelion_tasks_state_v7');
       const checkboxes = document.querySelectorAll('input[type="checkbox"]');
       let completed = 0;
 
@@ -1206,11 +1285,19 @@
       if (progressBar) progressBar.style.width = percent + '%';
       if (progressPercent) progressPercent.textContent = percent + '%';
       if (taskCount) taskCount.textContent = completed + '/' + total + ' Subtugas';
+
+      document.querySelectorAll('#sprintGrid .sprint-card').forEach(card => {
+        const cbs = card.querySelectorAll('input[type="checkbox"]');
+        const rateEl = card.querySelector('.sprint-rate');
+        if (!rateEl || !cbs.length) return;
+        const done = Array.from(cbs).filter(c => c.checked).length;
+        rateEl.textContent = Math.round((done / cbs.length) * 100) + '%';
+      });
     }
 
     function resetTasks() {
       if (confirm('Reset status checklist tugas ke awal?')) {
-        localStorage.removeItem('aphelion_tasks_state_v6');
+        localStorage.removeItem('aphelion_tasks_state_v7');
         location.reload();
       }
     }
