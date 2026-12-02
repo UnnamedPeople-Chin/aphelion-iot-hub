@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PRD — APHELION IoT Landslide Early Warning System</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>PRD: APHELION IoT Landslide Early Warning System (v1.3)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* ==============================
-       RESET & BASE
+       RESET & TOKENS
     ============================== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -22,12 +22,12 @@
       --slate-100: #f1f5f9;
       --slate-200: #e2e8f0;
       --slate-300: #cbd5e1;
-      --slate-400: #94a3b8;
-      --slate-500: #64748b;
-      --slate-600: #475569;
-      --slate-700: #334155;
-      --slate-800: #1e293b;
-      --slate-900: #0f172a;
+      --slate-400: #64748b;
+      --slate-500: #475569;
+      --slate-600: #334155;
+      --slate-700: #1e293b;
+      --slate-800: #0f172a;
+      --slate-900: #020617;
       --emerald-500: #10b981;
       --emerald-100: #d1fae5;
       --amber-500:  #f59e0b;
@@ -38,127 +38,208 @@
       --indigo-100: #e0e7ff;
     }
 
-    html { font-size: 10pt; }
+    html {
+      font-size: 9.5pt;
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      color: var(--slate-800);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-700);
       background: white;
-      line-height: 1.6;
+      line-height: 1.52;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
     /* ==============================
-       PRINT CONFIG
+       PRINT CONFIG (1 SHEET = 1 PAGE)
     ============================== */
     @page {
       size: A4;
-      margin: 15mm 18mm 15mm 18mm;
+      margin: 12mm 14mm 12mm 14mm;
     }
 
     @media print {
       .no-print { display: none !important; }
-      .page-break { page-break-before: always; }
-      .avoid-break { page-break-inside: avoid; }
-      body { font-size: 9pt; }
-      .cover { min-height: auto; }
+      html { font-size: 8.6pt; }
+      body { background: white; padding: 0; }
+      .a4-sheet {
+        width: 100%;
+        min-height: 267mm;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+        break-after: page;
+        page-break-after: always;
+      }
+      .a4-sheet:last-of-type {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .doc-footer { margin-top: auto !important; }
+      .cover { min-height: 254mm; }
+      .avoid-break { break-inside: avoid; page-break-inside: avoid; }
     }
 
     /* ==============================
-       SCREEN WRAPPER
+       SCREEN SHELL & TOOLBAR
     ============================== */
     @media screen {
-      body { background: var(--slate-100); padding: 24px; }
-      .a4-sheet {
-        width: 210mm;
-        min-height: 297mm;
-        margin: 0 auto 24px;
-        background: white;
-        box-shadow: 0 4px 32px rgba(0,0,0,0.12);
-        border-radius: 4px;
-        padding: 18mm;
+      body {
+        background: var(--slate-100);
+        padding: 16px 16px 40px;
       }
-      .print-btn {
-        position: fixed;
-        bottom: 32px;
-        right: 32px;
-        background: var(--blue-600);
-        color: white;
-        border: none;
-        padding: 14px 24px;
-        border-radius: 50px;
+      .doc-toolbar {
+        max-width: 210mm;
+        margin: 0 auto 16px;
+        background: white;
+        border: 1px solid var(--slate-200);
+        border-radius: 10px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      }
+      .toolbar-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--slate-500);
+        min-width: 0;
+      }
+      .toolbar-badge {
+        background: var(--blue-50);
+        color: var(--blue-700);
+        border: 1px solid var(--blue-100);
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .back-btn, .print-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 7px;
         font-family: 'Inter', sans-serif;
-        font-size: 14px;
+        font-size: 12.5px;
         font-weight: 600;
         cursor: pointer;
-        box-shadow: 0 4px 16px rgba(37,99,235,0.4);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        transition: all 0.2s;
-        z-index: 999;
-      }
-      .print-btn:hover { background: var(--blue-700); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,99,235,0.5); }
-      .back-btn {
-        position: fixed;
-        bottom: 32px;
-        left: 32px;
-        background: var(--slate-900);
-        color: white;
         text-decoration: none;
-        padding: 14px 20px;
-        border-radius: 50px;
-        font-family: 'Inter', sans-serif;
-        font-size: 14px;
-        font-weight: 600;
-        box-shadow: 0 4px 16px rgba(15,23,42,0.35);
+        transition: background-color 0.16s ease, transform 0.16s ease;
+        white-space: nowrap;
+      }
+      .back-btn {
+        background: white;
+        color: var(--slate-800);
+        border: 1px solid var(--slate-300);
+      }
+      .back-btn:hover { background: var(--slate-50); border-color: var(--slate-400); }
+      .print-btn {
+        background: var(--blue-600);
+        color: white;
+        border: 1px solid var(--blue-700);
+      }
+      .print-btn:hover { background: var(--blue-700); }
+      .a4-sheet {
+        max-width: 210mm;
+        width: 100%;
+        min-height: 297mm;
+        margin: 0 auto 20px;
+        background: white;
+        box-shadow: 0 4px 28px rgba(15, 23, 42, 0.08);
+        border: 1px solid var(--slate-200);
+        border-radius: 6px;
+        padding: clamp(18px, 3.8vw, 15mm);
         display: flex;
-        align-items: center;
-        gap: 8px;
-        transition: all 0.2s;
-        z-index: 999;
+        flex-direction: column;
       }
-      .back-btn:hover { background: var(--slate-700); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,23,42,0.45); }
-      @media (max-width: 640px) {
-        .print-btn, .back-btn { bottom: 16px; padding: 10px 14px; font-size: 12px; }
-        .print-btn { right: 16px; }
-        .back-btn { left: 16px; }
-      }
-    }
-    @media print {
-      .a4-sheet { padding: 0; box-shadow: none; border-radius: 0; }
+      .doc-footer { margin-top: auto; }
     }
 
     /* ==============================
        TYPOGRAPHY
     ============================== */
-    h1 { font-size: 22pt; font-weight: 800; line-height: 1.2; color: var(--slate-900); }
-    h2 { font-size: 13pt; font-weight: 700; color: var(--slate-900); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid var(--blue-600); }
-    h3 { font-size: 10.5pt; font-weight: 700; color: var(--slate-800); margin-bottom: 6px; }
-    h4 { font-size: 9.5pt; font-weight: 600; color: var(--slate-700); margin-bottom: 4px; }
-    p { margin-bottom: 8px; font-size: 9pt; }
-    ul, ol { padding-left: 18px; margin-bottom: 8px; }
-    li { font-size: 9pt; margin-bottom: 3px; }
-    code, .mono { font-family: 'JetBrains Mono', monospace; font-size: 8pt; }
+    h1 {
+      font-size: clamp(19pt, 3.6vw, 22pt);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--slate-900);
+    }
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--blue-600);
+    }
+    h3 {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 5px;
+    }
+    h4 {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    p { margin-bottom: 7px; font-size: 8.6pt; }
+    ul, ol { padding-left: 16px; margin-bottom: 7px; }
+    li { font-size: 8.5pt; margin-bottom: 3px; }
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.6pt;
+      background: var(--slate-100);
+      color: var(--slate-800);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .num { font-variant-numeric: tabular-nums; }
+    .nowrap { white-space: nowrap; }
 
     /* ==============================
        COVER PAGE
     ============================== */
     .cover {
-      min-height: 240mm;
+      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-bottom: 20px;
+      padding-bottom: 14px;
     }
     .cover-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding-bottom: 20px;
+      gap: 12px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--slate-200);
-      margin-bottom: 24px;
     }
     .logo-block { display: flex; align-items: center; gap: 10px; }
     .logo-icon {
@@ -170,40 +251,45 @@
       flex-shrink: 0;
     }
     .logo-icon svg { width: 20px; height: 20px; }
-    .logo-text { font-size: 14pt; font-weight: 800; letter-spacing: -0.5px; color: var(--slate-900); }
+    .logo-text { font-size: 13.5pt; font-weight: 800; letter-spacing: -0.4px; color: var(--slate-900); }
     .logo-sub { font-size: 7.5pt; color: var(--slate-500); font-family: 'JetBrains Mono', monospace; }
-    .doc-meta { text-align: right; font-size: 7.5pt; color: var(--slate-500); font-family: 'JetBrains Mono', monospace; line-height: 1.8; }
+    .doc-meta {
+      text-align: right;
+      font-size: 7.4pt;
+      color: var(--slate-500);
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.75;
+      font-variant-numeric: tabular-nums;
+    }
 
-    .cover-title-block { margin: 32px 0 24px; }
+    .cover-title-block { margin: 22px 0 18px; }
     .doc-type-label {
       display: inline-block;
       font-size: 7pt;
       font-weight: 700;
       font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 2px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: var(--blue-600);
+      color: var(--blue-700);
       background: var(--blue-50);
       border: 1px solid var(--blue-100);
       padding: 3px 10px;
       border-radius: 4px;
       margin-bottom: 10px;
     }
-
-    .cover-divider { width: 60px; height: 4px; background: var(--blue-600); border-radius: 2px; margin: 14px 0; }
-
+    .cover-divider { width: 56px; height: 4px; background: var(--blue-600); border-radius: 2px; margin: 12px 0; }
     .cover-subtitle {
-      font-size: 11pt;
-      color: var(--slate-500);
+      font-size: 10pt;
+      color: var(--slate-600);
       font-weight: 400;
-      line-height: 1.5;
+      line-height: 1.55;
+      max-width: 64ch;
     }
-
-    .cover-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+    .cover-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .badge {
-      font-size: 7.5pt;
+      font-size: 7.3pt;
       font-family: 'JetBrains Mono', monospace;
-      font-weight: 500;
+      font-weight: 600;
       padding: 3px 9px;
       border-radius: 4px;
       background: var(--slate-100);
@@ -214,34 +300,52 @@
     .cover-info-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 24px;
+      gap: 9px;
+      margin-top: 14px;
     }
     .cover-info-card {
       border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      padding: 10px 14px;
+      border-radius: 7px;
+      padding: 9px 12px;
       background: var(--slate-50);
+      min-width: 0;
     }
-    .cover-info-label { font-size: 7pt; font-weight: 600; color: var(--slate-400); text-transform: uppercase; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; margin-bottom: 2px; }
-    .cover-info-value { font-size: 9pt; font-weight: 600; color: var(--slate-800); }
+    .cover-info-label {
+      font-size: 6.8pt;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 2px;
+    }
+    .cover-info-value {
+      font-size: 8.6pt;
+      font-weight: 600;
+      color: var(--slate-800);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
 
     .cover-footer {
       border-top: 1px solid var(--slate-200);
-      padding-top: 14px;
+      padding-top: 12px;
+      margin-top: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 7.5pt;
-      font-weight: 600;
+      font-size: 7.4pt;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 20px;
       font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
     }
     .status-active { background: var(--emerald-100); color: #065f46; }
     .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald-500); }
@@ -249,78 +353,130 @@
     /* ==============================
        TABLE OF CONTENTS
     ============================== */
-    .toc { margin: 16px 0; }
+    .toc {
+      margin: 8px 0 4px;
+      column-count: 2;
+      column-gap: 20px;
+    }
     .toc-item {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      padding: 5px 0;
+      gap: 6px;
+      padding: 4.5px 0;
       border-bottom: 1px dotted var(--slate-200);
+      break-inside: avoid;
+      text-decoration: none;
+      color: inherit;
     }
-    .toc-item:last-child { border-bottom: none; }
-    .toc-num { font-size: 8.5pt; font-weight: 600; color: var(--blue-600); font-family: 'JetBrains Mono', monospace; margin-right: 8px; }
-    .toc-title { font-size: 8.5pt; color: var(--slate-700); flex: 1; }
-    .toc-page { font-size: 7.5pt; color: var(--slate-400); font-family: 'JetBrains Mono', monospace; }
+    .toc-item:hover .toc-title { color: var(--blue-600); }
+    .toc-num {
+      font-size: 7.8pt;
+      font-weight: 700;
+      color: var(--blue-600);
+      font-family: 'JetBrains Mono', monospace;
+      min-width: 24px;
+      font-variant-numeric: tabular-nums;
+    }
+    .toc-title { font-size: 8pt; color: var(--slate-700); flex: 1; font-weight: 500; }
+    .toc-page {
+      font-size: 7.4pt;
+      color: var(--slate-500);
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
 
     /* ==============================
-       SECTION
+       SECTIONS
     ============================== */
-    .section { margin-bottom: 24px; }
+    .section { margin-bottom: 16px; }
+    .section:last-of-type { margin-bottom: 8px; }
     .section-num {
       display: inline-block;
-      font-size: 7pt;
+      font-size: 6.8pt;
       font-weight: 700;
       font-family: 'JetBrains Mono', monospace;
-      color: var(--blue-600);
+      color: var(--blue-700);
       background: var(--blue-50);
+      border: 1px solid var(--blue-100);
       padding: 1px 7px;
       border-radius: 3px;
       margin-bottom: 4px;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
     }
 
     /* ==============================
        TABLES
     ============================== */
-    .table-wrapper { overflow-x: auto; margin: 10px 0; }
-    table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+    .table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 8px 0;
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      font-variant-numeric: tabular-nums;
+    }
     thead th {
       background: var(--slate-800);
       color: white;
-      padding: 7px 10px;
+      padding: 6.5px 8px;
       text-align: left;
       font-weight: 600;
-      font-size: 8pt;
+      font-size: 7.6pt;
+      white-space: nowrap;
     }
-    thead th:first-child { border-radius: 4px 0 0 0; }
-    thead th:last-child  { border-radius: 0 4px 0 0; }
     tbody tr:nth-child(even) { background: var(--slate-50); }
     tbody tr:hover { background: var(--blue-50); }
-    tbody td { padding: 7px 10px; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
-    tbody td:first-child { font-weight: 500; color: var(--slate-700); }
+    tbody td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: top;
+      line-height: 1.42;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td:first-child { font-weight: 600; color: var(--slate-800); }
+    .td-right { text-align: right; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 7.6pt; font-weight: 600; }
+    .td-id { white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; }
+    .td-id code { white-space: nowrap; }
 
-    .priority-high   { display:inline-block; padding:2px 7px; border-radius:12px; font-size:7pt; font-weight:700; background:var(--rose-100); color:#9f1239; }
-    .priority-med    { display:inline-block; padding:2px 7px; border-radius:12px; font-size:7pt; font-weight:700; background:var(--amber-100); color:#92400e; }
-    .priority-low    { display:inline-block; padding:2px 7px; border-radius:12px; font-size:7pt; font-weight:700; background:var(--emerald-100); color:#065f46; }
-    .tag-must  { display:inline-block; padding:2px 7px; border-radius:12px; font-size:7pt; font-weight:700; background:#fef2f2; color:#dc2626; border:1px solid #fecaca; }
-    .tag-should{ display:inline-block; padding:2px 7px; border-radius:12px; font-size:7pt; font-weight:700; background:#fffbeb; color:#d97706; border:1px solid #fde68a; }
-    .tag-could { display:inline-block; padding:2px 7px; border-radius:12px; font-size:7pt; font-weight:700; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; }
+    .priority-high   { display:inline-block; padding:1.5px 7px; border-radius:10px; font-size:6.8pt; font-weight:700; background:var(--rose-100); color:#9f1239; white-space:nowrap; }
+    .priority-med    { display:inline-block; padding:1.5px 7px; border-radius:10px; font-size:6.8pt; font-weight:700; background:var(--amber-100); color:#92400e; white-space:nowrap; }
+    .priority-low    { display:inline-block; padding:1.5px 7px; border-radius:10px; font-size:6.8pt; font-weight:700; background:var(--emerald-100); color:#065f46; white-space:nowrap; }
+    .tag-must   { display:inline-block; padding:1.5px 7px; border-radius:10px; font-size:6.8pt; font-weight:700; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; white-space:nowrap; }
+    .tag-should { display:inline-block; padding:1.5px 7px; border-radius:10px; font-size:6.8pt; font-weight:700; background:#fffbeb; color:#b45309; border:1px solid #fde68a; white-space:nowrap; }
+    .tag-could  { display:inline-block; padding:1.5px 7px; border-radius:10px; font-size:6.8pt; font-weight:700; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0; white-space:nowrap; }
+    .status-pill-ok   { display:inline-block; padding:1px 6px; border-radius:4px; font-size:6.6pt; font-weight:700; background:var(--emerald-100); color:#065f46; font-family:'JetBrains Mono',monospace; }
+    .status-pill-wip  { display:inline-block; padding:1px 6px; border-radius:4px; font-size:6.6pt; font-weight:700; background:var(--blue-100); color:var(--blue-700); font-family:'JetBrains Mono',monospace; }
+    .status-pill-opt  { display:inline-block; padding:1px 6px; border-radius:4px; font-size:6.6pt; font-weight:700; background:var(--amber-100); color:#92400e; font-family:'JetBrains Mono',monospace; }
 
     /* ==============================
-       CALLOUT / INFO BOXES
+       CALLOUT BOXES
     ============================== */
     .callout {
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin: 10px 0;
-      border-left: 4px solid;
-      font-size: 8.5pt;
+      border-radius: 7px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      border-left: 3.5px solid;
+      font-size: 8.1pt;
+      line-height: 1.48;
     }
-    .callout-blue   { background: var(--blue-50);  border-color: var(--blue-500); }
-    .callout-green  { background: var(--emerald-100); border-color: var(--emerald-500); }
-    .callout-amber  { background: var(--amber-100);   border-color: var(--amber-500); }
-    .callout-rose   { background: var(--rose-100);    border-color: var(--rose-500); }
-    .callout-title  { font-weight: 700; margin-bottom: 3px; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.5px; }
+    .callout-blue   { background: var(--blue-50);    border-color: var(--blue-600); }
+    .callout-green  { background: #ecfdf5;           border-color: var(--emerald-500); }
+    .callout-amber  { background: #fffbeb;           border-color: var(--amber-500); }
+    .callout-rose   { background: #fff1f2;           border-color: var(--rose-500); }
+    .callout-title  {
+      font-weight: 700;
+      margin-bottom: 3px;
+      font-size: 7.4pt;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--slate-900);
+    }
 
     /* ==============================
        ARCHITECTURE DIAGRAM
@@ -329,169 +485,250 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0;
-      margin: 12px 0;
+      margin: 10px 0;
       align-items: stretch;
     }
     .arch-node {
       background: var(--slate-50);
       border: 1px solid var(--slate-200);
-      border-radius: 0;
-      padding: 12px 10px;
+      padding: 10px 9px;
       text-align: center;
       position: relative;
+      min-width: 0;
     }
-    .arch-node:first-child { border-radius: 8px 0 0 8px; border-right: none; }
-    .arch-node:last-child  { border-radius: 0 8px 8px 0; }
+    .arch-node:first-child { border-radius: 7px 0 0 7px; }
+    .arch-node:not(:last-child) { border-right: none; }
+    .arch-node:last-child  { border-radius: 0 7px 7px 0; }
     .arch-node:not(:last-child)::after {
-      content: '→';
+      content: '->';
       position: absolute;
       right: -10px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 14pt;
-      color: var(--blue-500);
+      font-size: 8pt;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--blue-600);
       z-index: 1;
       background: white;
-      padding: 0 2px;
+      border: 1px solid var(--slate-200);
+      border-radius: 999px;
+      padding: 1px 4px;
     }
-    .arch-label { font-size: 6.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; margin-bottom: 4px; }
-    .arch-name  { font-size: 9pt; font-weight: 700; color: var(--slate-900); margin-bottom: 3px; }
+    .arch-label { font-size: 6.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; font-family: 'JetBrains Mono', monospace; margin-bottom: 3px; }
+    .arch-name  { font-size: 8.6pt; font-weight: 700; color: var(--slate-900); margin-bottom: 3px; }
     .arch-desc  { font-size: 7pt; color: var(--slate-500); line-height: 1.4; }
-    .arch-label-1 { color: var(--blue-600); }
-    .arch-label-2 { color: var(--emerald-500); }
-    .arch-label-3 { color: var(--amber-500); }
-    .arch-label-4 { color: var(--indigo-500); }
+    .arch-label-1 { color: var(--blue-700); }
+    .arch-label-2 { color: #047857; }
+    .arch-label-3 { color: #b45309; }
+    .arch-label-4 { color: #4338ca; }
 
     /* ==============================
-       TEAM GRID
+       TEAM GRID & SPRINT TIMELINE
     ============================== */
-    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
     .team-card {
       border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      padding: 10px 12px;
+      border-radius: 7px;
+      padding: 9px 11px;
       background: var(--slate-50);
+      min-width: 0;
     }
-    .team-name  { font-size: 9pt; font-weight: 700; color: var(--slate-900); }
-    .team-nim   { font-size: 7pt; color: var(--slate-400); font-family: 'JetBrains Mono', monospace; margin-bottom: 4px; }
-    .team-role  { font-size: 7.5pt; font-weight: 600; padding: 2px 7px; border-radius: 10px; display: inline-block; margin-bottom: 5px; }
+    .team-name  { font-size: 8.8pt; font-weight: 700; color: var(--slate-900); }
+    .team-nim   { font-size: 7pt; color: var(--slate-500); font-family: 'JetBrains Mono', monospace; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .team-role  { font-size: 7pt; font-weight: 700; padding: 2px 7px; border-radius: 10px; display: inline-block; margin-bottom: 5px; }
     .role-ketua    { background: var(--blue-100);    color: var(--blue-700); }
     .role-hardware { background: var(--emerald-100); color: #065f46; }
     .role-mobile   { background: var(--indigo-100);  color: #3730a3; }
     .role-qa       { background: var(--rose-100);    color: #9f1239; }
     .role-mech     { background: var(--amber-100);   color: #92400e; }
     .role-qos      { background: #e0f2fe;            color: #0369a1; }
-    .team-tasks { font-size: 7.5pt; color: var(--slate-600); padding-left: 12px; }
-    .team-tasks li { margin-bottom: 2px; }
+    .team-tasks { font-size: 7.4pt; color: var(--slate-600); padding-left: 13px; margin-bottom: 0; }
+    .team-tasks li { font-size: 7.4pt; margin-bottom: 2px; }
 
-    /* ==============================
-       SPRINT TIMELINE
-    ============================== */
-    .sprint-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .sprint-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
     .sprint-item {
       border: 1px solid var(--slate-200);
       border-radius: 6px;
-      padding: 8px 10px;
+      padding: 7px 9px;
       background: var(--slate-50);
+      min-width: 0;
     }
     .sprint-item.done   { border-color: var(--emerald-500); background: #f0fdf4; }
-    .sprint-item.active { border-color: var(--blue-500);    background: var(--blue-50);  border-width: 2px; }
-    .sprint-week { font-size: 7pt; font-weight: 700; font-family: 'JetBrains Mono', monospace; margin-bottom: 2px; }
-    .sprint-week.done   { color: var(--emerald-500); }
-    .sprint-week.active { color: var(--blue-600); }
-    .sprint-week.pending{ color: var(--slate-400); }
-    .sprint-title { font-size: 8pt; font-weight: 700; color: var(--slate-800); margin-bottom: 2px; }
-    .sprint-date  { font-size: 7pt; color: var(--slate-400); font-family: 'JetBrains Mono', monospace; margin-bottom: 4px; }
+    .sprint-item.active { border-color: var(--blue-600);    background: var(--blue-50); border-width: 1.5px; }
+    .sprint-week { font-size: 6.8pt; font-weight: 700; font-family: 'JetBrains Mono', monospace; margin-bottom: 2px; }
+    .sprint-week.done   { color: #047857; }
+    .sprint-week.active { color: var(--blue-700); }
+    .sprint-week.pending{ color: var(--slate-500); }
+    .sprint-title { font-size: 7.9pt; font-weight: 700; color: var(--slate-800); margin-bottom: 2px; }
+    .sprint-date  { font-size: 6.9pt; color: var(--slate-500); font-family: 'JetBrains Mono', monospace; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
     .sprint-status {
-      font-size: 6.5pt; font-weight: 700; padding: 1px 6px; border-radius: 10px;
+      font-size: 6.4pt; font-weight: 700; padding: 1.5px 6px; border-radius: 10px;
       display: inline-block; font-family: 'JetBrains Mono', monospace;
     }
     .sprint-status.done   { background: var(--emerald-100); color: #065f46; }
     .sprint-status.active { background: var(--blue-100);    color: var(--blue-700); }
-    .sprint-status.pending{ background: var(--slate-200);   color: var(--slate-500); }
+    .sprint-status.pending{ background: var(--slate-200);   color: var(--slate-600); }
 
     /* ==============================
-       PINOUT TABLE COLORS
+       PINOUT COLORS
     ============================== */
-    .pin-sda  { background: #dbeafe; color: #1e40af; font-weight: 600; font-family: 'JetBrains Mono', monospace; padding: 1px 5px; border-radius: 3px; font-size: 7.5pt; }
-    .pin-scl  { background: #e0e7ff; color: #3730a3; font-weight: 600; font-family: 'JetBrains Mono', monospace; padding: 1px 5px; border-radius: 3px; font-size: 7.5pt; }
-    .pin-adc  { background: #d1fae5; color: #065f46; font-weight: 600; font-family: 'JetBrains Mono', monospace; padding: 1px 5px; border-radius: 3px; font-size: 7.5pt; }
-    .pin-gpio { background: #fef3c7; color: #92400e; font-weight: 600; font-family: 'JetBrains Mono', monospace; padding: 1px 5px; border-radius: 3px; font-size: 7.5pt; }
-    .pin-pwr  { background: #ffe4e6; color: #9f1239; font-weight: 600; font-family: 'JetBrains Mono', monospace; padding: 1px 5px; border-radius: 3px; font-size: 7.5pt; }
+    .pin-sda  { background: #dbeafe; color: #1e40af; font-weight: 600; font-family: 'JetBrains Mono', monospace; padding: 1px 5px; border-radius: 3px; font-size: 7.2pt; white-space: nowrap; }
+    .pin-scl  { background: #e0e7ff; color: #3730a3; font-weight: 600; font-family: 'JetBrains Mono', monospace; padding: 1px 5px; border-radius: 3px; font-size: 7.2pt; white-space: nowrap; }
+    .pin-adc  { background: #d1fae5; color: #065f46; font-weight: 600; font-family: 'JetBrains Mono', monospace; padding: 1px 5px; border-radius: 3px; font-size: 7.2pt; white-space: nowrap; }
+    .pin-gpio { background: #fef3c7; color: #92400e; font-weight: 600; font-family: 'JetBrains Mono', monospace; padding: 1px 5px; border-radius: 3px; font-size: 7.2pt; white-space: nowrap; }
 
     /* ==============================
-       FOOTER
+       CODE BLOCKS & MISC
     ============================== */
+    pre.code-box {
+      background: var(--slate-800);
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 6.9pt;
+      line-height: 1.48;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
     .doc-footer {
-      margin-top: 20px;
-      padding-top: 10px;
+      padding-top: 8px;
       border-top: 1px solid var(--slate-200);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 7pt;
-      color: var(--slate-400);
+      color: var(--slate-500);
       font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0; }
+    .four-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; }
+    .two-col > *, .four-col > * { min-width: 0; }
+
+    .metric-card { border: 1px solid var(--slate-200); border-radius: 7px; padding: 9px 10px; background: var(--slate-50); text-align: center; }
+    .metric-val { font-size: 14pt; font-weight: 800; color: var(--blue-600); font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .metric-label { font-size: 7.2pt; color: var(--slate-500); margin-top: 2px; }
+
+    .kv-row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--slate-100); font-size: 8pt; }
+    .kv-row:last-child { border-bottom: none; }
+    .kv-key { color: var(--slate-500); }
+    .kv-val { font-weight: 600; color: var(--slate-800); text-align: right; font-variant-numeric: tabular-nums; }
+
+    .total-bar {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .glossary-list {
+      column-count: 2;
+      column-gap: 16px;
+      margin-top: 6px;
+    }
+    .glossary-item {
+      margin-bottom: 5px;
+      font-size: 7.7pt;
+      line-height: 1.44;
+      break-inside: avoid;
+    }
+    .glossary-term { font-weight: 700; color: var(--blue-700); }
+
+      .sheet-compact .section { margin-bottom: 10px; }
+      .sheet-compact tbody td { padding: 4.5px 7px; font-size: 7.7pt; }
+      .sheet-compact thead th { padding: 5.5px 7px; font-size: 7.4pt; }
+      .sheet-compact .callout { padding: 7px 10px; margin: 6px 0; font-size: 7.8pt; }
+      .sheet-compact .team-card { padding: 7px 10px; }
+      .sheet-compact .team-grid { gap: 6px; margin: 6px 0; }
+      .footer-top-link {
+        color: var(--blue-600);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .footer-top-link:hover { text-decoration: underline; }
+    }
+
+    @media print {
+      .sheet-compact .section { margin-bottom: 10px; }
+      .sheet-compact tbody td { padding: 4.5px 7px; font-size: 7.5pt; }
+      .sheet-compact thead th { padding: 5.5px 7px; font-size: 7.2pt; }
+      .sheet-compact .callout { padding: 7px 10px; margin: 6px 0; font-size: 7.6pt; }
+      .sheet-compact .team-card { padding: 7px 10px; }
+      .sheet-compact .team-grid { gap: 6px; margin: 6px 0; }
     }
 
     /* ==============================
-       MISC
+       MOBILE RESPONSIVE (SCREEN ONLY)
     ============================== */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
-    .metric-card { border: 1px solid var(--slate-200); border-radius: 8px; padding: 10px 14px; background: var(--slate-50); text-align: center; }
-    .metric-val { font-size: 16pt; font-weight: 800; color: var(--blue-600); font-family: 'JetBrains Mono', monospace; }
-    .metric-label { font-size: 7.5pt; color: var(--slate-500); margin-top: 2px; }
-    .four-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
-
-    .risk-table td:nth-child(3) { font-size: 7.5pt; }
-    .kv-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--slate-100); font-size: 8.5pt; }
-    .kv-row:last-child { border-bottom: none; }
-    .kv-key { color: var(--slate-500); }
-    .kv-val { font-weight: 600; color: var(--slate-800); }
-
-    .alert-level {
-      border-radius: 6px; padding: 8px 12px; margin-bottom: 6px;
-      display: flex; align-items: center; gap: 10px;
-      font-size: 8.5pt;
+    @media screen and (max-width: 720px) {
+      body { padding: 10px 10px 28px; }
+      .doc-toolbar { flex-direction: column; align-items: stretch; gap: 8px; top: 8px; }
+      .toolbar-actions { justify-content: space-between; }
+      .toolbar-actions .back-btn, .toolbar-actions .print-btn { flex: 1; justify-content: center; }
+      .a4-sheet { min-height: auto; padding: 16px; margin-bottom: 14px; }
+      .cover { min-height: auto; }
+      .cover-header, .cover-footer, .doc-footer { flex-direction: column; align-items: flex-start; }
+      .doc-meta { text-align: left; }
+      .two-col, .cover-info-grid, .team-grid, .sprint-grid, .four-col {
+        grid-template-columns: 1fr;
+      }
+      .toc, .glossary-list { column-count: 1; }
+      .arch-flow { grid-template-columns: 1fr; gap: 10px; }
+      .arch-node:first-child, .arch-node:last-child { border-radius: 7px; border-right: 1px solid var(--slate-200); }
+      .arch-node:not(:last-child) { border-right: 1px solid var(--slate-200); border-radius: 7px; }
+      .arch-node:not(:last-child)::after {
+        content: 'v';
+        right: 50%;
+        top: auto;
+        bottom: -11px;
+        transform: translateX(50%);
+      }
     }
-    .alert-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .alert-aman    { background: #f0fdf4; border: 1px solid #bbf7d0; }
-    .alert-aman    .alert-dot { background: #22c55e; }
-    .alert-waspada { background: #fffbeb; border: 1px solid #fde68a; }
-    .alert-waspada .alert-dot { background: #f59e0b; }
-    .alert-bahaya  { background: #fff1f2; border: 1px solid #fecdd3; }
-    .alert-bahaya  .alert-dot { background: #f43f5e; }
-    .alert-info strong { font-weight: 700; }
-
-    .glossary-item { margin-bottom: 6px; font-size: 8.5pt; }
-    .glossary-term { font-weight: 700; color: var(--blue-600); }
-  .toc-page{display:none}</style>
+  </style>
 </head>
-<body>
+<body id="top">
 
 <!-- ============================================================ -->
-<!--  HUB & PRINT BUTTONS (SCREEN ONLY)                           -->
+<!--  TOP ACTION BAR (SCREEN ONLY, DOCKED CLEANLY AT TOP)         -->
 <!-- ============================================================ -->
-<a class="back-btn no-print" href="./">
-  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-  </svg>
-  Kembali ke Hub
-</a>
-<button class="print-btn no-print" onclick="window.print()">
-  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-    <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/>
-  </svg>
-  Simpan / Print ke PDF
-</button>
+<div class="doc-toolbar no-print">
+  <div class="toolbar-meta">
+    <span class="toolbar-badge">APHELION PRD v1.3</span>
+    <span>2 Des 2026 · 14 Hal A4</span>
+  </div>
+  <div class="toolbar-actions">
+    <a class="back-btn" href="./">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Kembali ke Hub
+    </a>
+    <button class="print-btn" type="button" onclick="window.print()">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/>
+      </svg>
+      Simpan / Cetak PDF
+    </button>
+  </div>
+</div>
 
 <!-- ============================================================ -->
-<!--  HALAMAN 1 — COVER                                           -->
+<!--  HALAMAN 1: COVER                                            -->
 <!-- ============================================================ -->
 <div class="a4-sheet">
   <div class="cover">
 
-    <!-- Header -->
     <div class="cover-header">
       <div class="logo-block">
         <div class="logo-icon">
@@ -508,34 +745,32 @@
         <div>DOC-TYPE: PRD v1.3</div>
         <div>REVISI: 2 Desember 2026</div>
         <div>DOSEN: Mr. Liliek Triyono</div>
-        <div>STATUS: AKTIF</div>
+        <div>STATUS: AKTIF (MINGGU 6/8)</div>
       </div>
     </div>
 
-    <!-- Title Block -->
     <div class="cover-title-block">
-      <div class="doc-type-label">PRODUCT REQUIREMENTS DOCUMENT</div>
-      <h1>Sistem Deteksi Dini<br>Tanah Longsor Berbasis<br>ESP32 & Flutter</h1>
+      <div class="doc-type-label">Product Requirements Document</div>
+      <h1>Sistem Deteksi Dini<br>Tanah Longsor Berbasis<br>ESP32 &amp; Flutter</h1>
       <div class="cover-divider"></div>
       <p class="cover-subtitle">
-        Implementasi telemetri geoteknik real-time pada ESP32-D 38-Pin (+ Shield) menggunakan sensor
-        <strong>ADXL345 Soft-I2C</strong> (kemiringan &amp; getaran 20 Hz, MPU-6050 cadangan),
-        <strong>Soil Moisture PCB Komparator AO</strong> (terkalibrasi 4000/1550), Custom 2-Box Enclosure,
-        Firebase Auth + RTDB, dan Aplikasi Mobile Flutter <strong>TERRA</strong> (+ ML dataset 697 sampel).
+        Implementasi telemetri geoteknik real-time pada mikrokontroler <strong>ESP32-D 38-Pin (+ Shield)</strong>
+        menggunakan sensor <strong>ADXL345 Soft-I2C 20 Hz</strong> (kemiringan &amp; getaran; MPU-6050 sebagai cadangan),
+        <strong>Soil Moisture PCB Komparator AO</strong> (kalibrasi empiris 4000/1550), enclosure <strong>Custom 2 Box</strong>,
+        <strong>Firebase Auth + RTDB</strong>, serta aplikasi Android Flutter <strong>TERRA</strong> (integrasi ML dataset 697 sampel).
       </p>
 
       <div class="cover-badges">
         <span class="badge">ESP32-D 38-Pin</span>
-        <span class="badge">ADXL345 (Soft-I2C 20Hz)</span>
-        <span class="badge">Soil AO (4000/1550)</span>
-        <span class="badge">Custom 2 Box (Temins)</span>
+        <span class="badge">ADXL345 Soft-I2C 20Hz</span>
+        <span class="badge">Soil AO 4000/1550</span>
+        <span class="badge">Custom 2 Box Temins</span>
         <span class="badge">Firebase Auth + RTDB</span>
-        <span class="badge">Flutter TERRA + ML</span>
-        <span class="badge">Geoscience Frontiers · 2026</span>
+        <span class="badge">Flutter TERRA + ML (697)</span>
+        <span class="badge">Geoscience Frontiers 2026</span>
       </div>
     </div>
 
-    <!-- Info Grid -->
     <div class="cover-info-grid">
       <div class="cover-info-card">
         <div class="cover-info-label">Institusi</div>
@@ -543,31 +778,30 @@
       </div>
       <div class="cover-info-card">
         <div class="cover-info-label">Program Studi</div>
-        <div class="cover-info-value">D3 Teknik Informatika - Kelas IK-2B</div>
+        <div class="cover-info-value">D3 Teknik Informatika (Kelas IK-2B)</div>
       </div>
       <div class="cover-info-card">
         <div class="cover-info-label">Mata Kuliah</div>
-        <div class="cover-info-value">Praktikum Internet of Things - Semester 3</div>
+        <div class="cover-info-value">Praktikum Internet of Things (Semester 3)</div>
       </div>
       <div class="cover-info-card">
-        <div class="cover-info-label">Referensi Jurnal</div>
-        <div class="cover-info-value">Geoscience Frontiers 17 (2026) · DOI: 10.1016/j.gsf.2025.102242</div>
+        <div class="cover-info-label">Referensi Jurnal Utama</div>
+        <div class="cover-info-value">Geoscience Frontiers 17 (2026), DOI: 10.1016/j.gsf.2025.102242</div>
       </div>
       <div class="cover-info-card">
-        <div class="cover-info-label">Total Proyek (+Order Box)</div>
-        <div class="cover-info-value">Rp 388.157 (~Rp 64.700/orang)</div>
+        <div class="cover-info-label">Total Anggaran Proyek</div>
+        <div class="cover-info-value">Rp 388.157 (~Rp 64.700/orang, 6 anggota)</div>
       </div>
       <div class="cover-info-card">
-        <div class="cover-info-label">Target Demo</div>
-        <div class="cover-info-value">16 - 22 Desember 2026</div>
+        <div class="cover-info-label">Target Demo Akhir</div>
+        <div class="cover-info-value">16 - 22 Desember 2026 (Minggu 8)</div>
       </div>
     </div>
 
-    <!-- Footer -->
     <div class="cover-footer">
       <div>
-        <div style="font-size:8.5pt;font-weight:600;color:var(--slate-700);">Tim Pengembang: Jizdan · Haqqi · Kafka · Anisa · Nazriel · Raffael</div>
-        <div style="font-size:7.5pt;color:var(--slate-400);font-family:'JetBrains Mono',monospace;">Kelompok 6 Anggota · Minggu 6/8 · 2 Des 2026</div>
+        <div style="font-size:8.5pt;font-weight:700;color:var(--slate-800);">Tim Pengembang: Jizdan · Haqqi · Kafka · Anisa · Nazriel · Raffael</div>
+        <div style="font-size:7.4pt;color:var(--slate-500);font-family:'JetBrains Mono',monospace;">Kelompok 6 Anggota · Minggu 6 / 8 · Sinkronisasi Data Lab &amp; Diskusi Tim 2 Des 2026</div>
       </div>
       <span class="status-badge status-active">
         <span class="status-dot"></span>
@@ -575,175 +809,329 @@
       </span>
     </div>
 
-  </div><!-- /cover -->
+  </div>
 
   <div class="doc-footer">
-    <span>APHELION · PRD v1.3 · Confidential - Internal Use Only</span>
-    <span>Halaman 1</span>
+    <span>APHELION · PRD v1.3 · Dokumen Internal Tim IK-2B</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 1 / 14</span>
   </div>
-</div><!-- /a4-sheet -->
+</div>
 
 <!-- ============================================================ -->
-<!--  HALAMAN 2 — DAFTAR ISI & RINGKASAN EKSEKUTIF               -->
+<!--  HALAMAN 2: DAFTAR ISI & RINGKASAN EKSEKUTIF                 -->
 <!-- ============================================================ -->
 <div class="a4-sheet">
 
-  <!-- DAFTAR ISI -->
-  <div class="section">
+  <div class="section" id="sec-00">
     <div class="section-num">§ 00</div>
     <h2>Daftar Isi</h2>
-    <div class="toc"><div class="toc-item"><span class="toc-num">01</span><span class="toc-title">Latar Belakang & Problem Statement</span></div><div class="toc-item"><span class="toc-num">02</span><span class="toc-title">Tujuan Produk & Sasaran Keberhasilan</span></div><div class="toc-item"><span class="toc-num">03</span><span class="toc-title">Ruang Lingkup</span></div><div class="toc-item"><span class="toc-num">04</span><span class="toc-title">Deskripsi Pengguna</span></div><div class="toc-item"><span class="toc-num">05</span><span class="toc-title">Arsitektur Sistem & Aliran Data</span></div><div class="toc-item"><span class="toc-num">05A</span><span class="toc-title">Diferensiasi & Gap Analysis (BARU)</span></div><div class="toc-item"><span class="toc-num">06</span><span class="toc-title">Spesifikasi Komponen Hardware</span></div><div class="toc-item"><span class="toc-num">07</span><span class="toc-title">Alokasi Pinout ESP32 (direvisi)</span></div><div class="toc-item"><span class="toc-num">07A</span><span class="toc-title">Rekayasa Hardware & Kalibrasi (BARU)</span></div><div class="toc-item"><span class="toc-num">08</span><span class="toc-title">Functional Requirements</span></div><div class="toc-item"><span class="toc-num">09</span><span class="toc-title">Non-Functional Requirements</span></div><div class="toc-item"><span class="toc-num">10</span><span class="toc-title">Logika Peringatan Bahaya (direvisi)</span></div><div class="toc-item"><span class="toc-num">11</span><span class="toc-title">Firebase RTDB, Payload & Security Rules</span></div><div class="toc-item"><span class="toc-num">12</span><span class="toc-title">Spesifikasi Aplikasi Flutter</span></div><div class="toc-item"><span class="toc-num">13</span><span class="toc-title">Rencana Pengujian & Kriteria Sukses</span></div><div class="toc-item"><span class="toc-num">14</span><span class="toc-title">Roadmap Sprint</span></div><div class="toc-item"><span class="toc-num">15</span><span class="toc-title">Pembagian Tugas Tim</span></div><div class="toc-item"><span class="toc-num">16</span><span class="toc-title">Anggaran</span></div><div class="toc-item"><span class="toc-num">17</span><span class="toc-title">Analisis Risiko</span></div><div class="toc-item"><span class="toc-num">18</span><span class="toc-title">Referensi</span></div><div class="toc-item"><span class="toc-num">19</span><span class="toc-title">Glosarium</span></div><div class="toc-item"><span class="toc-num">20</span><span class="toc-title">Keputusan Terbuka & Changelog (BARU)</span></div></div>
+    <div class="toc">
+      <a class="toc-item" href="#sec-exec"><span class="toc-num">EX</span><span class="toc-title">Ringkasan Eksekutif</span><span class="toc-page">Hal 2</span></a>
+      <a class="toc-item" href="#sec-01"><span class="toc-num">01</span><span class="toc-title">Latar Belakang &amp; Problem Statement</span><span class="toc-page">Hal 3</span></a>
+      <a class="toc-item" href="#sec-02"><span class="toc-num">02</span><span class="toc-title">Tujuan Produk &amp; Sasaran Keberhasilan</span><span class="toc-page">Hal 3</span></a>
+      <a class="toc-item" href="#sec-03"><span class="toc-num">03</span><span class="toc-title">Ruang Lingkup (Scope)</span><span class="toc-page">Hal 4</span></a>
+      <a class="toc-item" href="#sec-04"><span class="toc-num">04</span><span class="toc-title">Deskripsi Pengguna (User Persona)</span><span class="toc-page">Hal 4</span></a>
+      <a class="toc-item" href="#sec-05"><span class="toc-num">05</span><span class="toc-title">Arsitektur Sistem &amp; Aliran Data</span><span class="toc-page">Hal 5</span></a>
+      <a class="toc-item" href="#sec-05a"><span class="toc-num">05A</span><span class="toc-title">Diferensiasi &amp; Gap Analysis Jurnal</span><span class="toc-page">Hal 5</span></a>
+      <a class="toc-item" href="#sec-06"><span class="toc-num">06</span><span class="toc-title">Spesifikasi Komponen Hardware (Aktual)</span><span class="toc-page">Hal 6</span></a>
+      <a class="toc-item" href="#sec-07"><span class="toc-num">07</span><span class="toc-title">Master Pinout ESP32 &amp; Shield</span><span class="toc-page">Hal 7</span></a>
+      <a class="toc-item" href="#sec-07a"><span class="toc-num">07A</span><span class="toc-title">Rekayasa Hardware &amp; Kalibrasi</span><span class="toc-page">Hal 7</span></a>
+      <a class="toc-item" href="#sec-08"><span class="toc-num">08</span><span class="toc-title">Functional Requirements (FR)</span><span class="toc-page">Hal 8</span></a>
+      <a class="toc-item" href="#sec-09"><span class="toc-num">09</span><span class="toc-title">Non-Functional Requirements (NFR)</span><span class="toc-page">Hal 9</span></a>
+      <a class="toc-item" href="#sec-10"><span class="toc-num">10</span><span class="toc-title">Logika Peringatan Bahaya</span><span class="toc-page">Hal 9</span></a>
+      <a class="toc-item" href="#sec-11"><span class="toc-num">11</span><span class="toc-title">Firebase RTDB, Auth &amp; Security Rules</span><span class="toc-page">Hal 10</span></a>
+      <a class="toc-item" href="#sec-12"><span class="toc-num">12</span><span class="toc-title">Spesifikasi Aplikasi Flutter (TERRA)</span><span class="toc-page">Hal 10</span></a>
+      <a class="toc-item" href="#sec-13"><span class="toc-num">13</span><span class="toc-title">Rencana Pengujian &amp; Kriteria Sukses</span><span class="toc-page">Hal 11</span></a>
+      <a class="toc-item" href="#sec-14"><span class="toc-num">14</span><span class="toc-title">Roadmap Sprint (8 Minggu)</span><span class="toc-page">Hal 11</span></a>
+      <a class="toc-item" href="#sec-15"><span class="toc-num">15</span><span class="toc-title">Pembagian Tugas (Tupoksi) Tim</span><span class="toc-page">Hal 12</span></a>
+      <a class="toc-item" href="#sec-16"><span class="toc-num">16</span><span class="toc-title">Anggaran &amp; Realisasi Pengadaan</span><span class="toc-page">Hal 12</span></a>
+      <a class="toc-item" href="#sec-17"><span class="toc-num">17</span><span class="toc-title">Analisis Risiko (R-01 s/d R-10)</span><span class="toc-page">Hal 13</span></a>
+      <a class="toc-item" href="#sec-18"><span class="toc-num">18</span><span class="toc-title">Referensi Jurnal Ilmiah</span><span class="toc-page">Hal 13</span></a>
+      <a class="toc-item" href="#sec-19"><span class="toc-num">19</span><span class="toc-title">Glosarium</span><span class="toc-page">Hal 14</span></a>
+      <a class="toc-item" href="#sec-20"><span class="toc-num">20</span><span class="toc-title">Keputusan Terbuka &amp; Changelog</span><span class="toc-page">Hal 14</span></a>
+    </div>
   </div>
 
-  <!-- RINGKASAN EKSEKUTIF -->
-  <div class="section">
+  <div class="section" id="sec-exec">
     <div class="section-num">§ EXEC</div>
     <h2>Ringkasan Eksekutif</h2>
 
     <div class="four-col">
       <div class="metric-card">
         <div class="metric-val">6</div>
-        <div class="metric-label">Anggota Tim</div>
+        <div class="metric-label">Anggota Tim IK-2B</div>
       </div>
       <div class="metric-card">
         <div class="metric-val">8</div>
-        <div class="metric-label">Sprint Minggu</div>
+        <div class="metric-label">Sprint (Minggu 6 Aktif)</div>
       </div>
       <div class="metric-card">
         <div class="metric-val">Rp 388K</div>
-        <div class="metric-label">Total (+Order Box: Rp 388.157)</div>
+        <div class="metric-label">Total (+Box: Rp 388.157)</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">2026</div>
-        <div class="metric-label">Terbit Jurnal Rujukan</div>
+        <div class="metric-val">697</div>
+        <div class="metric-label">Sampel Uji Kalibrasi</div>
       </div>
     </div>
 
     <p>
-      APHELION adalah sistem peringatan dini tanah longsor (<em>Landslide Early Warning System / LEWS</em>) berbasis
-      IoT yang dikembangkan oleh 6 mahasiswa D3 Teknik Informatika POLINES kelas IK-2B sebagai proyek akhir
-      Praktikum Internet of Things Semester 3. Sistem mengintegrasikan tiga sensor inti penentu risiko
-      (<strong>MPU-6050</strong> untuk kemiringan lereng Roll &amp; Pitch, <strong>ADXL345</strong> via Soft-I2C
-      khusus deteksi getaran tanah, dan <strong>Soil Moisture PCB Komparator (Resistif, AO)</strong> untuk kelembapan tanah) bersama
-      sensor lingkungan pendukung (<strong>DHT22</strong>) pada mikrokontroler <strong>ESP32-D 38-Pin + Expansion Board</strong>,
-      terhubung ke <strong>Google Firebase Realtime Database</strong> (<code>terra-aphelion-iot</code>), dan
-      divisualisasikan pada aplikasi mobile Flutter <strong>TERRA</strong> dengan peringatan tiga level
-      (Aman / Waspada / Bahaya) yang ambang batasnya ditetapkan dari data percobaan miniatur.
+      <strong>APHELION</strong> adalah prototipe sistem peringatan dini tanah longsor (<em>Landslide Early Warning System / LEWS</em>) berbasis IoT yang dibangun oleh 6 mahasiswa D3 Teknik Informatika POLINES (Kelas IK-2B) untuk proyek akhir Praktikum Internet of Things Semester 3. Perangkat lapangan menggabungkan tiga parameter penentu status bahaya, yaitu <strong>kemiringan lereng dan getaran tanah</strong> pada sensor digital <strong>ADXL345 Soft-I2C 20 Hz</strong> (dengan MPU-6050 disiapkan sebagai cadangan) serta <strong>kelembapan tanah</strong> pada sensor <strong>Soil Moisture PCB Komparator (AO)</strong> terkalibrasi empiris (<code>4000/1550</code>), bersama sensor udara <strong>DHT22</strong> informasional pada kontroler <strong>ESP32-D 38-Pin + Expansion Shield</strong>.
+    </p>
+    <p>
+      Perangkat keras dibagi terstruktur menjadi dua modul terproteksi melalui jasa pelubangan <strong>Custom 2 Box (Temins)</strong>: <strong>Box A</strong> untuk antarmuka panel (LCD 16x2 I2C, 3 LED tri-state, Buzzer 2-pin, DHT22 + gantungan dinding Taffware) dan <strong>Box B</strong> untuk inti pemrosesan (ESP32 Shield + PCB Soil Moisture). Data telemetri diunggah terautentikasi melalui akun perangkat Firebase Auth (<code>esp32-node01@aphelion-terra.iot</code>) ke <strong>Google Firebase Realtime Database</strong> (<code>terra-aphelion-iot</code>, region <code>asia-southeast1</code>) dengan aturan privat (<code>auth != null</code>), lalu dipantau melalui aplikasi Android Flutter <strong>TERRA</strong> beserta eksplorasi model Machine Learning dari dataset log 697 sampel uji laboratorium (27 Nov 2026).
     </p>
 
-    <div class="callout callout-blue"><div class="callout-title">📖 Referensi Jurnal Utama</div>Amirthavarshini et al. (2026). <em>"Harnessing LoRa for real-time landslide monitoring and early alerts in Kerala’s terrain."</em> Geoscience Frontiers 17, 102242. DOI: <strong>10.1016/j.gsf.2025.102242</strong>. Pendukung: Marino et al. (2023), Sensors 23(4), 2299. Peringkat Scimago: verifikasi di scimagojr.com sebelum dicantumkan di laporan.</div>
+    <div class="callout callout-blue">
+      <div class="callout-title">Referensi Jurnal Utama &amp; Dasar Metodologi</div>
+      Amirthavarshini, R., Shamil, A.I.M., Raaj, P.S.A., &amp; Kanimozhi, G. (2026). <em>"Harnessing LoRa for real-time landslide monitoring and early alerts in Kerala's terrain."</em> <strong>Geoscience Frontiers</strong>, 17, 102242. DOI: <code>10.1016/j.gsf.2025.102242</code>. Didukung studi komparatif Marino et al. (2023), <em>Sensors</em> 23(4), 2299, serta penelitian lokal POLINES terkait deteksi multi-sensor berbasis ESP32.
+    </div>
+  </div>
 
   <div class="doc-footer">
-    <span>APHELION · PRD v1.3</span>
-    <span>Halaman 2</span>
+    <span>APHELION · PRD v1.3 · Daftar Isi &amp; Ringkasan Eksekutif</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 2 / 14</span>
   </div>
 </div>
 
 <!-- ============================================================ -->
-<!--  HALAMAN 3 — LATAR BELAKANG s/d ARSITEKTUR                  -->
+<!--  HALAMAN 3: LATAR BELAKANG & TUJUAN PRODUK                   -->
 <!-- ============================================================ -->
-<div class="a4-sheet page-break">
+<div class="a4-sheet">
 
-  <div class="section avoid-break">
+  <div class="section avoid-break" id="sec-01">
     <div class="section-num">§ 01</div>
-    <h2>Latar Belakang & Problem Statement</h2>
-    <p>Indonesia merupakan negara dengan risiko bencana tanah longsor yang sangat tinggi, terutama di wilayah
-    berlereng curam dengan curah hujan tinggi. Sistem peringatan dini konvensional umumnya mahal, sulit
-    dioperasikan secara mandiri, dan tidak dapat memberikan notifikasi real-time kepada warga terdampak.</p>
-
+    <h2>Latar Belakang &amp; Problem Statement</h2>
+    <p>
+      Wilayah berlereng curam dengan intensitas curah hujan tinggi memiliki tingkat kerawanan tanah longsor yang signifikan. Sebagian besar sistem pemantauan geoteknik komersial berbiaya tinggi, bergantung pada infrastruktur tertutup, dan tidak menyediakan peringatan lokal independen sekaligus notifikasi aplikasi mobile secara real-time bagi operator atau warga sekitar.
+    </p>
     <div class="callout callout-rose">
-      <div class="callout-title">⚠️ Problem Statement</div>
-      Tidak adanya sistem peringatan dini tanah longsor berbiaya rendah, mudah diimplementasi, dan mampu memberikan
-      notifikasi otomatis real-time kepada pengguna melalui perangkat mobile, sehingga respons evakuasi dapat
-      dilakukan lebih cepat dan tepat.
+      <div class="callout-title">Problem Statement</div>
+      Belum tersedianya prototipe sistem peringatan dini tanah longsor berbiaya rendah berbasis multi-parameter (kemiringan, getaran presisi, dan kejenuhan tanah) yang terkalibrasi secara empiris, tetap menyalakan alarm lokal meskipun jaringan Wi-Fi terputus, dan mampu menyiarkan status terautentikasi ke perangkat mobile secara real-time.
     </div>
-
     <ul>
-      <li>Lereng rawan longsor membutuhkan pemantauan kelembaban tanah dan pergeseran kemiringan secara terus-menerus.</li>
-      <li>Solusi komersial yang ada memerlukan biaya instalasi dan operasional yang sangat tinggi.</li>
-      <li>Keterlambatan informasi kepada warga dan otoritas meningkatkan risiko korban jiwa.</li>
-      <li>Kurangnya platform open-source yang dapat direplikasi oleh komunitas lokal dengan komponen murah.</li>
+      <li>Kenaikan kelembapan tanah yang menyertai getaran mikrotremor dan pergeseran sudut lereng memerlukan pengamatan kontinu agar tanda bahaya tertangkap sebelum kelongsoran terjadi.</li>
+      <li>Sensor getaran biner murah (seperti SW-420 konvensional) rentan pemicu palsu dan tidak mampu membedakan intensitas guncangan berjenjang; penggunaan ADXL345 digital 20 Hz mengatasi keterbatasan tersebut.</li>
+      <li>Integrasi dengan aplikasi mobile <strong>TERRA</strong> dan pengarsipan log historis memungkinkan audit transisi status (Aman, Waspada, Bahaya) serta pemodelan Machine Learning untuk pengenalan pola dini.</li>
     </ul>
   </div>
 
-  <div class="section avoid-break">
+  <div class="section avoid-break" id="sec-02">
     <div class="section-num">§ 02</div>
-    <h2>Tujuan Produk & Sasaran Keberhasilan</h2>
-<div class="two-col"><div><h3>Tujuan Utama</h3><ul>
-<li>Membangun prototipe LEWS berbiaya efisien (total proyek Rp 388.157 termasuk order 2 box custom &amp; gantungan; acuan alumni Rp 1,5 jt) berbasis ESP32-D 38-Pin.</li>
-<li>Mengukur 3 parameter penentu status: kemiringan lereng (MPU-6050), getaran tanah (ADXL345 Soft-I2C), dan kelembapan tanah (Soil Moisture AO).</li>
-<li>Mengirim data ke Firebase RTDB (<code>terra-aphelion-iot</code>) dan menampilkannya di aplikasi Flutter <strong>TERRA</strong> ber-login Google.</li>
-<li>Memberi peringatan 3 level (Aman/Waspada/Bahaya) dengan ambang batas yang diturunkan dari data percobaan miniatur (TC-09).</li>
-<li>Menyediakan alarm lokal independen (LED Biru/Kuning/Merah + Buzzer + LCD 16x2) saat jaringan Wi-Fi terputus.</li></ul></div>
-<div><h3>Key Results (target awal, dikunci setelah TC-09)</h3><ul>
-<li>Sudut MPU-6050 vs busur derajat: MAE ≤ 2° pada 0°–45° (RMSE dilaporkan).</li>
-<li>Deteksi getaran ADXL345 Soft-I2C membedakan kondisi diam (noise ~0,082 g) vs guncangan miniatur tanpa pemicu palsu (TC-10).</li>
-<li>Latensi ESP32 → Firebase → Flutter ≤ 2 s (rata-rata dan P95, 50 siklus).</li>
-<li>Packet loss ≤ 1% pada uji 2 jam; respons alarm lokal ≤ 500 ms.</li>
-<li>Threshold final 3 parameter (kemiringan, getaran, kelembapan) didukung log percobaan TC-09.</li></ul></div></div>
+    <h2>Tujuan Produk &amp; Sasaran Keberhasilan</h2>
+    <div class="two-col">
+      <div>
+        <h3>Tujuan Utama</h3>
+        <ul>
+          <li>Membangun prototipe LEWS berbiaya efisien berbasis ESP32-D 38-Pin dengan total proyek Rp 388.157 (termasuk Custom 2 Box &amp; gantungan), sekitar 74% lebih hemat dari acuan tugas akhir Rp 1.500.000.</li>
+          <li>Mengukur 3 parameter utama: kemiringan lereng &amp; getaran 20 Hz (ADXL345 Soft-I2C <code>0x53</code>; MPU-6050 cadangan) serta kelembapan tanah (Soil Moisture PCB Komparator AO).</li>
+          <li>Mengirim telemetri terautentikasi ke Firebase RTDB (<code>terra-aphelion-iot</code>) untuk dipantau melalui aplikasi Android Flutter <strong>TERRA</strong> ber-login Google.</li>
+          <li>Menyediakan alarm lokal independen (LED Biru/Kuning/Merah, Buzzer 2-pin, LCD 16x2) di Custom Box A yang aktif meskipun Wi-Fi terputus.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Key Results (Progres 2 Des 2026)</h3>
+        <ul>
+          <li><strong>Soil &amp; Getaran (Terkunci 27 Nov):</strong> Soil AO dikalibrasi <code>4000/1550</code> (Waspada &ge; 55%, Bahaya &ge; 78%); ADXL345 20 Hz membedakan diam (0-0,018 g) vs Waspada (&ge; 0,50 g) &amp; Bahaya (&ge; 2,00 g; puncak 5,10 g) dengan peak-hold 1,5 dtk tanpa false trigger.</li>
+          <li><strong>Sudut Kemiringan (Target 3 Des):</strong> Uji papan miring &amp; busur derajat pada 0-45 deg menargetkan <code>MAE &le; 2 deg</code> untuk mengunci ambang sementara 20 deg / 35 deg.</li>
+          <li><strong>QoS &amp; Latensi:</strong> Latensi end-to-end ESP32 -> Firebase -> TERRA <code>&le; 2 dtk</code> (P95 dilaporkan, 50 siklus), packet loss <code>&le; 1%</code> (uji 2 jam), alarm lokal <code>&le; 500 ms</code>.</li>
+          <li><strong>Dataset &amp; ML:</strong> Log 697 sampel CSV/txt tersedia dan dieksplorasi untuk modul prediksi TERRA.</li>
+        </ul>
+      </div>
+    </div>
   </div>
-  <div class="section avoid-break">
-    <div class="section-num">§ 03</div>
-    <h2>Ruang Lingkup (Scope)</h2>
-<div class="two-col"><div><h4>Dalam Lingkup</h4><ul>
-<li>Firmware ESP32-D 38-Pin (<code>Sistem_Mitigasi_Longsor_ADXL_Servo_27Nov2026.ino</code> + Wi-Fi/Firebase Core 0, NVS Preferences, WDT)</li><li>3 parameter aktif: kemiringan lereng &amp; getaran 20 Hz (ADXL345 Soft-I2C <code>0x53</code>, MPU-6050 cadangan), dan kelembapan tanah (Soil AO <code>GPIO 35</code>)</li>
-<li>Sensor &amp; display pendukung: DHT22 (suhu/kelembapan udara, informasional) &amp; LCD 16x2 I2C (<code>0x27</code>)</li><li>Firebase RTDB + Auth (<code>esp32-node01@aphelion-terra.iot</code>, rules <code>auth != null</code>)</li>
-<li>Aplikasi Flutter Android <strong>TERRA</strong> (Login Google, Dashboard, Riwayat, + eksplorasi ML dataset 697 sampel)</li><li>Alarm lokal: Buzzer 2-pin + LED 3 warna (Biru, Kuning, Merah) dalam Custom Box A &amp; B (Temins)</li>
-<li>Miniatur lereng (akuarium akrilik 40×25×28 cm + gantungan Taffware) &amp; servo <code>GPIO 19</code> opsional</li><li>Eksperimen data percobaan threshold (TC-09), uji QoS, laporan, video demo</li></ul></div>
-<div><h4>Di Luar Lingkup</h4><ul><li>Deployment lapangan nyata</li><li>SMS / Telegram, push notification saat aplikasi tertutup (butuh FCM + backend)</li>
-<li>Penggunaan SW-420 biner di jalur utama &amp; training ML berat on-device ESP32 (inference ringan/riset di sisi TERRA)</li><li>Buffer data offline (SD card) dan sumber daya mandiri (solar/baterai)</li><li>Aplikasi iOS, panel admin web, GPS</li></ul></div></div>
-  </div>
-  <div class="section avoid-break">
-    <div class="section-num">§ 05</div>
-    <h2>Arsitektur Sistem & Aliran Data</h2>
-<div class="arch-flow">
-<div class="arch-node"><div class="arch-label arch-label-1">Layer 1</div><div class="arch-name">Sensor Layer</div><div class="arch-desc">ADXL345 (Soft-I2C 20Hz)<br>Soil AO · DHT22 (info)<br>Box A (LCD/LED/Buzzer)</div></div>
-<div class="arch-node"><div class="arch-label arch-label-2">Layer 2</div><div class="arch-name">Edge Node</div><div class="arch-desc">ESP32-D 38-Pin (Box B)<br>NVS 'c' · Core 1 &amp; Core 0<br>Klasifikasi 3 parameter</div></div>
-<div class="arch-node"><div class="arch-label arch-label-3">Layer 3</div><div class="arch-name">Cloud</div><div class="arch-desc">Firebase Auth + RTDB<br><code>esp32-node01</code> (private)<br>Region Singapore (SG)</div></div>
-<div class="arch-node"><div class="arch-label arch-label-4">Layer 4</div><div class="arch-name">Mobile App</div><div class="arch-desc">Flutter 3.x (TERRA)<br>Login Google + ML 697<br>Stream listener</div></div></div><div class="callout callout-blue"><div class="callout-title">Protokol &amp; Keputusan Teknis</div>ESP32 → Firebase lewat akun <code>esp32-node01@aphelion-terra.iot</code> (rules tetap <code>auth != null</code>). Tiga jalur I2C/bus dipisah bersih: LCD di <code>GPIO 32/33</code> (Box A), ADXL345 di <code>GPIO 13/23</code> (<code>0x53</code> Soft-I2C, <code>CS → 3V3</code> untuk kemiringan &amp; getaran 20 Hz), dan MPU-6050 di <code>GPIO 21/22</code> sebagai cadangan. Klasifikasi status dijalankan di ESP32 hanya dari 3 data inti sehingga alarm lokal Box A tetap aktif saat Wi-Fi putus.</div>
-  </div>
-<div class="section avoid-break">
-    <div class="section-num">§ 05A</div>
-    <h2>Diferensiasi & Gap Analysis terhadap Jurnal Rujukan</h2>
-<div class="table-wrapper"><table><thead><tr><th>Aspek</th><th>Amirthavarshini 2026 (utama)</th><th>Marino 2023*</th><th>TA Polines 2025</th><th>APHELION (v1.2)</th></tr></thead><tbody><tr><td>Sensor</td><td>MPU6050, soil capacitive, DHT22, piezometer (simulasi)</td><td>ESP32 + soil capacitive*</td><td>MPU6050, SW-420, soil</td><td>MPU-6050 (kemiringan), ADXL345 Soft-I2C (getaran), Soil Resistif AO (+DHT22 info)</td></tr><tr><td>Komunikasi</td><td>LoRa SX1276 ke hub Arduino</td><td>Wi-Fi → ThingSpeak*</td><td>Wi-Fi HTTP → Laravel/MySQL</td><td>Wi-Fi → Firebase RTDB (SG)</td></tr><tr><td>Antarmuka</td><td>Serial monitor, SOS ke GSI</td><td>Dashboard cloud*</td><td>Web dashboard + Telegram</td><td>Aplikasi mobile Flutter (TERRA)</td></tr><tr><td>Level status</td><td>Probabilitas ML (ExtraTrees)</td><td>-</td><td>4 level (Normal/Siaga/Waspada/Awas)</td><td>3 level dari 3 parameter inti (threshold empiris TC-09)</td></tr><tr><td>Validasi</td><td>Wokwi + hardware; dataset n=23</td><td>-</td><td>Simulasi akuarium + evaluasi BPBD</td><td>Data percobaan threshold (TC-09), ADXL345 (TC-10), akurasi &amp; QoS</td></tr><tr><td>Keterbatasan</td><td>Piezometer simulasi; ML data terbatas</td><td>-</td><td>Tanpa backup lokal, tanpa enkripsi</td><td>Wi-Fi only, tanpa buffer offline, uji lab</td></tr></tbody></table></div><p style="font-size:7.5pt">*Dari ringkasan di TA Polines; baca paper aslinya sebelum dikutip.</p><div class="callout callout-green"><div class="callout-title">Kontribusi yang diklaim</div>(1) Threshold 3 level (kemiringan, getaran, kelembapan) diturunkan langsung dari data percobaan miniatur (TC-09), bukan disalin mentah dari jurnal; (2) pemisahan sensor kemiringan (MPU-6050 I2C) dan getaran digital presisi (ADXL345 Soft-I2C) menggantikan SW-420 biner; (3) evaluasi kuantitatif akurasi sudut dan QoS; (4) dashboard mobile real-time <strong>TERRA</strong> ber-autentikasi.</div>
-  </div>
+
   <div class="doc-footer">
-    <span>APHELION · PRD v1.3</span>
-    <span>Halaman 3</span>
+    <span>APHELION · PRD v1.3 · Latar Belakang &amp; Sasaran Keberhasilan</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 3 / 14</span>
   </div>
 </div>
 
 <!-- ============================================================ -->
-<!--  HALAMAN 4 — HARDWARE & PINOUT                               -->
+<!--  HALAMAN 4: RUANG LINGKUP & DESKRIPSI PENGGUNA               -->
 <!-- ============================================================ -->
-<div class="a4-sheet page-break">
+<div class="a4-sheet">
 
-  <div class="section avoid-break">
+  <div class="section avoid-break" id="sec-03">
+    <div class="section-num">§ 03</div>
+    <h2>Ruang Lingkup (Scope)</h2>
+    <div class="two-col">
+      <div>
+        <h4>Dalam Lingkup (In Scope)</h4>
+        <ul>
+          <li>Firmware ESP32-D 38-Pin (<code>Sistem_Mitigasi_Longsor_ADXL_Servo_27Nov2026.ino</code> dan cabang produksi tanpa servo) dengan NVS <code>Preferences.h</code>, FreeRTOS Core 0/1, dan WDT.</li>
+          <li>Pembacaan 3 parameter aktif: kemiringan &amp; getaran 20 Hz via ADXL345 Soft-I2C <code>0x53</code> (MPU-6050 cadangan) + Soil Moisture AO <code>GPIO 35</code>, ditambah DHT22 informasional &amp; LCD 16x2 <code>0x27</code>.</li>
+          <li>Firebase RTDB + Auth perangkat <code>esp32-node01@aphelion-terra.iot</code> (rules privat <code>auth != null</code> + index <code>/history</code>).</li>
+          <li>Aplikasi Android Flutter <strong>TERRA</strong> (Login Google, Dashboard, Grafik Tren, Riwayat, eksplorasi model ML dataset 697 sampel).</li>
+          <li>Enclosure Custom 2 Box (Temins Box A + Box B), gantungan Taffware, miniatur akuarium akrilik 40x25x28 cm, uji TC-01 s/d TC-10, laporan akhir, dan video demo (servo <code>GPIO 19</code> berstatus opsional).</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Di Luar Lingkup (Out of Scope)</h4>
+        <ul>
+          <li>Instalasi lapangan skala penuh (deployment geoteknik permanen di tebing luar ruangan tanpa suplai listrik grid).</li>
+          <li>Gateway SMS / Telegram atau push notification cloud saat aplikasi tertutup total (memerlukan backend FCM terpisah).</li>
+          <li>Penggunaan sensor SW-420 biner pada jalur peringatan utama serta training model ML berat langsung di dalam ESP32 (inference riset berjalan di sisi TERRA / host).</li>
+          <li>Penyimpanan buffer offline jangka panjang berbasis SD Card dan sistem catu daya panel surya / baterai LiFePO4 mandiri.</li>
+          <li>Aplikasi iOS, dashboard admin web publik, dan pelacakan modul GPS eksternal.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section avoid-break" id="sec-04">
     <div class="section-num">§ 04</div>
     <h2>Deskripsi Pengguna (User Persona)</h2>
     <div class="two-col">
       <div class="cover-info-card">
-        <h4>👨‍💼 Operator Sistem (Primary User)</h4>
-        <p style="font-size:8pt;margin-top:4px;color:var(--slate-600);">
-          Mahasiswa/teknisi yang mengoperasikan perangkat fisik, melakukan kalibrasi sensor,
-          dan memastikan ESP32 terhubung ke Wi-Fi dan Firebase. Membutuhkan antarmuka
-          diagnostik yang jelas melalui Serial Monitor dan LED status.
+        <h4>
+          <svg width="14" height="14" fill="none" stroke="var(--blue-600)" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+          Operator Perangkat &amp; Lab (Primary User)
+        </h4>
+        <p style="font-size:8pt;margin-top:4px;color:var(--slate-600);margin-bottom:0;">
+          Anggota tim rekayasa atau teknisi yang merakit modul di Box A/B, melakukan kalibrasi titik nol kemiringan via Serial Monitor (perintah <code>'c'</code> tersimpan ke NVS), menguji sensitivitas probe Soil AO, serta memantau konektivitas Wi-Fi dan status perangkat secara langsung melalui LCD 16x2 dan indikator LED lokal.
         </p>
       </div>
       <div class="cover-info-card">
-        <h4>📱 Pengguna Aplikasi (Secondary User)</h4>
-        <p style="font-size:8pt;margin-top:4px;color:var(--slate-600);">
-          Dosen atau observer yang memantau data real-time melalui aplikasi Flutter di
-          smartphone. Membutuhkan visualisasi gauge kemiringan yang intuitif, indikator
-          level bahaya yang jelas, dan histori data singkat.
+        <h4>
+          <svg width="14" height="14" fill="none" stroke="var(--indigo-500)" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>
+          </svg>
+          Pengguna Aplikasi &amp; Penguji (Secondary User)
+        </h4>
+        <p style="font-size:8pt;margin-top:4px;color:var(--slate-600);margin-bottom:0;">
+          Dosen pembimbing, pengamat, atau pengguna akhir yang memantau kondisi lereng miniatur secara real-time lewat aplikasi Flutter <strong>TERRA</strong> di smartphone Android. Membutuhkan badge level bahaya yang tegas, pembacaan tiga parameter inti, riwayat transisi status di <code>/history</code>, serta wawasan prediksi ML.
         </p>
       </div>
     </div>
   </div>
 
-  <div class="section avoid-break">
+  <div class="doc-footer">
+    <span>APHELION · PRD v1.3 · Ruang Lingkup &amp; Deskripsi Pengguna</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 4 / 14</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  HALAMAN 5: ARSITEKTUR SISTEM & GAP ANALYSIS                  -->
+<!-- ============================================================ -->
+<div class="a4-sheet">
+
+  <div class="section avoid-break" id="sec-05">
+    <div class="section-num">§ 05</div>
+    <h2>Arsitektur Sistem &amp; Aliran Data</h2>
+    <div class="arch-flow">
+      <div class="arch-node">
+        <div class="arch-label arch-label-1">Layer 1</div>
+        <div class="arch-name">Sensor &amp; Panel</div>
+        <div class="arch-desc">ADXL345 (Soft-I2C 20 Hz)<br>Soil AO · DHT22 (info)<br>Box A (LCD / LED / Buzzer)</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-label arch-label-2">Layer 2</div>
+        <div class="arch-name">Edge Node</div>
+        <div class="arch-desc">ESP32-D 38-Pin (Box B)<br>NVS <code>'c'</code> · Core 1 &amp; Core 0<br>Klasifikasi 3 parameter</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-label arch-label-3">Layer 3</div>
+        <div class="arch-name">Cloud Backend</div>
+        <div class="arch-desc">Firebase Auth + RTDB<br><code>esp32-node01</code> (private)<br>Region Singapore (SG)</div>
+      </div>
+      <div class="arch-node">
+        <div class="arch-label arch-label-4">Layer 4</div>
+        <div class="arch-name">Mobile Client</div>
+        <div class="arch-desc">Flutter 3.x (TERRA)<br>Login Google + ML 697<br>Stream listener &amp; log</div>
+      </div>
+    </div>
+    <div class="callout callout-blue">
+      <div class="callout-title">Protokol Bus &amp; Keputusan Teknis</div>
+      ESP32 mengunggah data terautentikasi melalui akun perangkat <code>esp32-node01@aphelion-terra.iot</code> (database rules privat <code>auth != null</code>). Tiga jalur sinyal dipisah bersih pada Expansion Board: <strong>LCD 16x2</strong> di I2C <code>GPIO 32/33</code> (Box A), <strong>ADXL345</strong> di Soft-I2C <code>GPIO 13/23</code> (<code>0x53</code>, <code>CS -&gt; 3V3</code> untuk kemiringan &amp; getaran 20 Hz), serta <strong>MPU-6050</strong> di <code>GPIO 21/22</code> sebagai cadangan standby. Evaluasi status dan penggerak alarm lokal Box A dijalankan langsung di MCU (Core 1) tanpa bergantung pada koneksi cloud.
+    </div>
+  </div>
+
+  <div class="section avoid-break" id="sec-05a">
+    <div class="section-num">§ 05A</div>
+    <h2>Diferensiasi &amp; Gap Analysis terhadap Jurnal Rujukan</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Amirthavarshini 2026 (Utama)</th>
+            <th>Marino 2023*</th>
+            <th>TA POLINES 2025</th>
+            <th>APHELION (v1.3)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sensor</td>
+            <td>MPU6050, soil capacitive, DHT22, piezometer (simulasi)</td>
+            <td>ESP32 + soil capacitive*</td>
+            <td>MPU6050, SW-420, soil</td>
+            <td><strong>ADXL345 Soft-I2C 20 Hz</strong> (kemiringan &amp; getaran; MPU-6050 cadangan), Soil Resistif AO 4000/1550 (+DHT22 info)</td>
+          </tr>
+          <tr>
+            <td>Komunikasi</td>
+            <td>LoRa SX1276 ke hub Arduino</td>
+            <td>Wi-Fi -&gt; ThingSpeak*</td>
+            <td>Wi-Fi HTTP -&gt; Laravel/MySQL</td>
+            <td>Wi-Fi -&gt; Firebase RTDB (region SG) + Auth akun perangkat</td>
+          </tr>
+          <tr>
+            <td>Antarmuka</td>
+            <td>Serial monitor, SOS ke GSI</td>
+            <td>Dashboard cloud*</td>
+            <td>Web dashboard + Telegram</td>
+            <td>Aplikasi mobile Android Flutter (<strong>TERRA</strong>) + LCD Box A</td>
+          </tr>
+          <tr>
+            <td>Level Status</td>
+            <td>Probabilitas ML (ExtraTrees)</td>
+            <td>Tidak dirinci</td>
+            <td>4 level (Normal/Siaga/Waspada/Awas)</td>
+            <td>3 level dari 3 parameter inti (threshold empiris 27 Nov + TC-09)</td>
+          </tr>
+          <tr>
+            <td>Validasi</td>
+            <td>Wokwi + hardware; dataset n=23</td>
+            <td>Uji hidrologis*</td>
+            <td>Simulasi akuarium + evaluasi BPBD</td>
+            <td>Kalibrasi lab 27 Nov (<strong>697 sampel CSV</strong>), uji papan miring TC-09, QoS &amp; ML</td>
+          </tr>
+          <tr>
+            <td>Keterbatasan</td>
+            <td>Piezometer simulasi; data ML kecil</td>
+            <td>Ketergantungan cloud*</td>
+            <td>Tanpa backup lokal, tanpa autentikasi</td>
+            <td>Wi-Fi only (alarm lokal tetap independen), tanpa buffer SD card, uji lab</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:7.3pt;color:var(--slate-500);margin-top:4px;">*Ringkasan referensi pembanding bersumber dari tinjauan pustaka TA POLINES; verifikasi sitasi terhadap makalah primer dilakukan pada penyusunan laporan akhir.</p>
+    <div class="callout callout-green">
+      <div class="callout-title">Kontribusi Teknis yang Diklaim</div>
+      (1) Penetapan threshold tiga level langsung dari data percobaan miniatur (uji lab 27 Nov untuk Soil &amp; Getaran serta uji papan miring TC-09), bukan menyalin angka statis jurnal; (2) konsolidasi pembacaan kemiringan &amp; getaran digital 20 Hz melalui ADXL345 Soft-I2C (peak-hold terpisah 1,5 dtk) menggantikan sensor biner SW-420; (3) isolasi bus I2C LCD vs sensor dan arsitektur Custom 2 Box; (4) evaluasi kuantitatif QoS dan integrasi aplikasi Flutter <strong>TERRA</strong> ber-autentikasi serta riset model ML pada dataset 697 sampel.
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <span>APHELION · PRD v1.3 · Arsitektur Sistem &amp; Gap Analysis</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 5 / 14</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  HALAMAN 6: SPESIFIKASI KOMPONEN HARDWARE                    -->
+<!-- ============================================================ -->
+<div class="a4-sheet">
+
+  <div class="section avoid-break" id="sec-06">
     <div class="section-num">§ 06</div>
-    <h2>Spesifikasi Komponen Hardware (Aktual)</h2>
+    <h2>Spesifikasi Komponen Hardware &amp; Enclosure (Aktual 2 Des 2026)</h2>
+    <p>Daftar komponen perangkat keras terpasang, modul panel mekanis, serta cadangan riset yang seluruh biayanya diselaraskan dengan nota pembelian tim per 2 Desember 2026.</p>
     <div class="table-wrapper">
       <table>
         <thead>
@@ -751,247 +1139,762 @@
             <th>#</th>
             <th>Komponen</th>
             <th>Spesifikasi Teknis</th>
-            <th>Fungsi dalam Sistem</th>
-            <th>Realisasi</th>
+            <th>Fungsi &amp; Status Aktif</th>
+            <th class="td-right">Realisasi</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>1</td>
-            <td><strong>ESP32-D 38-Pin + Expansion Board 38-Pin</strong></td>
-            <td>Dual-core 240 MHz, Wi-Fi/BT, logika 3.3V, shield 38-pin (rail 3.3V/5V/GND)</td>
-            <td>Edge node utama, pembacaan 3 sensor inti, klasifikasi lokal &amp; publisher Firebase</td>
-            <td>Rp 0 (Tim)</td>
+            <td class="td-id">1</td>
+            <td><strong>ESP32-D 38-Pin + Expansion Shield</strong></td>
+            <td>Dual-core 240 MHz, Wi-Fi/BT, logika 3,3V, terminal baris S/V/G pada <strong>Box B</strong></td>
+            <td>Edge node utama, klasifikasi lokal Core 1, Wi-Fi/Firebase Auth Core 0 <span class="status-pill-ok">AKTIF</span></td>
+            <td class="td-right">Rp 0 (Tim)</td>
           </tr>
           <tr>
-            <td>2</td>
-            <td><strong>MPU-6050</strong></td>
-            <td>6-DoF IMU (3-axis gyro + accel), I2C addr <code>0x68</code> (<code>AD0→GND</code>)</td>
-            <td><strong>Parameter Inti 1:</strong> Deteksi kemiringan lereng (Roll &amp; Pitch)</td>
-            <td>Rp 26.000</td>
-          </tr>
-          <tr>
-            <td>3</td>
+            <td class="td-id">2</td>
             <td><strong>ADXL345 3-Axis Digital</strong></td>
-            <td>Akselerometer 3-axis 13-bit, Soft-I2C <code>0x53</code> (<code>CS→3V3</code>, <code>SDO→GND</code>)</td>
-            <td><strong>Parameter Inti 2:</strong> Deteksi getaran &amp; delta guncangan tanah (pengganti SW-420)</td>
-            <td>Rp 42.885</td>
+            <td>Akselerometer 13-bit, Soft-I2C <code>0x53</code> (<code>GPIO 13/23</code>, <code>CS-&gt;3V3</code>, <code>SDO-&gt;GND</code>), 20 Hz</td>
+            <td><strong>Parameter Inti 1 &amp; 2:</strong> Kemiringan lereng &amp; delta getaran (peak-hold 1,5s) <span class="status-pill-ok">AKTIF</span></td>
+            <td class="td-right">Rp 42.885</td>
           </tr>
           <tr>
-            <td>4</td>
-            <td><strong>Soil Moisture (PCB Komparator / Resistif)</strong></td>
-            <td>Output analog <code>AO</code> (0–3.3V, ADC1 12-bit), VCC 3.3V (jangan pakai <code>DO</code>)</td>
-            <td><strong>Parameter Inti 3:</strong> Mengukur kadar air / kelembapan tanah</td>
-            <td>Rp 10.000</td>
+            <td class="td-id">3</td>
+            <td><strong>MPU-6050 (6-DoF IMU)</strong></td>
+            <td>Gyro + accel 3-sumbu, I2C Bus 1 <code>0x68</code> (<code>GPIO 21/22</code>, <code>AD0-&gt;GND</code>)</td>
+            <td>Sensor kemiringan cadangan / dilepas sementara pada firmware ADXL-only <span class="status-pill-wip">CADANGAN</span></td>
+            <td class="td-right">Rp 26.000</td>
           </tr>
           <tr>
-            <td>5</td>
+            <td class="td-id">4</td>
+            <td><strong>Soil Moisture PCB Komparator</strong></td>
+            <td>Probe resistif + PCB LM393, output analog <code>AO</code> -&gt; <code>GPIO 35</code> (ADC1 12-bit, 3,3V)</td>
+            <td><strong>Parameter Inti 3:</strong> Kadar air tanah (kalibrasi 4000/1550; 55%/78%) <span class="status-pill-ok">AKTIF</span></td>
+            <td class="td-right">Rp 10.000</td>
+          </tr>
+          <tr>
+            <td class="td-id">5</td>
             <td><strong>DHT22 &amp; LCD 16x2 I2C</strong></td>
-            <td>DHT22 1-Wire 3.3V; LCD 16x2 backpack I2C <code>0x27</code> (5V VIN)</td>
-            <td>Info lingkungan (suhu/kelembapan udara, non-pemicu) &amp; tampilan status lokal</td>
-            <td>Rp 0 (Tim)</td>
+            <td>DHT22 (<code>GPIO 4</code>, 3,3V) &amp; LCD 16x2 backpack <code>0x27</code> (<code>GPIO 32/33</code>, wajib <code>5V VIN</code>)</td>
+            <td>Panel informasi udara (non-pemicu) &amp; tampilan status di <strong>Box A</strong> <span class="status-pill-ok">AKTIF</span></td>
+            <td class="td-right">Rp 0 (Tim)</td>
           </tr>
           <tr>
-            <td>6</td>
+            <td class="td-id">6</td>
             <td><strong>Active Buzzer 2-Pin &amp; LED Tri-State</strong></td>
-            <td>Buzzer aktif 2-pin; LED Biru (Aman), Kuning (Waspada), Merah (Bahaya) + 220–330Ω</td>
-            <td>Alarm audio (kedip 250 ms saat BAHAYA) dan indikator visual lokal independen</td>
-            <td>Rp 4.500</td>
+            <td>Buzzer aktif 2-pin (<code>GPIO 18</code>); LED Biru/Kuning/Merah (<code>GPIO 14/26/5</code>) + resistor 220-330 ohm</td>
+            <td>Alarm audio (kedip 250 ms saat BAHAYA) &amp; visual independen di <strong>Box A</strong> <span class="status-pill-ok">AKTIF</span></td>
+            <td class="td-right">Rp 4.500</td>
           </tr>
           <tr>
-            <td>7</td>
-            <td><strong>2× MG996R Servo + 2× Metal Horn 25T</strong></td>
-            <td>Servo torsi tinggi 180° (pinjam kating) + 2× horn metal 25T panjang</td>
-            <td>Mekanisme penggerak kemiringan bertahap pada miniatur lereng</td>
-            <td>Rp 41.600</td>
+            <td class="td-id">7</td>
+            <td><strong>Custom 2 Box Enclosure (Temins)</strong></td>
+            <td><strong>Box A</strong> (pelubangan panel LCD, 3 LED, Buzzer, DHT22) + <strong>Box B</strong> (ESP32 Shield &amp; Soil PCB)</td>
+            <td>Proteksi enclosure modular; opsi custom lubang Rp 60rb (estimasi jadi Kam 3 Des) <span class="status-pill-wip">ORDER 1 DES</span></td>
+            <td class="td-right">Rp 60.000</td>
           </tr>
           <tr>
-            <td>8</td>
+            <td class="td-id">8</td>
+            <td><strong>Taffware Gantungan Dinding (6 pcs)</strong></td>
+            <td>Hook tempel dinding/kaca tanpa paku (Anggi Smart Store, SPX Instant Anisa)</td>
+            <td>Pemasangan panel kontrol <strong>Box A</strong> secara rapi pada dinding akuarium <span class="status-pill-wip">ORDER 2 DES</span></td>
+            <td class="td-right">Rp 17.472</td>
+          </tr>
+          <tr>
+            <td class="td-id">9</td>
             <td><strong>Akuarium Akrilik Nikita</strong></td>
-            <td>Dimensi 40×25×28 cm, bahan akrilik bening</td>
-            <td>Wadah miniatur lereng tanah untuk percobaan TC-09 &amp; demo dosen</td>
-            <td>Rp 177.700</td>
+            <td>Bak uji transparan ukuran 40 x 25 x 28 cm</td>
+            <td>Wadah simulasi lereng tanah &amp; air untuk percobaan TC-09 serta demo dosen <span class="status-pill-ok">DITERIMA</span></td>
+            <td class="td-right">Rp 177.700</td>
           </tr>
           <tr>
-            <td>9</td>
-            <td><strong>SW-420 (Dibeli Awal / Non-Aktif)</strong></td>
-            <td>Sensor getaran digital biner (digantikan ADXL345 Soft-I2C)</td>
-            <td>Dibeli di tahap awal sebelum migrasi ke ADXL345; disimpan sebagai cadangan/arsip</td>
-            <td>Rp 8.000</td>
+            <td class="td-id">10</td>
+            <td><strong>2x MG996R Servo + 2x Metal Horn 25T</strong></td>
+            <td>Servo torsi tinggi (pinjam kating) + 2x horn panjang metal 25T pada <code>GPIO 19</code></td>
+            <td>Aktuator kemiringan uji; kontrol firmware dihapus sementara 1 Des <span class="status-pill-opt">OPSIONAL</span></td>
+            <td class="td-right">Rp 41.600</td>
+          </tr>
+          <tr>
+            <td class="td-id">11</td>
+            <td><strong>Vibration Sensor SW-420</strong></td>
+            <td>Modul deteksi getaran biner (DO) tahap awal</td>
+            <td>Digantikan ADXL345 digital 20 Hz untuk akurasi berjenjang <span class="status-pill-opt">ARSIP</span></td>
+            <td class="td-right">Rp 8.000</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <div class="kv-row" style="margin-top:8px; border-top: 2px solid var(--slate-200); padding-top:8px;">
-      <span class="kv-key" style="font-weight:700;">TOTAL REALISASI ANGGARAN (NOTA AKTUAL)</span>
-      <span class="kv-val" style="color:var(--blue-600); font-size:10pt;">Rp 310.685 (≈ Rp 51.800/orang · Anisa Rp 182.200 + Jizdan Rp 128.485)</span>
+    <div class="total-bar">
+      <div>
+        <div style="font-size:8pt;font-weight:700;color:var(--slate-900);">TOTAL PROYEK TERKALKULASI (Lunas Nota Rp 328.157 + Order Box Temins Rp 60.000)</div>
+        <div style="font-size:7.3pt;color:var(--slate-500);">Catatan: Total bersih menjadi <strong>Rp 383.657</strong> (~Rp 63.950/orang) apabila Buzzer Anisa (Rp 4.500) tidak direimburse.</div>
+      </div>
+      <div style="text-align:right;font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;">
+        <div style="font-size:12pt;font-weight:800;color:var(--blue-700);">Rp 388.157</div>
+        <div style="font-size:7.2pt;color:var(--slate-600);">~Rp 64.700 / anggota (6 org)</div>
+      </div>
     </div>
   </div>
 
-  <div class="section avoid-break">
+  <div class="doc-footer">
+    <span>APHELION · PRD v1.3 · Spesifikasi Komponen Hardware</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 6 / 14</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  HALAMAN 7: MASTER PINOUT & REKAYASA HARDWARE                -->
+<!-- ============================================================ -->
+<div class="a4-sheet">
+
+  <div class="section avoid-break" id="sec-07">
     <div class="section-num">§ 07</div>
     <h2>Master Pinout ESP32-D 38-Pin + Extension Board (Baris S)</h2>
-<div class="table-wrapper"><table><thead><tr><th>GPIO (Baris S)</th><th>Komponen</th><th>Bus / Mode</th><th>Daya &amp; Catatan Penting</th></tr></thead><tbody><tr><td><span class="pin-sda">GPIO 32</span> / <span class="pin-scl">GPIO 33</span></td><td>LCD 16x2 I2C (<code>0x27</code>)</td><td>I2C Bus 0 (<code>Wire</code>)</td><td><code>5V (VIN)</code> / <code>GND</code> — wajib 5V agar kontras terang</td></tr><tr><td><span class="pin-sda">GPIO 21</span> / <span class="pin-scl">GPIO 22</span></td><td>MPU-6050 (<code>0x68</code>) [Cadangan]</td><td>I2C Bus 1 (<code>TwoWire(1)</code>)</td><td><code>3V3</code> / <code>GND</code> — dilepas sementara pada firmware ADXL-only</td></tr><tr><td><span class="pin-gpio">GPIO 13</span> / <span class="pin-gpio">GPIO 23</span></td><td>ADXL345 (<code>0x53</code>) SDA / SCL [Aktif]</td><td>Soft-I2C (20 Hz)</td><td><code>3V3</code> / <code>GND</code> — <strong>WAJIB <code>CS → 3V3</code></strong>; kemiringan &amp; getaran (0,50g/2,00g)</td></tr><tr><td><span class="pin-adc">GPIO 35</span></td><td>Soil Moisture (PCB Komparator)</td><td>Analog (ADC1_CH7)</td><td><code>3V3</code> / <code>GND</code> — pakai <strong><code>AO</code></strong> (kalibrasi 4000/1550; 55%/78%)</td></tr><tr><td><span class="pin-gpio">GPIO 4</span></td><td>DHT22 (<code>DATA / OUT</code>)</td><td>Digital 1-Wire</td><td><code>3V3</code> / <code>GND</code> — dipasang di <strong>Box A (Panel)</strong>; info udara</td></tr><tr><td><span class="pin-gpio">GPIO 18</span></td><td>Buzzer Aktif 2-Pin (<code>+</code>)</td><td>Digital Out</td><td><strong>Box A (Panel)</strong>, kaki <code>-</code> → <code>GND</code></td></tr><tr><td><span class="pin-gpio">GPIO 14 / 26 / 5</span></td><td>LED Biru / Kuning / Merah</td><td>Digital Out</td><td><strong>Box A (Panel)</strong>: AMAN (14), WASPADA (26), BAHAYA (5); resistor 220–330Ω</td></tr><tr><td><span class="pin-gpio">GPIO 19 (16, 17, 25, 27)</span></td><td>Servo / Pin Cadangan [Opsional]</td><td>PWM LEDC / GPIO</td><td>Kontrol servo <code>GPIO 19</code> dihapus sementara 1 Des (status opsional)</td></tr></tbody></table></div><div class="callout callout-amber"><div class="callout-title">Master Pinout Acuan (<code>landslide_esp32_adxl_softi2c.ino</code>)</div>Semua kabel sinyal masuk ke <strong>baris S (Signal)</strong> extension board, bukan baris V/G, dan semua <code>GND</code> menyatu (<em>common ground</em>). <strong>Pin DILARANG:</strong> <code>GPIO 6–11</code> (Flash internal), <code>GPIO 0, 2, 12, 15</code> (Strapping kritis), <code>GPIO 1, 3</code> (Serial USB).</div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>GPIO (Baris S)</th>
+            <th>Komponen</th>
+            <th>Bus / Mode</th>
+            <th>Distribusi Box, Daya &amp; Catatan Teknis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nowrap"><span class="pin-sda">GPIO 32</span> / <span class="pin-scl">GPIO 33</span></td>
+            <td>LCD 16x2 I2C (<code>0x27</code>)</td>
+            <td>I2C Bus 0 (<code>Wire</code>)</td>
+            <td><strong>Box A (Panel):</strong> catu <code>5V (VIN)</code> / <code>GND</code> agar kontras layar maksimal</td>
+          </tr>
+          <tr>
+            <td class="nowrap"><span class="pin-gpio">GPIO 13</span> / <span class="pin-gpio">GPIO 23</span></td>
+            <td>ADXL345 (<code>0x53</code>) SDA / SCL</td>
+            <td>Soft-I2C (20 Hz)</td>
+            <td><strong>Sensor Aktif:</strong> catu <code>3V3</code> / <code>GND</code>; wajib hubungkan <strong><code>CS -&gt; 3V3</code></strong> &amp; <code>SDO -&gt; GND</code></td>
+          </tr>
+          <tr>
+            <td class="nowrap"><span class="pin-sda">GPIO 21</span> / <span class="pin-scl">GPIO 22</span></td>
+            <td>MPU-6050 (<code>0x68</code>)</td>
+            <td>I2C Bus 1 (<code>TwoWire(1)</code>)</td>
+            <td><strong>Cadangan:</strong> catu <code>3V3</code> / <code>GND</code>; dilepas sementara pada build ADXL-only</td>
+          </tr>
+          <tr>
+            <td class="nowrap"><span class="pin-adc">GPIO 35</span></td>
+            <td>Soil Moisture Komparator</td>
+            <td>Analog (ADC1_CH7)</td>
+            <td><strong>Box B (PCB):</strong> catu <code>3V3</code> / <code>GND</code>; gunakan pin analog <strong><code>AO</code></strong> (hindari <code>DO</code>)</td>
+          </tr>
+          <tr>
+            <td class="nowrap"><span class="pin-gpio">GPIO 4</span></td>
+            <td>DHT22 (<code>DATA / OUT</code>)</td>
+            <td>Digital 1-Wire</td>
+            <td><strong>Box A (Panel):</strong> catu <code>3V3</code> / <code>GND</code>; pembacaan suhu &amp; RH informasional</td>
+          </tr>
+          <tr>
+            <td class="nowrap"><span class="pin-gpio">GPIO 18</span></td>
+            <td>Active Buzzer 2-Pin (<code>+</code>)</td>
+            <td>Digital Out</td>
+            <td><strong>Box A (Panel):</strong> kutub positif ke <code>GPIO 18</code>, kutub <code>-</code> langsung ke <code>GND</code></td>
+          </tr>
+          <tr>
+            <td class="nowrap"><span class="pin-gpio">GPIO 14 / 26 / 5</span></td>
+            <td>LED Biru / Kuning / Merah</td>
+            <td>Digital Out</td>
+            <td><strong>Box A (Panel):</strong> AMAN (14), WASPADA (26), BAHAYA (5) dengan resistor seri 220-330 ohm</td>
+          </tr>
+          <tr>
+            <td class="nowrap"><span class="pin-gpio">GPIO 19 (16,17,25,27)</span></td>
+            <td>Servo / Pin Cadangan</td>
+            <td>PWM LEDC / GPIO</td>
+            <td><strong>Opsional:</strong> kontrol servo <code>GPIO 19</code> dihapus sementara 1 Des (catu eksternal 5V jika aktif)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-amber">
+      <div class="callout-title">Acuan Master Pinout (Firmware: Sistem_Mitigasi_Longsor_ADXL_Servo_27Nov2026.ino)</div>
+      Seluruh kabel sinyal wajib ditancapkan ke <strong>baris S (Signal)</strong> extension board, bukan baris V/G, dengan <em>common ground</em> menyatu. <strong>Pin Dilarang:</strong> <code>GPIO 6-11</code> (Flash SPI internal), <code>GPIO 0, 2, 12, 15</code> (Strapping boot), serta <code>GPIO 1, 3</code> (Serial UART USB).
+    </div>
   </div>
-<div class="section avoid-break">
+
+  <div class="section avoid-break" id="sec-07a">
     <div class="section-num">§ 07A</div>
     <h2>Rekayasa Hardware, Kalibrasi &amp; Ketahanan Firmware</h2>
-<ul>
-<li><strong>Kemiringan (ADXL345 / MPU-6050):</strong> Firmware aktif <code>Sistem_Mitigasi_Longsor_ADXL_Servo_27Nov2026.ino</code> memakai ADXL345 Soft-I2C <code>0x53</code> untuk kemiringan sekaligus getaran (MPU-6050 di <code>21/22</code> sebagai cadangan). Offset datar (perintah Serial <code>'c'</code>) <strong>disimpan permanen ke NVS (<code>Preferences.h</code>)</strong>; batas sementara <code>20° / 35°</code> (hysteresis 2°) siap dikunci lewat TC-09.</li>
-<li><strong>Getaran (ADXL345 Soft-I2C 0x53, 20 Hz):</strong> Membaca 3-sumbu (<code>±2g</code>) dan menghitung delta percepatan antar sampel <code>vibration_delta = √(Δx²+Δy²+Δz²)</code> dengan <strong>peak-hold terpisah per level (1,5 dtk)</strong>. Hasil uji 27 Nov mengunci batas <strong>WASPADA ≥ 0,50 g</strong> dan <strong>BAHAYA ≥ 2,00 g</strong> (noise diam 0–0,018 g, puncak guncangan s/d 5,10 g).</li>
-<li><strong>Kelembapan Tanah (Soil Resistif PCB Komparator):</strong> Membaca pin analog <code>AO</code> di <code>GPIO 35</code> (oversampling 16×) dengan kalibrasi empiris 27 Nov: <strong><code>SOIL_DRY_ADC = 4000</code></strong> (udara 4095 = 0%), <strong><code>SOIL_WET_ADC = 1550</code></strong> (lumpur/air 1505–1725 = 100%), serta batas <strong>WASPADA ≥ 55%</strong> &amp; <strong>BAHAYA ≥ 78%</strong> (hysteresis 3%).</li>
-<li><strong>Ketahanan 24/7 &amp; Enclosure 2 Box:</strong> State <code>SENSOR FAULT</code> aktif bila ADXL &amp; Soil putus bersamaan; rangkaian dibagi rapi ke <strong>Custom Box A</strong> (panel LCD, LED, Buzzer, DHT22 + gantungan Taffware) dan <strong>Box B</strong> (ESP32 Shield + PCB Soil), sementara kontrol servo di <code>GPIO 19</code> berstatus opsional sebelum integrasi Core 0 + WDT.</li></ul>
+    <ul>
+      <li><strong>Kemiringan Lereng (ADXL345 Soft-I2C <code>0x53</code>):</strong> Firmware aktif 27 Nov memakai ADXL345 untuk menghitung sudut Roll &amp; Pitch sekaligus getaran (MPU-6050 di <code>21/22</code> sebagai cadangan). Kalibrasi titik datar melalui perintah Serial <code>'c'</code> <strong>disimpan permanen ke NVS (<code>Preferences.h</code>)</strong> sehingga nol referensi tetap terjaga setelah restart. Batas sementara <code>20 deg / 35 deg</code> (hysteresis 2 deg) akan dikunci final pada TC-09 (Kerkom Kam 3 Des).</li>
+      <li><strong>Getaran Tanah (ADXL345 20 Hz Delta-G):</strong> Sampling 50 ms rentang <code>+-2g</code> menghitung selisih vektor <code>vibration_delta = sqrt(dx^2 + dy^2 + dz^2)</code> dengan mekanisme <strong>peak-hold terpisah per level selama 1,5 detik</strong>. Uji lab 27 Nov mengunci batas <strong>WASPADA &ge; 0,50 g</strong> dan <strong>BAHAYA &ge; 2,00 g</strong> (noise diam terukur 0,000-0,018 g; getaran sedang 0,58-1,75 g; puncak kejut 2,06-5,10 g).</li>
+      <li><strong>Kelembapan Tanah (Soil Resistif PCB Komparator):</strong> Membaca pin analog <code>AO</code> di <code>GPIO 35</code> dengan oversampling 16x setiap 250 ms dan deteksi fault kabel. Hasil kalibrasi 27 Nov mengunci konstanta <strong><code>SOIL_DRY_ADC = 4000</code></strong> (udara 4095 = 0%), <strong><code>SOIL_WET_ADC = 1550</code></strong> (lumpur/air 1505-1725 = 100%), serta batas <strong>WASPADA &ge; 55%</strong> &amp; <strong>BAHAYA &ge; 78%</strong> (hysteresis 3%).</li>
+      <li><strong>Ketahanan 24/7 &amp; Enclosure 2 Box:</strong> Firmware mengaktifkan state <code>SENSOR FAULT</code> apabila ADXL345 dan Soil terdeteksi putus bersamaan, memisahkan task Wi-Fi/Firebase pada FreeRTOS Core 0 serta Watchdog Timer (WDT), dengan kontrol servo <code>GPIO 19</code> berstatus opsional menunggu keputusan final tim pada Minggu 6.</li>
+    </ul>
   </div>
+
   <div class="doc-footer">
-    <span>APHELION · PRD v1.3</span>
-    <span>Halaman 4</span>
+    <span>APHELION · PRD v1.3 · Master Pinout &amp; Rekayasa Kalibrasi</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 7 / 14</span>
   </div>
 </div>
 
 <!-- ============================================================ -->
-<!--  HALAMAN 5 — FUNCTIONAL & NON-FUNCTIONAL REQUIREMENTS        -->
+<!--  HALAMAN 8: FUNCTIONAL REQUIREMENTS                          -->
 <!-- ============================================================ -->
-<div class="a4-sheet page-break">
+<div class="a4-sheet">
 
-  <div class="section avoid-break">
+  <div class="section avoid-break" id="sec-08">
     <div class="section-num">§ 08</div>
     <h2>Functional Requirements (FR)</h2>
-<div class="table-wrapper"><table><thead><tr><th>ID</th><th>Requirement</th><th>Deskripsi</th><th>Prioritas</th><th>MoSCoW</th></tr></thead><tbody><tr><td><code>FR-01</code></td><td>Pembacaan Kemiringan</td><td>MPU-6050 membaca Roll, Pitch, dan sudut total tiap 100 ms dengan complementary filter</td><td><span class="priority-high">Tinggi</span></td><td><span class="tag-must">Must</span></td></tr><tr><td><code>FR-02</code></td><td>Kelembapan Tanah</td><td>Soil Moisture PCB Komparator (<code>AO</code>) di ADC1 <code>GPIO 35</code>, oversampling, konversi % via kalibrasi</td><td><span class="priority-high">Tinggi</span></td><td><span class="tag-must">Must</span></td></tr><tr><td><code>FR-03</code></td><td>Getaran ADXL345</td><td>ADXL345 Soft-I2C (<code>GPIO 13/23</code>, <code>0x53</code>) membaca delta percepatan (<code>vibration_delta</code>) &amp; indeks <code>vibration</code></td><td><span class="priority-high">Tinggi</span></td><td><span class="tag-must">Must</span></td></tr><tr><td><code>FR-04</code></td><td>Wi-Fi &amp; NTP</td><td>Konek otomatis saat boot dan sinkronisasi waktu NTP</td><td><span class="priority-high">Tinggi</span></td><td><span class="tag-must">Must</span></td></tr><tr><td><code>FR-05</code></td><td>Autentikasi</td><td>ESP32 dan Flutter terautentikasi Firebase Auth; Login Google di aplikasi TERRA</td><td><span class="priority-high">Tinggi</span></td><td><span class="tag-must">Must</span></td></tr><tr><td><code>FR-06</code></td><td>Publish RTDB</td><td>Tiap 1 s ke <code>/realtime</code>: roll, pitch, moisture, soil_raw_adc, vibration, vibration_delta, air_temp, air_humidity, LED/buzzer, status, timestamp</td><td><span class="priority-high">Tinggi</span></td><td><span class="tag-must">Must</span></td></tr><tr><td><code>FR-07</code></td><td>Klasifikasi 3 Parameter</td><td>3 level (AMAN/WASPADA/BAHAYA) hanya dari kemiringan, getaran, kelembapan tanah; threshold dari TC-09 + debounce &amp; hysteresis</td><td><span class="priority-high">Tinggi</span></td><td><span class="tag-must">Must</span></td></tr><tr><td><code>FR-08</code></td><td>Alarm Lokal</td><td>Buzzer, LED 3 warna, dan LCD 16x2 tetap bekerja independen tanpa Wi-Fi</td><td><span class="priority-high">Tinggi</span></td><td><span class="tag-must">Must</span></td></tr><tr><td><code>FR-09</code></td><td>Dashboard TERRA</td><td>Gauge kemiringan, kelembapan, getaran, info suhu/kelembapan udara, badge status + alasan real-time</td><td><span class="priority-high">Tinggi</span></td><td><span class="tag-must">Must</span></td></tr><tr><td><code>FR-10</code></td><td>Riwayat Event</td><td>Tulis ke <code>/history/{pushId}</code> saat status berubah (status lama/baru, pemicu, 3 parameter); tampilkan riwayat terbaru</td><td><span class="priority-med">Sedang</span></td><td><span class="tag-should">Should</span></td></tr><tr><td><code>FR-11</code></td><td>Reconnect</td><td>Reconnect Wi-Fi/Firebase dengan exponential backoff</td><td><span class="priority-med">Sedang</span></td><td><span class="tag-should">Should</span></td></tr><tr><td><code>FR-12</code></td><td>Servo Miniatur</td><td>2× MG996R menggerakkan kemiringan bertahap pada miniatur akuarium</td><td><span class="priority-med">Sedang</span></td><td><span class="tag-should">Should</span></td></tr><tr><td><code>FR-13</code></td><td>Notifikasi Lokal</td><td>Local notification saat aplikasi berjalan; push saat tertutup di luar lingkup</td><td><span class="priority-low">Rendah</span></td><td><span class="tag-could">Could</span></td></tr></tbody></table></div>
+    <p>Spesifikasi perilaku sistem pada sisi perangkat keras ESP32, cloud Firebase RTDB + Auth, serta aplikasi klien mobile Android Flutter <strong>TERRA</strong>.</p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Requirement</th>
+            <th>Deskripsi Teknis Terukur</th>
+            <th>Prioritas</th>
+            <th>MoSCoW</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-id"><code>FR-01</code></td>
+            <td>Pembacaan Kemiringan</td>
+            <td>ADXL345 Soft-I2C (<code>0x53</code>, 20 Hz; MPU-6050 cadangan) menghitung sudut Roll, Pitch, dan sudut total dengan kompensasi offset NVS (<code>Preferences.h</code>).</td>
+            <td><span class="priority-high">Tinggi</span></td>
+            <td><span class="tag-must">Must</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-02</code></td>
+            <td>Kelembapan Tanah</td>
+            <td>Soil Moisture PCB Komparator (<code>AO</code>) di ADC1 <code>GPIO 35</code> membaca setiap 250 ms dengan oversampling 16x dan konversi 0-100% dari batas empiris <code>4000/1550</code>.</td>
+            <td><span class="priority-high">Tinggi</span></td>
+            <td><span class="tag-must">Must</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-03</code></td>
+            <td>Getaran Presisi</td>
+            <td>ADXL345 Soft-I2C (<code>GPIO 13/23</code>) menghitung delta vektor percepatan antar sampel 20 Hz (<code>vibration_delta</code>) dengan peak-hold terpisah 1,5 dtk per level.</td>
+            <td><span class="priority-high">Tinggi</span></td>
+            <td><span class="tag-must">Must</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-04</code></td>
+            <td>Wi-Fi &amp; Sinkronisasi NTP</td>
+            <td>ESP32 terhubung otomatis ke Wi-Fi saat boot dan melakukan sinkronisasi waktu NTP untuk validasi stempel waktu lokal dan latensi.</td>
+            <td><span class="priority-high">Tinggi</span></td>
+            <td><span class="tag-must">Must</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-05</code></td>
+            <td>Autentikasi End-to-End</td>
+            <td>ESP32 login via Email/Password Firebase Auth (<code>esp32-node01@aphelion-terra.iot</code>); pengguna TERRA login via Google Sign-In.</td>
+            <td><span class="priority-high">Tinggi</span></td>
+            <td><span class="tag-must">Must</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-06</code></td>
+            <td>Publish Telemetri RTDB</td>
+            <td>Setiap 1 dtk (pada Core 0) mengirim payload JSON ke <code>/realtime</code> mencakup roll, pitch, moisture, soil_raw_adc, vibration, vibration_delta, DHT22, aktuator, status, dan server timestamp.</td>
+            <td><span class="priority-high">Tinggi</span></td>
+            <td><span class="tag-must">Must</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-07</code></td>
+            <td>Klasifikasi 3 Parameter</td>
+            <td>Menetapkan level tertinggi (AMAN/WASPADA/BAHAYA) dari kemiringan, getaran, dan soil AO memakai hysteresis (2 deg / 3%) + peak-hold 1,5 dtk serta fallback <code>SENSOR FAULT</code>.</td>
+            <td><span class="priority-high">Tinggi</span></td>
+            <td><span class="tag-must">Must</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-08</code></td>
+            <td>Alarm Lokal Independen</td>
+            <td>LED 3 warna (<code>GPIO 14/26/5</code>), Buzzer 2-pin (<code>GPIO 18</code>), dan LCD 16x2 (<code>GPIO 32/33</code>) di Custom Box A tetap beroperasi penuh tanpa Wi-Fi.</td>
+            <td><span class="priority-high">Tinggi</span></td>
+            <td><span class="tag-must">Must</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-09</code></td>
+            <td>Dashboard Mobile TERRA</td>
+            <td>Menampilkan badge status utama, pemicu bahaya aktif, angka/gauge kemiringan, getaran, kelembapan tanah, grafik tren, serta info suhu/RH udara DHT22.</td>
+            <td><span class="priority-high">Tinggi</span></td>
+            <td><span class="tag-must">Must</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-10</code></td>
+            <td>Riwayat Perubahan Event</td>
+            <td>Mencatat event ke node <code>/history/{pushId}</code> saat terjadi transisi level status (status lama/baru, parameter pemicu, metrik sensor, timestamp berindeks).</td>
+            <td><span class="priority-med">Sedang</span></td>
+            <td><span class="tag-should">Should</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-11</code></td>
+            <td>Auto-Reconnect &amp; WDT</td>
+            <td>Pemulihan koneksi Wi-Fi/Firebase dengan exponential backoff pada Core 0 serta Hardware Watchdog Timer (WDT) mencegah hang 24/7.</td>
+            <td><span class="priority-med">Sedang</span></td>
+            <td><span class="tag-should">Should</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-12</code></td>
+            <td>Eksplorasi ML Dataset</td>
+            <td>Ekspor log Serial berlabel 697 sampel (CSV/txt) dan integrasi model prediksi risiko pada aplikasi TERRA atau pipeline analitik.</td>
+            <td><span class="priority-med">Sedang</span></td>
+            <td><span class="tag-should">Should</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-13</code></td>
+            <td>Notifikasi Lokal Aplikasi</td>
+            <td>Memicu bunyi/peringatan lokal pada smartphone saat aplikasi TERRA aktif ketika status berubah menjadi WASPADA atau BAHAYA.</td>
+            <td><span class="priority-low">Rendah</span></td>
+            <td><span class="tag-could">Could</span></td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>FR-14</code></td>
+            <td>Simulasi Servo [Opsional]</td>
+            <td>Kontrol servo MG996R di <code>GPIO 19</code> menggerakkan papan miniatur bertahap (status ditangguhkan di branch Kafka per 1 Des).</td>
+            <td><span class="priority-low">Rendah</span></td>
+            <td><span class="tag-could">Could</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-  <div class="section avoid-break">
-    <div class="section-num">§ 09</div>
-    <h2>Non-Functional Requirements (NFR)</h2>
-<div class="table-wrapper"><table><thead><tr><th>ID</th><th>Kategori</th><th>Requirement</th><th>Metrik Target</th></tr></thead><tbody><tr><td><code>NFR-01</code></td><td>Performa</td><td>Latensi end-to-end, diukur dengan timestamp server/NTP (bukan selisih jam HP)</td><td>≤ 2000 ms rata-rata; P95 dilaporkan; 50 siklus</td></tr><tr><td><code>NFR-02</code></td><td>Akurasi sudut</td><td>Galat MPU-6050 vs busur derajat, 0°–45° interval 5°</td><td>MAE ≤ 2°; RMSE dilaporkan</td></tr><tr><td><code>NFR-03</code></td><td>Akurasi moisture</td><td>Klasifikasi kering/lembab/jenuh pada media miniatur vs gravimetri</td><td>≥ 90% benar</td></tr><tr><td><code>NFR-04</code></td><td>QoS</td><td>Packet loss dan data completeness (diterima/dikirim)</td><td>≤ 1% loss (target awal), uji 2 jam</td></tr><tr><td><code>NFR-05</code></td><td>Ketersediaan</td><td>Waktu dengan data terbaru &lt; 5 s dibanding total waktu uji</td><td>≥ 99%</td></tr><tr><td><code>NFR-06</code></td><td>Responsivitas</td><td>Deteksi threshold sampai buzzer/LED aktif</td><td>≤ 500 ms</td></tr><tr><td><code>NFR-07</code></td><td>Biaya</td><td>Total realisasi BOM + miniatur akuarium</td><td>≤ Rp 350.000 (aktual Rp 310.685)</td></tr><tr><td><code>NFR-08</code></td><td>Laju</td><td>Sampling sensor 100 ms; publish RTDB 1000 ms</td><td>-</td></tr><tr><td><code>NFR-09</code></td><td>Usability</td><td>Pengguna baru membaca status tanpa panduan di aplikasi TERRA</td><td>≤ 30 detik</td></tr></tbody></table></div>
-  </div>
+
   <div class="doc-footer">
-    <span>APHELION · PRD v1.3</span>
-    <span>Halaman 5</span>
+    <span>APHELION · PRD v1.3 · Functional Requirements</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 8 / 14</span>
   </div>
 </div>
 
 <!-- ============================================================ -->
-<!--  HALAMAN 6 — ALERT LOGIC, FIREBASE, FLUTTER                 -->
+<!--  HALAMAN 9: NON-FUNCTIONAL REQUIREMENTS & LOGIKA BAHAYA      -->
 <!-- ============================================================ -->
-<div class="a4-sheet page-break">
+<div class="a4-sheet sheet-compact">
 
-  <div class="section avoid-break">
-    <div class="section-num">§ 10</div>
-    <h2>Logika Peringatan Bahaya (Berbasis Data Percobaan)</h2>
-<p>Penentuan status bahaya <strong>hanya menggunakan 3 parameter inti</strong>: <strong>(1) Kemiringan lereng</strong> (MPU-6050), <strong>(2) Getaran tanah</strong> (ADXL345 Soft-I2C), dan <strong>(3) Kelembapan tanah</strong> (Soil Moisture PCB Komparator <code>AO</code>). Data DHT22 (suhu &amp; kelembapan udara) bersifat informasional di dashboard dan tidak memicu alarm. Level tiap parameter dievaluasi terpisah dengan override langsung <code>BAHAYA</code> saat kemiringan ekstrem serta state <code>FAULT</code> bila sensor utama terputus; eskalasi memakai debounce <strong>3 sampel berturut-turut</strong> dan margin hysteresis saat turun agar status tidak berkedip.</p>
-<div class="table-wrapper"><table><thead><tr><th>Status</th><th>1. Kemiringan (ADXL345)</th><th>2. Getaran (ADXL345 20Hz)</th><th>3. Kelembapan (Soil AO)</th><th>Aksi Lokal</th><th>Firebase</th></tr></thead><tbody><tr><td>AMAN</td><td><code>&lt; 20°</code><br><small>[Sementara · cek TC-09]</small></td><td><code>Δa &lt; 0,50 g</code><br><small>[Terkunci · Uji 27 Nov]</small></td><td><code>&lt; 55%</code><br><small>[Terkunci · Uji 27 Nov]</small></td><td>LED Biru (GPIO 14), buzzer mati</td><td><code>"AMAN"</code></td></tr><tr><td>WASPADA</td><td><code>20° - 34,9°</code><br><small>[Sementara · cek TC-09]</small></td><td><code>0,50 - 1,99 g</code><br><small>[Terkunci · Peak-Hold 1,5s]</small></td><td><code>55% - 77,9%</code><br><small>[Terkunci · ADC 4000/1550]</small></td><td>LED Kuning (GPIO 26), buzzer bip lambat</td><td><code>"WASPADA"</code></td></tr><tr><td>BAHAYA</td><td><code>≥ 35°</code><br><small>[Sementara · cek TC-09]</small></td><td><code>≥ 2,00 g</code><br><small>[Terkunci · Uji 27 Nov]</small></td><td><code>≥ 78%</code><br><small>[Terkunci · Hyst 3%]</small></td><td>LED Merah (GPIO 5), buzzer kedip 250 ms</td><td><code>"BAHAYA"</code></td></tr></tbody></table></div>
-<div class="callout callout-blue"><div class="callout-title">Protokol &amp; Hasil Kalibrasi Empiris (27 Nov 2026, 697 Sampel)</div>Pada uji lab langsung di rumah Haqqi (27 Nov), nilai <strong>Soil Moisture (AO)</strong> dikunci dari raw ADC udara <code>4095</code> hingga lumpur/air <code>1505-1725</code> dengan konstanta <code>SOIL_DRY_ADC = 4000</code> dan <code>SOIL_WET_ADC = 1550</code> (batas 55% / 78%), sedangkan <strong>Getaran ADXL345</strong> (20 Hz + peak-hold terpisah per level 1,5 dtk) dikunci di <code>0,50 g / 2,00 g</code> (diam 0-0,018 g, getar sedang 0,58-1,75 g, kuat 2,06-5,10 g). Parameter kemiringan sementara (<code>20° / 35°</code>) akan diverifikasi final menggunakan busur pada kerkom 3 Des (TC-09). Total <strong>697 sampel</strong> juga diekspor ke <code>Dataset_ML_Longsor_Aphelion_27Nov2026.csv</code> untuk eksplorasi ML oleh Kafka.</div>
+  <div class="section avoid-break" id="sec-09">
+    <div class="section-num">§ 09</div>
+    <h2>Non-Functional Requirements (NFR)</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Kategori</th>
+            <th>Requirement Terukur</th>
+            <th>Metrik Target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-id"><code>NFR-01</code></td>
+            <td>Performa Latensi</td>
+            <td>Latensi end-to-end (ESP32 -&gt; Firebase -&gt; TERRA) diukur via server timestamp/NTP (bukan selisih jam HP)</td>
+            <td>&le; 2000 ms rata-rata (P95 dicatat, 50 siklus)</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>NFR-02</code></td>
+            <td>Akurasi Sudut</td>
+            <td>Galat pembacaan kemiringan ADXL345 (atau MPU-6050 cadangan) vs busur derajat pada 0-45 deg interval 5 deg</td>
+            <td>MAE &le; 2 deg; RMSE dilaporkan</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>NFR-03</code></td>
+            <td>Akurasi Soil AO</td>
+            <td>Ketepatan klasifikasi kondisi kering/lembap/jenuh pada media tanah terhadap uji laboratorium &amp; gravimetri</td>
+            <td>&ge; 90% benar (kalibrasi 4000/1550 terkunci)</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>NFR-04</code></td>
+            <td>QoS Jaringan</td>
+            <td>Packet loss dan kelengkapan pesan (diterima vs dikirim) pada kondisi Wi-Fi normal</td>
+            <td>&le; 1% packet loss (uji kontinu 2 jam)</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>NFR-05</code></td>
+            <td>Ketersediaan Data</td>
+            <td>Persentase durasi pengamatan dengan pembaruan data terbaru di bawah 5 detik selama masa uji</td>
+            <td>Uptime &ge; 99%; 0 crash MCU (WDT aktif)</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>NFR-06</code></td>
+            <td>Respons Alarm Lokal</td>
+            <td>Waktu tanggap dari pelanggaran threshold sensor sampai LED &amp; Buzzer Box A aktif menyala</td>
+            <td>&le; 500 ms (independen dari status Wi-Fi)</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>NFR-07</code></td>
+            <td>Efisiensi Anggaran</td>
+            <td>Total pengadaan hardware, miniatur akuarium, Custom 2 Box Temins, &amp; gantungan Taffware</td>
+            <td>&le; Rp 400.000 (proyek Rp 388.157; ~74% di bawah acuan Rp 1,5 jt)</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>NFR-08</code></td>
+            <td>Laju Sampling &amp; Kirim</td>
+            <td>Interval pembacaan sensor aktual vs pengiriman ke Firebase RTDB</td>
+            <td>ADXL 50 ms (20 Hz), Soil 250 ms, DHT 2000 ms; RTDB 1000 ms</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>NFR-09</code></td>
+            <td>Usability TERRA</td>
+            <td>Pengguna baru mampu membaca status bahaya dan tiga nilai parameter inti tanpa panduan manual</td>
+            <td>Waktu pemahaman &le; 30 detik (3/3 penguji)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-  <div class="section avoid-break">
+
+  <div class="section avoid-break" id="sec-10">
+    <div class="section-num">§ 10</div>
+    <h2>Logika Peringatan Bahaya (Berbasis Kalibrasi Empiris)</h2>
+    <p>
+      Penentuan status risiko memakai aturan <strong>highest-level dari tepat 3 parameter inti</strong>: <strong>(1) Kemiringan lereng</strong> (ADXL345 Soft-I2C, kalibrasi offset NVS <code>'c'</code>), <strong>(2) Getaran tanah</strong> (ADXL345 20 Hz delta percepatan dengan peak-hold terpisah 1,5 detik), dan <strong>(3) Kelembapan tanah</strong> (Soil Moisture PCB Komparator <code>AO</code> 16x oversampling). Sensor DHT22 hanya informasional. Untuk mencegah fluktuasi status di perbatasan ambang, diterapkan <strong>hysteresis 2 deg</strong> pada kemiringan dan <strong>3%</strong> pada soil moisture, serta status fallback <code>SENSOR FAULT</code> apabila ADXL345 dan Soil terputus bersamaan.
+    </p>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>1. Kemiringan (ADXL345)</th>
+            <th>2. Getaran (ADXL345 20 Hz)</th>
+            <th>3. Kelembapan (Soil AO)</th>
+            <th>Aksi Lokal (Box A)</th>
+            <th>Nilai Firebase</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AMAN</strong></td>
+            <td><code>&lt; 20 deg</code><br><small style="color:var(--slate-500);">Sementara (finalisasi TC-09)</small></td>
+            <td><code>Delta-a &lt; 0,50 g</code><br><small style="color:#065f46;">Terkunci (Uji 27 Nov)</small></td>
+            <td><code>&lt; 55%</code><br><small style="color:#065f46;">Terkunci (Uji 27 Nov)</small></td>
+            <td>LED Biru (GPIO 14), buzzer mati</td>
+            <td class="td-id"><code>"AMAN"</code></td>
+          </tr>
+          <tr>
+            <td><strong>WASPADA</strong></td>
+            <td><code>20 - 34,9 deg</code><br><small style="color:var(--slate-500);">Sementara (Hyst 2 deg)</small></td>
+            <td><code>0,50 - 1,99 g</code><br><small style="color:#065f46;">Terkunci (Peak-Hold 1,5s)</small></td>
+            <td><code>55 - 77,9%</code><br><small style="color:#065f46;">Terkunci (ADC 4000/1550)</small></td>
+            <td>LED Kuning (GPIO 26), buzzer bip lambat</td>
+            <td class="td-id"><code>"WASPADA"</code></td>
+          </tr>
+          <tr>
+            <td><strong>BAHAYA</strong></td>
+            <td><code>&ge; 35 deg</code><br><small style="color:var(--slate-500);">Sementara (Override cepat)</small></td>
+            <td><code>&ge; 2,00 g</code><br><small style="color:#065f46;">Terkunci (Maks 5,10 g)</small></td>
+            <td><code>&ge; 78%</code><br><small style="color:#065f46;">Terkunci (Hyst 3%)</small></td>
+            <td>LED Merah (GPIO 5), buzzer kedip 250 ms</td>
+            <td class="td-id"><code>"BAHAYA"</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-blue">
+      <div class="callout-title">Protokol &amp; Hasil Uji Lab 27 November 2026 (697 Sampel Dataset)</div>
+      Pada pengujian laboratorium langsung (27 Nov), <strong>Soil Moisture AO</strong> dikunci dari pembacaan udara mentah <code>4095</code> hingga lumpur/air <code>1505-1725</code> memakai konstanta <code>SOIL_DRY_ADC = 4000</code> dan <code>SOIL_WET_ADC = 1550</code> (batas 55% / 78%), sementara <strong>Getaran ADXL345 20 Hz</strong> dikunci di <code>0,50 g / 2,00 g</code> (lantai noise diam 0-0,018 g, getaran sedang 0,58-1,75 g, puncak guncangan kuat 2,06-5,10 g). Ambang sudut kemiringan (20 deg / 35 deg) diverifikasi menggunakan papan miring &amp; busur derajat saat Kerkom 3 Des. Sebanyak <strong>697 sampel</strong> Serial Monitor diekspor menjadi <code>Dataset_ML_Longsor_Aphelion_27Nov2026.csv</code> (AMAN 357, WASPADA 99, BAHAYA 241) untuk eksplorasi ML Kafka.
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <span>APHELION · PRD v1.3 · Non-Functional Requirements &amp; Logika Bahaya</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 9 / 14</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  HALAMAN 10: FIREBASE RTDB, SECURITY RULES & FLUTTER TERRA   -->
+<!-- ============================================================ -->
+<div class="a4-sheet">
+
+  <div class="section avoid-break" id="sec-11">
     <div class="section-num">§ 11</div>
-    <h2>Firebase RTDB, Payload & Security Rules (Live)</h2>
-<div class="two-col"><div><pre style="background:var(--slate-800);color:#e2e8f0;padding:10px;border-radius:8px;font-size:6.8pt;line-height:1.45;">// Project: terra-aphelion-iot (asia-southeast1)
+    <h2>Firebase RTDB, Struktur Payload &amp; Security Rules (Live)</h2>
+    <div class="two-col">
+      <div>
+        <pre class="code-box">// Project: terra-aphelion-iot (asia-southeast1)
 /
-├── realtime/
-│   ├── status           ("AMAN|WASPADA|BAHAYA")
-│   ├── roll, pitch      (number, ° · MPU-6050)
-│   ├── moisture         (number, % · Soil AO)
-│   ├── soil_raw_adc     (int, 0–4095 · GPIO 35)
-│   ├── vibration        (int, 0/1 · ADXL345)
-│   ├── vibration_delta  (number, g · ADXL345)
-│   ├── air_temp, air_humidity (DHT22, info)
-│   ├── led_blue, led_yellow, led_red (0/1)
-│   ├── buzzer_active    (0/1)
-│   └── timestamp        ({".sv":"timestamp"})
-└── history/{pushId}/
-    ├── status_lama, status_baru, pemicu
-    ├── roll, pitch, moisture, vibration
-    └── timestamp</pre></div>
-<div><pre style="background:var(--slate-800);color:#e2e8f0;padding:10px;border-radius:8px;font-size:6.8pt;line-height:1.45;">// Deployed Rules (aktif di Firebase):
++-- realtime/
+|   +-- status           ("AMAN|WASPADA|BAHAYA|FAULT")
+|   +-- roll, pitch      (number, deg; ADXL345 / MPU)
+|   +-- moisture         (number, %; Soil AO 0-100)
+|   +-- soil_raw_adc     (int, 0-4095; GPIO 35)
+|   +-- vibration        (int, 0/1/2; level getar)
+|   +-- vibration_delta  (number, g; ADXL345 20 Hz)
+|   +-- air_temp         (number, C; DHT22 info)
+|   +-- air_humidity     (number, %; DHT22 info)
+|   +-- led_blue, led_yellow, led_red (0/1)
+|   +-- buzzer_active    (0/1)
+|   +-- timestamp        ({".sv": "timestamp"})
++-- history/{pushId}/
+    +-- status_lama, status_baru, pemicu
+    +-- roll, pitch, moisture, vibration_delta
+    +-- timestamp</pre>
+      </div>
+      <div>
+        <pre class="code-box">// Deployed Rules (database.rules.json - Aktif):
 {
   "rules": {
     ".read": "auth != null",
-    ".write": "auth != null"
+    ".write": "auth != null",
+    "history": {
+      ".indexOn": ["timestamp"]
+    }
   }
 }
 
-// Target Hardening sebelum Demo:
-// - realtime/.write: khusus auth.uid ESP32
-// - validasi tipe status &amp; angka sensor
-// - history: append-only saat status berubah</pre></div></div>
-<ul><li>Akun khusus ESP32 (<code>esp32-node01@aphelion-terra.iot</code>, provider Email/Password) sudah aktif per 30 Nov &amp; lulus uji tulis ke <code>/realtime</code> dan <code>/history</code> (rules tetap private <code>auth != null</code>); <code>google-services.json</code> (<code>com.aphelion.terra</code>) &amp; <code>.indexOn: ["timestamp"]</code> sudah live di Firebase.</li>
-<li>Library ESP32: <strong>FirebaseClient</strong> + timestamp <code>ServerValue.TIMESTAMP</code>/NTP agar pengukuran latensi end-to-end valid; dataset uji 697 sampel juga digunakan Kafka untuk riset model ML TERRA.</li></ul>
+// Akun Perangkat Terverifikasi (30 Nov 2026):
+// Email: esp32-node01@aphelion-terra.iot
+// UID  : esp32-aphelion-node01 (Email/Password)
+
+// Target Hardening Sebelum Demo (Minggu 7):
+// - Batasi /realtime &amp; /history/.write khusus UID ESP32
+// - Validasi tipe field status &amp; batas angka sensor</pre>
+      </div>
+    </div>
+    <ul>
+      <li><strong>Autentikasi &amp; Keamanan Privat:</strong> Provider Email/Password dan Google Sign-In aktif pada project <code>terra-aphelion-iot</code>. Kredensial ESP32 (<code>esp32-node01@aphelion-terra.iot</code>) disimpan lokal pada firmware non-publik sehingga database rules tidak pernah dibuka publik (<code>auth != null</code> tetap aktif).</li>
+      <li><strong>Indeks Query &amp; Latensi Valid:</strong> Indeks <code>.indexOn: ["timestamp"]</code> pada <code>/history</code> sudah dideploy ke Firebase Console untuk query riwayat cepat di Flutter. Firmware memakai library <strong>FirebaseClient</strong> dengan <code>ServerValue.TIMESTAMP</code> agar kalkulasi QoS end-to-end bebas dari selisih jam perangkat.</li>
+    </ul>
   </div>
-  <div class="section avoid-break">
+
+  <div class="section avoid-break" id="sec-12">
     <div class="section-num">§ 12</div>
-    <h2>Spesifikasi Aplikasi Flutter (TERRA)</h2>
-<div class="two-col"><div><h3>Stack</h3>
-<div class="kv-row"><span class="kv-key">Nama &amp; Package</span><span class="kv-val">TERRA (<code>com.aphelion.terra</code>)</span></div>
-<div class="kv-row"><span class="kv-key">Framework</span><span class="kv-val">Flutter 3.x, Android</span></div>
-<div class="kv-row"><span class="kv-key">Auth</span><span class="kv-val">firebase_auth + google_sign_in</span></div>
-<div class="kv-row"><span class="kv-key">Data</span><span class="kv-val">firebase_database (stream <code>/realtime</code>)</span></div>
-<div class="kv-row"><span class="kv-key">UI Reference</span><span class="kv-val">Figma TERRA — Flutter UI</span></div></div>
-<div><h3>Layar & Fitur</h3><ul><li>Login Google (terhubung Firebase Auth)</li><li>Dashboard: badge status 3 level, kartu 3 parameter inti (Kemiringan Roll/Pitch, Getaran ADXL345, Kelembapan Tanah) + info lingkungan DHT22</li>
-<li>Grafik Trend Terkini (real-time stream)</li><li>Riwayat: daftar perubahan status + pemicu dari <code>/history</code></li><li>Tentang (tim Aphelion, jurnal rujukan, versi)</li>
-<li>Local notification saat aplikasi berjalan</li></ul></div></div>
+    <h2>Spesifikasi Aplikasi Android Flutter (TERRA)</h2>
+    <div class="two-col">
+      <div>
+        <h3>Arsitektur &amp; Stack Mobile</h3>
+        <div class="kv-row"><span class="kv-key">Nama &amp; Package ID</span><span class="kv-val">TERRA (<code>com.aphelion.terra</code>)</span></div>
+        <div class="kv-row"><span class="kv-key">Framework &amp; Target</span><span class="kv-val">Flutter 3.x, Android SDK</span></div>
+        <div class="kv-row"><span class="kv-key">Autentikasi User</span><span class="kv-val"><code>firebase_auth</code> + <code>google_sign_in</code></span></div>
+        <div class="kv-row"><span class="kv-key">Sinkronisasi Data</span><span class="kv-val"><code>firebase_database</code> (Stream + Query)</span></div>
+        <div class="kv-row"><span class="kv-key">Analitik &amp; Riset</span><span class="kv-val">Eksplorasi Model ML (Dataset 697)</span></div>
+        <div class="kv-row"><span class="kv-key">Acuan Antarmuka</span><span class="kv-val">Figma TERRA Flutter UI + <code>google-services.json</code></span></div>
+      </div>
+      <div>
+        <h3>Layar &amp; Fitur Utama</h3>
+        <ul>
+          <li><strong>Autentikasi Pengguna:</strong> Layar Login Google terhubung ke Firebase Auth agar hanya pengguna terdaftar yang dapat mengakses stream RTDB privat.</li>
+          <li><strong>Dashboard Real-Time:</strong> Badge status utama (AMAN / WASPADA / BAHAYA), indikator parameter pemicu aktif, visualisasi sudut Roll/Pitch (ADXL345), delta getaran (g), persentase Soil AO, dan panel suhu/RH DHT22 informasional.</li>
+          <li><strong>Grafik Tren &amp; Prediksi ML:</strong> Grafik perkembangan parameter terkini ditambah eksplorasi klasifikasi/prediksi risiko berbasis model ML hasil pelatihan dataset 697 sampel uji.</li>
+          <li><strong>Riwayat Event &amp; Tentang:</strong> Daftar transisi status terurut dari <code>/history</code> lengkap dengan nilai sensor saat kejadian, plus informasi tim pengembang APHELION &amp; rujukan jurnal.</li>
+        </ul>
+      </div>
+    </div>
   </div>
+
   <div class="doc-footer">
-    <span>APHELION · PRD v1.3</span>
-    <span>Halaman 6</span>
+    <span>APHELION · PRD v1.3 · Cloud Firebase RTDB &amp; Spesifikasi TERRA</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 10 / 14</span>
   </div>
 </div>
 
 <!-- ============================================================ -->
-<!--  HALAMAN 7 — TESTING, SPRINT, TUPOKSI                       -->
+<!--  HALAMAN 11: RENCANA PENGUJIAN & ROADMAP SPRINT              -->
 <!-- ============================================================ -->
-<div class="a4-sheet page-break">
+<div class="a4-sheet">
 
-  <div class="section avoid-break">
+  <div class="section avoid-break" id="sec-13">
     <div class="section-num">§ 13</div>
-    <h2>Rencana Pengujian & Kriteria Sukses</h2>
-<div class="table-wrapper"><table><thead><tr><th>ID</th><th>Skenario</th><th>Metode</th><th>Kriteria Lulus</th><th>PIC</th></tr></thead><tbody><tr><td><code>TC-01</code></td><td>Akurasi sudut MPU-6050</td><td>Bandingkan dengan busur derajat pada 0°–45° interval 5° (10 titik)</td><td>MAE ≤ 2°, RMSE dilaporkan</td><td>Raffael</td></tr><tr><td><code>TC-02</code></td><td>Kalibrasi Soil AO</td><td>Kering, lembab, jenuh pada media tanah miniatur vs gravimetri</td><td>≥ 90% klasifikasi benar</td><td>Anisa</td></tr><tr><td><code>TC-03</code></td><td>Latensi end-to-end</td><td>50 siklus ESP32 → Firebase SG → Flutter TERRA (timestamp server/NTP)</td><td>Rata-rata ≤ 2 s, P95 dilaporkan</td><td>Raffael</td></tr><tr><td><code>TC-04</code></td><td>Respons alarm lokal</td><td>10 percobaan melewati threshold 3 parameter</td><td>LED &amp; Buzzer aktif ≤ 500 ms</td><td>Anisa</td></tr><tr><td><code>TC-05</code></td><td>Transisi status</td><td>AMAN → WASPADA → BAHAYA → AMAN, uji debounce &amp; hysteresis</td><td>Semua transisi benar, tanpa berkedip</td><td>Haqqi</td></tr><tr><td><code>TC-06</code></td><td>Reconnect Wi-Fi</td><td>Putus 30 s lalu sambung; alarm lokal tetap aktif independen</td><td>Reconnect ≤ 60 s</td><td>Jizdan</td></tr><tr><td><code>TC-07</code></td><td>Stress uptime &amp; QoS</td><td>2 jam kontinu; hitung packet loss &amp; completeness</td><td>0 crash; loss ≤ 1%; uptime ≥ 99%</td><td>Raffael</td></tr><tr><td><code>TC-08</code></td><td>Usability TERRA</td><td>3 pengguna baru membaca status &amp; 3 parameter tanpa panduan</td><td>3/3 berhasil dalam ≤ 30 s</td><td>Kafka</td></tr><tr><td><code>TC-09</code></td><td><strong>Percobaan Threshold 3 Parameter</strong></td><td>Eksperimen bertahap pada miniatur: ubah sudut, beri getaran ADXL345, dan basahi tanah hingga retak/longsor; rekam data stabil–waspada–bahaya</td><td>Diperoleh angka threshold empiris (kemiringan, getaran, kelembapan) + tabel log uji</td><td>Anisa &amp; Haqqi</td></tr><tr><td><code>TC-10</code></td><td><strong>Validasi Getaran ADXL345 (Soft-I2C)</strong></td><td>Ukur <code>vibration_delta</code> saat diam (baseline noise ~0,082 g) vs ketukan/getaran lereng bertingkat</td><td>Threshold di atas noise lantai (≥ 0,10 g), 0 false trigger, respons terukur</td><td>Haqqi &amp; Jizdan</td></tr></tbody></table></div><p style="font-size:7.5pt">Hasil TC-09 dan TC-10 dikerjakan sebelum penguncian firmware final agar batas status di ESP32 dan TERRA 100% berbasis data percobaan.</p>
+    <h2>Rencana Pengujian &amp; Kriteria Sukses (Test Plan)</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Skenario Uji</th>
+            <th>Metode Pengujian</th>
+            <th>Kriteria Lulus &amp; Status</th>
+            <th>PIC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-id"><code>TC-01</code></td>
+            <td>Akurasi Sudut ADXL345</td>
+            <td>Bandingkan sudut firmware vs busur derajat pada papan miring 0-45 deg interval 5 deg (10 titik)</td>
+            <td>MAE &le; 2 deg, RMSE tercatat <span class="status-pill-wip">3 Des</span></td>
+            <td>Raffael</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>TC-02</code></td>
+            <td>Kalibrasi Soil AO</td>
+            <td>Pengukuran titik udara (4095), tanah lembap (~2454), dan lumpur (1505-1725)</td>
+            <td>&ge; 90% benar; 4000/1550 <span class="status-pill-ok">27 Nov OK</span></td>
+            <td>Anisa</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>TC-03</code></td>
+            <td>Latensi End-to-End</td>
+            <td>50 siklus transmisi ESP32 -&gt; Firebase SG -&gt; Flutter TERRA berbasis timestamp server/NTP</td>
+            <td>Rata-rata &le; 2 s, P95 dicatat</td>
+            <td>Raffael</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>TC-04</code></td>
+            <td>Respons Alarm Lokal</td>
+            <td>10 kali pelanggaran threshold berurutan dengan pemutusan Wi-Fi aktif</td>
+            <td>LED &amp; Buzzer Box A aktif &le; 500 ms</td>
+            <td>Anisa</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>TC-05</code></td>
+            <td>Stabilitas Transisi Level</td>
+            <td>Siklus AMAN -&gt; WASPADA -&gt; BAHAYA -&gt; AMAN dengan uji margin hysteresis &amp; peak-hold</td>
+            <td>Transisi akurat tanpa status berkedip</td>
+            <td>Haqqi</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>TC-06</code></td>
+            <td>Reconnect Wi-Fi/Auth</td>
+            <td>Putus AP 30 detik lalu nyalakan ulang; amati auto-reconnect &amp; alarm lokal</td>
+            <td>Reconnect &le; 60 s; 0 restart paksa</td>
+            <td>Jizdan</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>TC-07</code></td>
+            <td>Stress Uptime &amp; QoS</td>
+            <td>Operasi kontinu 2 jam; catat jumlah payload terkirim vs diterima RTDB</td>
+            <td>0 crash; packet loss &le; 1%; uptime &ge; 99%</td>
+            <td>Raffael</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>TC-08</code></td>
+            <td>Usability TERRA</td>
+            <td>3 responden membaca status utama, 3 parameter inti, &amp; riwayat tanpa panduan</td>
+            <td>3/3 berhasil dalam &le; 30 detik</td>
+            <td>Kafka</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>TC-09</code></td>
+            <td>Threshold Miniatur 3 Parameter</td>
+            <td>Uji bertingkat pada akuarium: basahi tanah, beri guncangan, &amp; miringkan papan hingga longsor</td>
+            <td>Soil &amp; Vib selesai 27 Nov; sudut <span class="status-pill-wip">3 Des</span></td>
+            <td>Anisa &amp; Haqqi</td>
+          </tr>
+          <tr>
+            <td class="td-id"><code>TC-10</code></td>
+            <td>Validasi Getaran ADXL345</td>
+            <td>Ukur <code>vibration_delta</code> saat diam (0-0,018 g) vs guncangan terukur + peak-hold 1,5 s</td>
+            <td>0,50 g / 2,00 g; 0 false trigger <span class="status-pill-ok">27 Nov OK</span></td>
+            <td>Haqqi &amp; Jizdan</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-  <div class="section avoid-break">
+
+  <div class="section avoid-break" id="sec-14">
     <div class="section-num">§ 14</div>
-    <h2>Roadmap Sprint &amp; Timeline (8 Minggu - Diselaraskan v1.3, 2 Des 2026)</h2>
-<div class="sprint-grid"><div class="sprint-item done"><div class="sprint-week done">MINGGU 1</div><div class="sprint-title">Inisiasi &amp; Judul</div><div class="sprint-date">28 Okt - 3 Nov</div><span class="sprint-status done">Selesai</span></div><div class="sprint-item done"><div class="sprint-week done">MINGGU 2</div><div class="sprint-title">Riset &amp; Pengadaan</div><div class="sprint-date">4 - 10 Nov</div><span class="sprint-status done">Selesai</span></div><div class="sprint-item done"><div class="sprint-week done">MINGGU 3</div><div class="sprint-title">Rakit Awal &amp; Cloud Setup</div><div class="sprint-date">11 - 23 Nov</div><span class="sprint-status done">Selesai</span></div><div class="sprint-item done"><div class="sprint-week done">MINGGU 4</div><div class="sprint-title">Kalibrasi &amp; Dataset Uji</div><div class="sprint-date">24 - 29 Nov</div><span class="sprint-status done">Selesai</span></div><div class="sprint-item done"><div class="sprint-week done">MINGGU 5</div><div class="sprint-title">Auth ESP32 &amp; Order Box</div><div class="sprint-date">30 Nov - 1 Des</div><span class="sprint-status done">Selesai</span></div><div class="sprint-item active"><div class="sprint-week active">MINGGU 6</div><div class="sprint-title">Box A/B, Wi-Fi &amp; TERRA</div><div class="sprint-date">2 - 8 Des</div><span class="sprint-status active">Berjalan</span></div><div class="sprint-item pending"><div class="sprint-week pending">MINGGU 7</div><div class="sprint-title">Uji QoS, Paper &amp; Video</div><div class="sprint-date">9 - 15 Des</div><span class="sprint-status pending">Mendatang</span></div><div class="sprint-item pending"><div class="sprint-week pending">MINGGU 8</div><div class="sprint-title">Demo Dosen</div><div class="sprint-date">16 - 22 Des</div><span class="sprint-status pending">Showtime</span></div></div><div class="callout callout-green"><div class="callout-title">Urutan Kerja Minggu 6 (2 - 8 Des 2026)</div>(1) Ambil <strong>custom 2 box di Temins</strong> (opsi lubang saja Rp 60.000, jadi Kamis 3 Des) &amp; pasang 6 pcs gantungan Taffware (Anisa) → (2) Kerkom Kamis sore 3 Des: rakit komponen ke <strong>Box A (panel LCD/LED/Buzzer/DHT22)</strong> &amp; <strong>Box B (ESP32 Shield/Soil PCB)</strong> + uji papan miring TC-09 → (3) Integrasi Wi-Fi + login Firebase Auth <code>esp32-node01</code> (<code>auth != null</code>) publish ke <code>/realtime</code> &amp; <code>/history</code> + WDT → (4) Selesaikan aplikasi TERRA + integrasi model ML 697 sampel &amp; putuskan status final servo.</div>
+    <h2>Roadmap Sprint &amp; Timeline (8 Minggu, Sinkron 2 Des 2026)</h2>
+    <div class="sprint-grid">
+      <div class="sprint-item done">
+        <div class="sprint-week done">MINGGU 1</div>
+        <div class="sprint-title">Inisiasi &amp; Judul</div>
+        <div class="sprint-date">28 Okt - 3 Nov</div>
+        <span class="sprint-status done">Selesai</span>
+      </div>
+      <div class="sprint-item done">
+        <div class="sprint-week done">MINGGU 2</div>
+        <div class="sprint-title">Riset &amp; Pengadaan</div>
+        <div class="sprint-date">4 - 10 Nov</div>
+        <span class="sprint-status done">Selesai</span>
+      </div>
+      <div class="sprint-item done">
+        <div class="sprint-week done">MINGGU 3</div>
+        <div class="sprint-title">Rakit &amp; Cloud Setup</div>
+        <div class="sprint-date">11 - 23 Nov</div>
+        <span class="sprint-status done">Selesai</span>
+      </div>
+      <div class="sprint-item done">
+        <div class="sprint-week done">MINGGU 4</div>
+        <div class="sprint-title">Kalibrasi &amp; 697 Data</div>
+        <div class="sprint-date">24 - 29 Nov</div>
+        <span class="sprint-status done">Selesai</span>
+      </div>
+      <div class="sprint-item done">
+        <div class="sprint-week done">MINGGU 5</div>
+        <div class="sprint-title">Auth ESP32 &amp; Box</div>
+        <div class="sprint-date">30 Nov - 1 Des</div>
+        <span class="sprint-status done">Selesai</span>
+      </div>
+      <div class="sprint-item active">
+        <div class="sprint-week active">MINGGU 6</div>
+        <div class="sprint-title">Box A/B, Wi-Fi &amp; TERRA</div>
+        <div class="sprint-date">2 - 8 Des</div>
+        <span class="sprint-status active">Berjalan</span>
+      </div>
+      <div class="sprint-item pending">
+        <div class="sprint-week pending">MINGGU 7</div>
+        <div class="sprint-title">Uji QoS, Paper &amp; Video</div>
+        <div class="sprint-date">9 - 15 Des</div>
+        <span class="sprint-status pending">Mendatang</span>
+      </div>
+      <div class="sprint-item pending">
+        <div class="sprint-week pending">MINGGU 8</div>
+        <div class="sprint-title">Demo Dosen Akhir</div>
+        <div class="sprint-date">16 - 22 Des</div>
+        <span class="sprint-status pending">Showtime</span>
+      </div>
+    </div>
+    <div class="callout callout-green">
+      <div class="callout-title">Rencana Eksekusi Minggu 6 (2 - 8 Desember 2026)</div>
+      <strong>(1)</strong> Ambil <strong>Custom 2 Box Temins</strong> (Rp 60.000, jadi Kamis 3 Des) &amp; terima 6 pcs gantungan Taffware (Anisa) -&gt; <strong>(2)</strong> Kerkom Kamis sore 3 Des: rakit komponen ke <strong>Box A (panel)</strong> &amp; <strong>Box B (controller/soil)</strong> lalu eksekusi uji papan miring TC-01/TC-09 -&gt; <strong>(3)</strong> Integrasi Wi-Fi + login Auth <code>esp32-node01</code> publish <code>/realtime</code> &amp; <code>/history</code> + WDT pada firmware Kafka -&gt; <strong>(4)</strong> Finalisasi UI TERRA + integrasi model ML dataset 697 sampel &amp; kunci keputusan akhir servo <code>GPIO 19</code>.
+    </div>
   </div>
-  <div class="section avoid-break">
+
+  <div class="doc-footer">
+    <span>APHELION · PRD v1.3 · Rencana Pengujian &amp; Roadmap Sprint</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 11 / 14</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  HALAMAN 12: PEMBAGIAN TUGAS TIM & ANGGARAN                  -->
+<!-- ============================================================ -->
+<div class="a4-sheet sheet-compact">
+
+  <div class="section avoid-break" id="sec-15">
     <div class="section-num">§ 15</div>
-    <h2>Pembagian Tugas (Tupoksi) Tim</h2>
+    <h2>Pembagian Tugas (Tupoksi) Tim (Diselaraskan 2 Des 2026)</h2>
     <div class="team-grid">
       <div class="team-card">
         <div class="team-name">Jizdan Yuflikh R.</div>
         <div class="team-nim">NIM: 3.34.25.1.12</div>
-        <span class="team-role role-ketua">Ketua / Firmware</span>
+        <span class="team-role role-ketua">Ketua / Firmware &amp; Auth</span>
         <ul class="team-tasks">
-          <li>Manajemen sprint & integrasi sistem</li>
-          <li>Pemrograman C++ ESP32 & FreeRTOS</li>
-          <li>Integrasi Firebase RTDB & JSON payload</li>
+          <li>Manajemen sprint &amp; integrasi sistem ujung-ke-ujung</li>
+          <li>Pemrograman ESP32, kalibrasi NVS &amp; manajemen PRD</li>
+          <li>Konfigurasi Firebase Auth perangkat &amp; database rules</li>
         </ul>
       </div>
       <div class="team-card">
         <div class="team-name">Haqqi Raya S.</div>
         <div class="team-nim">NIM: 3.34.25.1.11</div>
-        <span class="team-role role-hardware">Hardware / Liaison</span>
+        <span class="team-role role-hardware">Hardware / Sensor</span>
         <ul class="team-tasks">
-          <li>Riset komponen & komunikasi kating</li>
-          <li>Perakitan sirkuit sensor MPU-6050 + Soil</li>
-          <li>Kalibrasi ADC sensor kelembaban tanah</li>
+          <li>Riset komponen &amp; komunikasi pinjaman kating</li>
+          <li>Perakitan sirkuit ADXL345 Soft-I2C + Soil AO (+MPU)</li>
+          <li>Uji kalibrasi empiris &amp; log Serial Monitor (697 sampel)</li>
         </ul>
       </div>
       <div class="team-card">
         <div class="team-name">Kafka Nafisa</div>
         <div class="team-nim">NIM: 3.34.25.1.13</div>
-        <span class="team-role role-mobile">Flutter Mobile</span>
+        <span class="team-role role-mobile">Flutter Mobile, ML &amp; Box</span>
         <ul class="team-tasks">
-          <li>Arsitektur & UI/UX aplikasi Flutter</li>
-          <li>Firebase stream listener real-time</li>
-          <li>Gauge sudut & notifikasi bahaya</li>
+          <li>Arsitektur aplikasi Flutter TERRA &amp; Firebase stream</li>
+          <li>Eksplorasi model ML menggunakan dataset uji 697 sampel</li>
+          <li>Rapikan wiring &amp; order Custom 2 Box enclosure (Temins)</li>
         </ul>
       </div>
       <div class="team-card">
         <div class="team-name">Anisa Aulia</div>
         <div class="team-nim">NIM: 3.34.25.1.04</div>
-        <span class="team-role role-qa">Geoteknik / QA</span>
+        <span class="team-role role-qa">Geoteknik / QA &amp; Panel</span>
         <ul class="team-tasks">
-          <li>Penetapan threshold Aman/Waspada/Bahaya</li>
-          <li>Pengujian alarm lokal Buzzer + LED</li>
-          <li>Penulisan laporan & paper ilmiah</li>
+          <li>Penetapan &amp; validasi threshold AMAN / WASPADA / BAHAYA</li>
+          <li>Pengujian alarm Box A (LED/Buzzer) &amp; pengadaan Taffware</li>
+          <li>Penyusunan paper ilmiah &amp; dokumentasi pengujian</li>
         </ul>
       </div>
       <div class="team-card">
@@ -999,192 +1902,185 @@
         <div class="team-nim">NIM: 3.34.25.1.20</div>
         <span class="team-role role-mech">Mekanikal / Media</span>
         <ul class="team-tasks">
-          <li>Desain & fabrikasi miniatur lereng tanah</li>
-          <li>Mekanisme kemiringan bertahap (servo)</li>
-          <li>Produksi video demo YouTube</li>
+          <li>Desain &amp; fabrikasi miniatur lereng akuarium akrilik</li>
+          <li>Uji papan miring &amp; evaluasi mekanisme servo (opsional)</li>
+          <li>Produksi dokumentasi visual &amp; video demo YouTube</li>
         </ul>
       </div>
       <div class="team-card">
         <div class="team-name">Raffael Deannova I.F</div>
         <div class="team-nim">NIM: 3.34.25.1.22</div>
-        <span class="team-role role-qos">QoS / Laporan</span>
+        <span class="team-role role-qos">QoS / Laporan Akhir</span>
         <ul class="team-tasks">
-          <li>Pengujian QoS (Latency, Packet Loss)</li>
-          <li>Analisis statistik akurasi sensor</li>
-          <li>Penyusunan laporan akhir komprehensif</li>
+          <li>Pengujian QoS (Latensi end-to-end, P95, Packet Loss)</li>
+          <li>Analisis statistik akurasi sudut (MAE/RMSE) vs busur</li>
+          <li>Kompilasi &amp; penyusunan laporan akhir komprehensif</li>
         </ul>
       </div>
     </div>
   </div>
 
-  <div class="doc-footer">
-    <span>APHELION · PRD v1.3</span>
-    <span>Halaman 7</span>
-  </div>
-</div>
-
-<!-- ============================================================ -->
-<!--  HALAMAN 8 — BUDGET, RISIKO, REFERENSI, GLOSARIUM           -->
-<!-- ============================================================ -->
-<div class="a4-sheet page-break">
-
-  <div class="section avoid-break">
+  <div class="section avoid-break" id="sec-16">
     <div class="section-num">§ 16</div>
-    <h2>Anggaran & Realisasi Pengadaan (Update Nota)</h2>
+    <h2>Anggaran &amp; Realisasi Pengadaan (Update 2 Des 2026)</h2>
     <div class="table-wrapper">
       <table>
-        <thead><tr><th>No</th><th>Item Komponen</th><th>Qty</th><th>Realisasi</th><th>Talangan / Sumber</th><th>Status</th></tr></thead>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Item Pengadaan</th>
+            <th>Qty</th>
+            <th class="td-right">Realisasi</th>
+            <th>Sumber Talangan</th>
+            <th>Status</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><td>1</td><td>Nikita Akuarium Akrilik 40×25×28 cm</td><td>1 unit</td><td>Rp 177.700</td><td>Anisa (Online)</td><td>Diterima</td></tr>
-          <tr><td>2</td><td>Sensor ADXL345 3-Axis Digital (SPI/I2C)</td><td>1 pcs</td><td>Rp 42.885</td><td>Jizdan (Shopee)</td><td>Diterima</td></tr>
-          <tr><td>3</td><td>Metal Horn Servo 25T Panjang (Silver &amp; Merah)</td><td>2 pcs</td><td>Rp 41.600</td><td>Jizdan (Online)</td><td>Diterima</td></tr>
-          <tr><td>4</td><td>Sensor MPU-6050 (Gyro + Accel)</td><td>1 pcs</td><td>Rp 26.000</td><td>Jizdan (Tembalang)</td><td>Diterima</td></tr>
-          <tr><td>5</td><td>Sensor Kelembapan Tanah (Soil Resistif + PCB Komparator)</td><td>1 pcs</td><td>Rp 10.000</td><td>Jizdan (Tembalang)</td><td>Diterima</td></tr>
-          <tr><td>6</td><td>Vibration Sensor SW-420 <em>(awal, diganti ADXL345)</em></td><td>1 pcs</td><td>Rp 8.000</td><td>Jizdan (Tembalang)</td><td>Arsip/Cadangan</td></tr>
+          <tr><td class="td-id">1</td><td>Nikita Akuarium Akrilik 40 x 25 x 28 cm</td><td>1 unit</td><td class="td-right">Rp 177.700</td><td>Anisa (Online)</td><td>Diterima</td></tr>
+          <tr><td class="td-id">2</td><td>Sensor ADXL345 3-Axis Digital (SPI/I2C)</td><td>1 pcs</td><td class="td-right">Rp 42.885</td><td>Jizdan (Shopee)</td><td>Diterima</td></tr>
+          <tr><td class="td-id">3</td><td>Metal Horn Servo 25T Panjang (Silver &amp; Merah)</td><td>2 pcs</td><td class="td-right">Rp 41.600</td><td>Jizdan (Online)</td><td>Diterima</td></tr>
+          <tr><td class="td-id">4</td><td>Sensor MPU-6050 (Gyro + Accel) <em>[cadangan]</em></td><td>1 pcs</td><td class="td-right">Rp 26.000</td><td>Jizdan (Tembalang)</td><td>Diterima</td></tr>
+          <tr><td class="td-id">5</td><td>Sensor Soil Moisture (Resistif + PCB Komparator)</td><td>1 pcs</td><td class="td-right">Rp 10.000</td><td>Jizdan (Tembalang)</td><td>Diterima</td></tr>
+          <tr><td class="td-id">6</td><td>Vibration Sensor SW-420 <em>[diganti ADXL345]</em></td><td>1 pcs</td><td class="td-right">Rp 8.000</td><td>Jizdan (Tembalang)</td><td>Arsip</td></tr>
+          <tr><td class="td-id">7</td><td>Active Buzzer Alarm 2-Pin</td><td>1 pcs</td><td class="td-right">Rp 4.500</td><td>Anisa (Tidak direimburse*)</td><td>Tersedia</td></tr>
+          <tr><td class="td-id">8</td><td>Taffware Gantungan Dinding Serbaguna</td><td>1 pack (6)</td><td class="td-right">Rp 17.472</td><td>Anisa (SPX Instant)</td><td>Order 2 Des</td></tr>
+          <tr><td class="td-id">9</td><td>Jasa Custom Lubang 2 Box Enclosure (Box A + Box B)</td><td>2 box</td><td class="td-right">Rp 60.000</td><td>Order via Kafka (Temins)</td><td>Jadi Kam 3 Des</td></tr>
+          <tr><td class="td-id">10</td><td>ESP32-D 38-Pin + Shield, Jumper, DHT22, LCD 16x2, LED</td><td>1 paket</td><td class="td-right">Rp 0</td><td>Milik Tim (Kafka/Raffael/Anisa)</td><td>Tersedia</td></tr>
+          <tr><td class="td-id">11</td><td>Motor Servo MG996R <em>[opsional, ditangguhkan 1 Des]</em></td><td>2 pcs</td><td class="td-right">Rp 0</td><td>Pinjam Kating (Jizdan/Haqqi)</td><td>Cadangan</td></tr>
+          <tr><td class="td-id">12</td><td>Google Firebase RTDB + Auth &amp; Flutter SDK</td><td>1 tenant</td><td class="td-right">Rp 0</td><td>Spark Free Tier</td><td>Aktif</td></tr>
           <tr>
-            <td>7</td>
-            <td>Active Buzzer Alarm 3-Pin Driver</td>
-            <td>1 pcs</td>
-            <td>Rp 4.500</td>
-            <td>Anisa (Gratis / Tidak Usah Diganti*)</td>
-            <td>Tersedia</td>
+            <td colspan="3" style="text-align:right;font-weight:700;background:var(--slate-100);">TOTAL REALISASI PROYEK (Lunas Rp 328.157 + Order Box Rp 60.000; *Rp 383.657 tanpa Buzzer)</td>
+            <td class="td-right" style="font-weight:800;color:var(--blue-700);background:var(--blue-50);">Rp 388.157</td>
+            <td colspan="2" style="background:var(--blue-50);font-weight:600;color:var(--slate-800);">~Rp 64.000 - Rp 64.700 / anggota (6 org)</td>
           </tr>
-          <tr>
-            <td>8</td>
-            <td>Taffware Gantungan Dinding Serbaguna (Anggi Smart Store)</td>
-            <td>1 pack (6 pcs)</td>
-            <td>Rp 17.472</td>
-            <td>Anisa (Shopee SPX Instant)</td>
-            <td>Dipesan 2 Des</td>
-          </tr>
-          <tr>
-            <td>9</td>
-            <td>Jasa Custom Lubang 2 Box Enclosure (Box A Panel + Box B Board)</td>
-            <td>2 box</td>
-            <td>Rp 60.000</td>
-            <td>Order via Kafka (Temins)</td>
-            <td>Jadi Kam 3 Des</td>
-          </tr>
-          <tr>
-            <td>10</td>
-            <td>ESP32-D 38-Pin + Shield 38-Pin, Jumper, DHT22, LCD 16x2, LED</td>
-            <td>1 paket</td>
-            <td>Rp 0</td>
-            <td>Milik Tim (Kafka/Raffael/Anisa)</td>
-            <td>Tersedia</td>
-          </tr>
-          <tr>
-            <td>11</td>
-            <td>Motor Servo MG996R <em>(opsional, kontrol firmware sementara dihapus 1 Des)</em></td>
-            <td>2 pcs</td>
-            <td>Rp 0</td>
-            <td>Pinjam Kating (Jizdan/Haqqi)</td>
-            <td>Cadangan</td>
-          </tr>
-          <tr>
-            <td>12</td>
-            <td>Google Firebase RTDB + Auth (<code>esp32-node01</code>) &amp; Flutter SDK</td>
-            <td>1 tenant</td>
-            <td>Rp 0</td>
-            <td>Free Tier</td>
-            <td>Aktif</td>
-          </tr>
-          <tr><td colspan="3" style="text-align:right;font-weight:700;padding:8px 10px;background:var(--slate-100);">TOTAL PROYEK (Lunas Rp 328.157 + Order Box Rp 60.000; *Rp 383.657 tanpa Buzzer)</td><td style="font-weight:800;color:var(--blue-600);background:var(--blue-50);">Rp 388.157</td><td colspan="2" style="background:var(--blue-50);">≈ Rp 64.000 - Rp 64.700 / anggota (6 org)</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <div class="section avoid-break">
+  <div class="doc-footer">
+    <span>APHELION · PRD v1.3 · Pembagian Tugas &amp; Realisasi Anggaran</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 12 / 14</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  HALAMAN 13: ANALISIS RISIKO & REFERENSI JURNAL              -->
+<!-- ============================================================ -->
+<div class="a4-sheet">
+
+  <div class="section avoid-break" id="sec-17">
     <div class="section-num">§ 17</div>
-    <h2>Analisis Risiko</h2>
+    <h2>Analisis Risiko (R-01 s/d R-10)</h2>
     <div class="table-wrapper">
-      <table class="risk-table">
-        <thead><tr><th>ID</th><th>Risiko</th><th>Dampak</th><th>Kemungkinan</th><th>Mitigasi</th></tr></thead>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Risiko Teknis / Operasional</th>
+            <th>Dampak</th>
+            <th>Peluang</th>
+            <th>Mitigasi Aktif &amp; Status</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr>
-            <td><code>R-01</code></td><td>MPU-6050 drift pada suhu tinggi</td>
-            <td><span class="priority-med">Sedang</span></td>
-            <td><span class="priority-med">Sedang</span></td>
-            <td>Kalibrasi ulang offset pada setiap boot; gunakan complementary filter</td>
-          </tr>
-          <tr>
-            <td><code>R-02</code></td><td>Koneksi Wi-Fi tidak stabil saat demo</td>
-            <td><span class="priority-high">Tinggi</span></td>
-            <td><span class="priority-med">Sedang</span></td>
-            <td>Siapkan hotspot cadangan; implementasi reconnect otomatis dengan backoff</td>
-          </tr>
-          <tr>
-            <td><code>R-03</code></td><td>Firebase rate limit (free tier)</td>
-            <td><span class="priority-med">Sedang</span></td>
-            <td><span class="priority-low">Rendah</span></td>
-            <td>Throttle publish interval ke 1 detik; monitor Firebase usage dashboard</td>
-          </tr>
-          <tr>
-            <td><code>R-04</code></td><td>Sensor soil moisture tidak linier</td>
-            <td><span class="priority-med">Sedang</span></td>
-            <td><span class="priority-high">Tinggi</span></td>
-            <td>Kalibrasi 3 titik (kering/lembab/jenuh) dan gunakan lookup table atau regresi linier</td>
-          </tr>
-          <tr>
-            <td><code>R-05</code></td><td>Keterlambatan penyelesaian Flutter</td>
-            <td><span class="priority-high">Tinggi</span></td>
-            <td><span class="priority-low">Rendah</span></td>
-            <td>Siapkan fallback: web dashboard sederhana menggunakan Firebase Console</td>
-          </tr>
-          <tr>
-            <td><code>R-06</code></td><td>Komponen rusak/terbakar saat perakitan</td>
-            <td><span class="priority-high">Tinggi</span></td>
-            <td><span class="priority-low">Rendah</span></td>
-            <td>Beli 1 unit cadangan untuk ESP32 dan MPU-6050; periksa polaritas sebelum power ON</td>
-          </tr>
-        <tr><td><code>R-07</code></td><td>Wi-Fi putus, data tidak tersimpan (tanpa buffer)</td><td><span class="priority-med">Sedang</span></td><td><span class="priority-med">Sedang</span></td><td>Alarm lokal independen; catat sebagai keterbatasan; buffer SD di luar lingkup</td></tr><tr><td><code>R-08</code></td><td>LCD 5V merusak GPIO I2C 3,3V</td><td><span class="priority-high">Tinggi</span></td><td><span class="priority-med">Sedang</span></td><td>Cek level logika/level shifter sebelum power ON</td></tr><tr><td><code>R-09</code></td><td>Servo menyebabkan brownout ESP32</td><td><span class="priority-high">Tinggi</span></td><td><span class="priority-med">Sedang</span></td><td>Catu 5V terpisah, ground bersama, kapasitor</td></tr><tr><td><code>R-10</code></td><td>Threshold tidak valid pada media sebenarnya</td><td><span class="priority-high">Tinggi</span></td><td><span class="priority-med">Sedang</span></td><td>Kalibrasi eksperimen TC-09 dan debounce/hysteresis</td></tr></tbody>
+          <tr><td class="td-id"><code>R-01</code></td><td>Offset pemasangan miring atau drift sumbu akselerometer</td><td><span class="priority-med">Sedang</span></td><td><span class="priority-med">Sedang</span></td><td>Kalibrasi titik nol <code>'c'</code> tersimpan ke NVS <code>Preferences.h</code>; validasi busur 0-45 deg</td></tr>
+          <tr><td class="td-id"><code>R-02</code></td><td>Koneksi Wi-Fi tidak stabil atau putus saat demo</td><td><span class="priority-high">Tinggi</span></td><td><span class="priority-med">Sedang</span></td><td>Hotspot tethering cadangan + auto-reconnect exponential backoff pada Core 0</td></tr>
+          <tr><td class="td-id"><code>R-03</code></td><td>Melebihi kuota Spark Free Tier Firebase RTDB</td><td><span class="priority-med">Sedang</span></td><td><span class="priority-low">Rendah</span></td><td>Throttle publish ke 1 dtk; indeks <code>/history</code> terpasang agar query hemat bandwidth</td></tr>
+          <tr><td class="td-id"><code>R-04</code></td><td>Respons non-linier sensor Soil Moisture resistif</td><td><span class="priority-med">Sedang</span></td><td><span class="priority-low">Rendah</span></td><td>Terkalibrasi 27 Nov (4000 / 2454 / 1550, oversampling 16x, hysteresis 3%)</td></tr>
+          <tr><td class="td-id"><code>R-05</code></td><td>Keterlambatan integrasi antarmuka aplikasi TERRA</td><td><span class="priority-high">Tinggi</span></td><td><span class="priority-low">Rendah</span></td><td>Firebase Console &amp; panel Box A (LCD/LED/Buzzer) menjadi pemantau langsung</td></tr>
+          <tr><td class="td-id"><code>R-06</code></td><td>Kerusakan komponen atau short wiring saat rakit Box A/B</td><td><span class="priority-high">Tinggi</span></td><td><span class="priority-low">Rendah</span></td><td>Tersedia unit MPU-6050 cadangan &amp; SW-420 arsip; cek polaritas &amp; baris S sebelum ON</td></tr>
+          <tr><td class="td-id"><code>R-07</code></td><td>Kehilangan data cloud sementara saat Wi-Fi terputus</td><td><span class="priority-med">Sedang</span></td><td><span class="priority-med">Sedang</span></td><td>Alarm lokal Box A independen tetap aktif; dicatat sebagai batasan tanpa SD card</td></tr>
+          <tr><td class="td-id"><code>R-08</code></td><td>Konflik tegangan/bus antara LCD 5V &amp; sensor 3,3V</td><td><span class="priority-high">Tinggi</span></td><td><span class="priority-low">Rendah</span></td><td>Pemisahan jalur bus fisik: LCD di <code>GPIO 32/33</code> vs ADXL345 Soft-I2C <code>GPIO 13/23</code></td></tr>
+          <tr><td class="td-id"><code>R-09</code></td><td>Arus puncak servo menyebabkan brownout reset ESP32</td><td><span class="priority-high">Tinggi</span></td><td><span class="priority-low">Rendah</span></td><td>Catu daya 5V eksternal terpisah; kontrol servo sementara ditangguhkan per 1 Des</td></tr>
+          <tr><td class="td-id"><code>R-10</code></td><td>Ketidaksesuaian threshold kemiringan pada media tanah</td><td><span class="priority-high">Tinggi</span></td><td><span class="priority-med">Sedang</span></td><td>Soil &amp; getaran sudah terkunci 27 Nov (697 data); sudut dikunci pada Kerkom 3 Des</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
 
-  <div class="section avoid-break">
+  <div class="section avoid-break" id="sec-18">
     <div class="section-num">§ 18</div>
     <h2>Referensi Jurnal Ilmiah</h2>
-<div class="callout callout-blue"><div class="callout-title">Referensi Utama</div>Amirthavarshini, R., Shamil, A.I.M., Raaj, P.S.A., &amp; Kanimozhi, G. (2026). Harnessing LoRa for real-time landslide monitoring and early alerts in Kerala’s terrain. <em>Geoscience Frontiers</em>, 17, 102242. DOI: 10.1016/j.gsf.2025.102242</div><div class="callout callout-green"><div class="callout-title">Referensi Pendukung</div>[1] Marino, P., et al. (2023). Prototype of an IoT-Based Low-Cost Sensor Network for the Hydrological Monitoring of Landslide-Prone Areas. <em>Sensors</em>, 23(4), 2299. DOI: 10.3390/s23042299<br>[2] Haddad, A., et al. (2025). Implementasi Wireless Sensor Network pada Pendeteksi Tanah Longsor Berbasis IoT dan LoRa. <em>JIRE</em>, 8(1).<br>[3] Aldi, F. &amp; Poetra, M.I.A. (2025). Sistem Deteksi Dini Tanah Longsor Multiple Sensor Berbasis IoT (Tugas Akhir). Politeknik Negeri Semarang.<br>[4] Mujahid, S., et al. (2020); Juansyah, D., et al. (2021), sumber ambang batas pembanding.<br>[5] Triyono, L. (2026). Buku Ajar IoT dan Sistem Terbenam Berbasis ESP32. Polines.</div><p style="font-size:7.5pt">Referensi v1.0 (aquaculture, irigasi tetes, sensor fisiologis) dihapus karena tidak relevan. Lengkapi dan verifikasi detail sitasi dari sumber aslinya.</p>
-  </div>
-  <div class="section avoid-break">
-    <div class="section-num">§ 19</div>
-    <h2>Glosarium</h2>
-    <div class="two-col">
-      <div>
-        <div class="glossary-item"><span class="glossary-term">ADC</span> — Analog-to-Digital Converter: komponen yang mengubah sinyal analog sensor menjadi nilai digital.</div>
-        <div class="glossary-item"><span class="glossary-term">ADXL345</span> — Sensor akselerometer digital 3-sumbu (Soft-I2C 0x53) untuk mendeteksi getaran &amp; guncangan lereng.</div>
-        <div class="glossary-item"><span class="glossary-term">BOM</span> — Bill of Materials: daftar komponen lengkap beserta harga dan jumlahnya.</div>
-        <div class="glossary-item"><span class="glossary-term">ESP32</span> — Mikrokontroler dual-core 240 MHz dengan Wi-Fi dan Bluetooth terintegrasi (Espressif Systems).</div>
-        <div class="glossary-item"><span class="glossary-term">Firebase RTDB</span> — Google Firebase Realtime Database: database NoSQL berbasis cloud dengan sinkronisasi real-time.</div>
-        <div class="glossary-item"><span class="glossary-term">IMU</span> — Inertial Measurement Unit: sensor yang mengukur percepatan, sudut orientasi, dan laju rotasi.</div>
-      </div>
-      <div>
-        <div class="glossary-item"><span class="glossary-term">I2C / Soft-I2C</span> — Protokol serial 2 kabel: I2C hardware untuk LCD (32/33) &amp; MPU-6050 (21/22), Soft-I2C untuk ADXL345 (13/23).</div>
-        <div class="glossary-item"><span class="glossary-term">LEWS</span> — Landslide Early Warning System: sistem peringatan dini untuk bencana tanah longsor.</div>
-        <div class="glossary-item"><span class="glossary-term">MPU-6050</span> — Sensor IMU 6-DoF (3-axis accelerometer + 3-axis gyroscope) untuk sudut kemiringan Roll/Pitch.</div>
-        <div class="glossary-item"><span class="glossary-term">PRD</span> — Product Requirements Document: dokumen spesifikasi produk yang mendefinisikan apa yang harus dibangun.</div>
-        <div class="glossary-item"><span class="glossary-term">QoS</span> — Quality of Service: metrik pengukuran performa jaringan (latensi, packet loss, throughput).</div>
-        <div class="glossary-item"><span class="glossary-term">Roll/Pitch</span> — Sudut rotasi pada sumbu X (Roll = miring kiri-kanan) dan Y (Pitch = miring depan-belakang).</div>
-      </div>
+    <div class="callout callout-blue">
+      <div class="callout-title">Referensi Utama (Q1 Geotechnical Monitoring)</div>
+      Amirthavarshini, R., Shamil, A.I.M., Raaj, P.S.A., &amp; Kanimozhi, G. (2026). Harnessing LoRa for real-time landslide monitoring and early alerts in Kerala's terrain. <em>Geoscience Frontiers</em>, 17, 102242. DOI: <code>10.1016/j.gsf.2025.102242</code>.
+    </div>
+    <div class="callout callout-green" style="margin-bottom:0;">
+      <div class="callout-title">Referensi Pendukung &amp; Komparasi Teknis</div>
+      [1] Marino, P., et al. (2023). Prototype of an IoT-Based Low-Cost Sensor Network for Hydrological Monitoring of Landslide-Prone Areas. <em>Sensors</em>, 23(4), 2299. DOI: <code>10.3390/s23042299</code><br>
+      [2] Haddad, A., et al. (2025). Implementasi Wireless Sensor Network pada Pendeteksi Tanah Longsor Berbasis IoT dan LoRa. <em>JIRE</em>, 8(1).<br>
+      [3] Aldi, F. &amp; Poetra, M.I.A. (2025). Sistem Deteksi Dini Tanah Longsor Multiple Sensor Berbasis IoT (Tugas Akhir). Politeknik Negeri Semarang.<br>
+      [4] Triyono, L. (2026). <em>Buku Ajar IoT dan Sistem Terbenam Berbasis ESP32</em>. Politeknik Negeri Semarang.
     </div>
   </div>
 
-  <div class="section avoid-break">
+  <div class="doc-footer">
+    <span>APHELION · PRD v1.3 · Analisis Risiko &amp; Referensi Ilmiah</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 13 / 14</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!--  HALAMAN 14: GLOSARIUM, CHANGELOG & PENGESAHAN TIM           -->
+<!-- ============================================================ -->
+<div class="a4-sheet">
+
+  <div class="section avoid-break" id="sec-19">
+    <div class="section-num">§ 19</div>
+    <h2>Glosarium Teknis</h2>
+    <div class="glossary-list">
+      <div class="glossary-item"><span class="glossary-term">ADC</span>: Analog-to-Digital Converter 12-bit (0-4095) pada ESP32 untuk membaca tegangan analog pin <code>AO</code> Soil Moisture.</div>
+      <div class="glossary-item"><span class="glossary-term">ADXL345</span>: Akselerometer digital 3-sumbu (Soft-I2C <code>0x53</code>, 20 Hz) untuk deteksi kemiringan lereng dan delta getaran tanah.</div>
+      <div class="glossary-item"><span class="glossary-term">BOM</span>: Bill of Materials, daftar terperinci seluruh komponen perangkat keras, jasa rakit enclosure, serta realisasi biaya.</div>
+      <div class="glossary-item"><span class="glossary-term">Firebase RTDB</span>: Basis data NoSQL cloud Google ber-sinkronisasi real-time dengan aturan autentikasi privat <code>auth != null</code>.</div>
+      <div class="glossary-item"><span class="glossary-term">IMU</span>: Inertial Measurement Unit, sensor pengukur percepatan dan laju sudut orientasi.</div>
+      <div class="glossary-item"><span class="glossary-term">LEWS</span>: Landslide Early Warning System, sistem peringatan dini bencana pergerakan atau longsoran tanah.</div>
+      <div class="glossary-item"><span class="glossary-term">MPU-6050</span>: Sensor IMU 6-DoF pada bus I2C <code>0x68</code> yang disiapkan sebagai unit cadangan kemiringan.</div>
+      <div class="glossary-item"><span class="glossary-term">NVS (Preferences)</span>: Memori flash non-volatil ESP32 tempat menyimpan offset kalibrasi titik nol kemiringan (perintah <code>'c'</code>).</div>
+      <div class="glossary-item"><span class="glossary-term">Peak-Hold</span>: Penahanan nilai puncak level getaran selama 1,5 detik agar transisi alarm terbaca stabil tanpa berkedip.</div>
+      <div class="glossary-item"><span class="glossary-term">QoS</span>: Quality of Service, evaluasi latensi end-to-end (rata-rata/P95), packet loss, dan uptime sistem telemetri.</div>
+    </div>
+  </div>
+
+  <div class="section avoid-break" id="sec-20">
     <div class="section-num">§ 20</div>
-    <h2>Keputusan Terbuka &amp; Changelog v1.2 -> v1.3</h2>
-<ul>
-<li><strong>Diperbarui di v1.3 (2 Des 2026):</strong> (1) Hasil uji empiris 27 Nov mengunci ambang batas Soil Moisture (<code>4000/1550</code>, <code>55%/78%</code>) &amp; Getaran ADXL345 20 Hz (<code>0,50g/2,00g</code> + peak-hold 1,5s + NVS kalibrasi <code>'c'</code>) dan menghasilkan dataset <strong>697 sampel</strong> (CSV + 3 log txt) untuk training ML Kafka; (2) Provider Firebase Auth Email/Password diaktifkan dengan akun khusus <code>esp32-node01@aphelion-terra.iot</code> sementara RTDB rules tetap private (<code>auth != null</code>); (3) Kafka merapikan wiring dan memesan jasa pelubangan <strong>Custom 2 Box di Temins seharga Rp 60.000</strong> (Box A panel LCD/LED/Buzzer/DHT22 + Box B board ESP32/Soil PCB, estimasi jadi Kamis 3 Des; opsi penuh Rp 150rb ditolak) ditambah order 6 pcs gantungan Taffware oleh Anisa (Rp 17.472); (4) Kontrol servo sementara dihapus pada firmware Kafka sambil menunggu keputusan final penggunaan servo.</li>
-<li><strong>Keputusan terbuka (Minggu 6 - Kerkom Kam 3 Des):</strong> (1) kunci ambang batas final kemiringan ADXL345 (uji papan miring TC-09); (2) putuskan apakah servo jadi dipakai di prototipe final atau tidak; (3) integrasi Wi-Fi + Firebase Auth ke firmware produksi, sambungkan model ML + dashboard TERRA, serta hardening rules ke UID khusus sebelum demo.</li></ul>
+    <h2>Keputusan Terbuka &amp; Changelog (v1.2 -&gt; v1.3)</h2>
+    <ul>
+      <li><strong>Diselesaikan pada PRD v1.3 (2 Desember 2026):</strong> (1) Audit struktur DOM HTML, sinkronisasi urutan seksi (<code>§ 04</code> sebelum <code>§ 05</code>), penghapusan toolbar tumpang tindih, dan paginasi tepat 14 halaman A4; (2) Kunci threshold empiris uji lab 27 Nov untuk Soil AO (<code>4000/1550</code>, <code>55%/78%</code>) &amp; Getaran ADXL345 20 Hz (<code>0,50 g / 2,00 g</code>, peak-hold 1,5 s) beserta dataset <strong>697 sampel CSV</strong>; (3) Aktifkan Firebase Auth <code>esp32-node01@aphelion-terra.iot</code> dan indeks <code>/history</code>; (4) Catat pengadaan Custom 2 Box Temins (Rp 60.000) &amp; Taffware Anisa (Rp 17.472) sehingga total proyek menjadi <strong>Rp 388.157</strong>, serta tandai servo <code>GPIO 19</code> sebagai opsional sementara.</li>
+      <li><strong>Riwayat Versi Sebelumnya:</strong> <code>v1.0</code> (inisiasi konsep &amp; BOM awal), <code>v1.1</code> (penyelarasan referensi jurnal Kerala 2026 &amp; pemisahan SW-420), <code>v1.2</code> (penambahan <code>§ 05A</code>, <code>§ 07</code> pinout Soft-I2C ADXL345, dan aturan awal <code>§ 07A</code>).</li>
+      <li><strong>Keputusan Terbuka (Minggu 6 - 7):</strong> (1) Kunci ambang akhir sudut kemiringan ADXL345 pada uji papan miring TC-09 (Kamis 3 Des); (2) Putuskan status final penggunaan servo MG996R; (3) Selesaikan integrasi Wi-Fi/Auth ESP32 + aplikasi TERRA ML serta hardening rules khusus UID sebelum demo akhir.</li>
+    </ul>
+  </div>
+
+  <div class="section avoid-break">
+    <div class="section-num">PENGESAHAN</div>
+    <h2>Lembar Pengesahan &amp; Catatan Distribusi</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Peran Pengesahan</th>
+            <th>Nama Lengkap</th>
+            <th>NIM / Jabatan</th>
+            <th>Status Verifikasi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Ketua Kelompok / Lead Firmware</td><td>Jizdan Yuflikh R.</td><td class="td-id">3.34.25.1.12</td><td>Disetujui (PRD v1.3)</td></tr>
+          <tr><td>Koordinator Mobile / UI &amp; Enclosure</td><td>Kafka Nafisa</td><td class="td-id">3.34.25.1.13</td><td>Sinkronisasi 2 Des 2026</td></tr>
+          <tr><td>Koordinator Hardware &amp; QA</td><td>Haqqi Raya S. &amp; Anisa Aulia</td><td class="td-id">3.34.25.1.11 / .04</td><td>Data Lab 27 Nov Terkunci</td></tr>
+          <tr><td>Dosen Pengampu Praktikum IoT</td><td>Mr. Liliek Triyono</td><td class="td-id">POLINES IK-2B</td><td>Target Demo: 16-22 Des 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <div class="doc-footer">
     <span>APHELION · PRD v1.3 · D3 Teknik Informatika POLINES IK-2B · 2 Desember 2026</span>
-    <span>Halaman 8 / 8</span>
+    <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 14 / 14</span>
   </div>
-
-</div><!-- /a4-sheet -->
+</div>
 
 </body>
 </html>
