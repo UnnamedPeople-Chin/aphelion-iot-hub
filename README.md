@@ -10,7 +10,7 @@ Platform monitoring dan peringatan dini bencana tanah longsor berbasis mikrokont
 
 * **Jurnal Rujukan:** *Geoscience Frontiers* (Elsevier 2026, Vol. 17, Article 102242) - Scopus Q1
 * **Live Dashboard:** [https://unnamedpeople-chin.github.io/aphelion-iot-hub/](https://unnamedpeople-chin.github.io/aphelion-iot-hub/)
-* **PRD:** [prd.html](./prd.html) (v1.3, 2 Desember 2026)
+* **PRD:** [prd.html](./prd.html) (v1.3, 4 Desember 2026)
 
 ---
 
@@ -24,11 +24,11 @@ Platform monitoring dan peringatan dini bencana tanah longsor berbasis mikrokont
 
 ---
 
-## Tech Stack & Pinout Aktual (2 Des 2026)
+## Tech Stack & Pinout Aktual (4 Des 2026)
 * **Microcontroller:** ESP32-D 38-Pin + Expansion Shield (`NodeMCU-32S`)
 * **Kemiringan & Getaran (Aktif):** ADXL345 (`0x53` via Soft-I2C `GPIO 13/23`, `CS -> 3V3`, 20 Hz, getaran `0.50g / 2.00g`, NVS offset `'c'`); MPU-6050 (`GPIO 21/22`) cadangan
 * **Kelembapan Tanah:** Soil Moisture PCB Komparator jalur `AO` via `GPIO 35 (ADC1_CH7)` (kalibrasi `4000 / 1550`; `WASPADA >= 55%`, `BAHAYA >= 78%`)
 * **Lingkungan & Display (Box A):** DHT22 (`GPIO 4`, info suhu/kelembapan udara), LCD 16x2 I2C (`0x27`, `GPIO 32/33`, `5V`)
 * **Alarm Lokal (Box A):** Active Buzzer 2-Pin (`GPIO 18`) & Tri-State LED Biru (`GPIO 14`), Kuning (`GPIO 26`), Merah (`GPIO 5`)
 * **Servo (Opsional):** `GPIO 19` (kontrol servo dihapus sementara di branch produksi 1 Des sambil menunggu keputusan final)
-* **Cloud, Auth & App:** Firebase Authentication (`esp32-node01@aphelion-terra.iot` + Google Sign-In) + Firebase RTDB (`auth != null`) + Flutter TERRA (`com.aphelion.terra`) + dataset uji 697 sampel
+* **Cloud, Auth & App:** Firebase Authentication (`esp32-node01@aphelion-terra.iot` + Google Sign-In; `nafisaakafka2610@gmail.com` Editor) + Firebase RTDB (`auth != null`) + Flutter TERRA (`com.aphelion.terra`) + dataset uji 697 sampel & protokol 7 sesi CSV (`Uji_Sensor_Tanpa_Firebase.ino`)

@@ -705,7 +705,7 @@
 <div class="doc-toolbar no-print">
   <div class="toolbar-meta">
     <span class="toolbar-badge">APHELION PRD v1.3</span>
-    <span>2 Des 2026 · 14 Hal A4</span>
+    <span>4 Des 2026 · 14 Hal A4</span>
   </div>
   <div class="toolbar-actions">
     <a class="back-btn" href="./">
@@ -743,7 +743,7 @@
       </div>
       <div class="doc-meta">
         <div>DOC-TYPE: PRD v1.3</div>
-        <div>REVISI: 2 Desember 2026</div>
+        <div>REVISI: 4 Desember 2026</div>
         <div>DOSEN: Mr. Liliek Triyono</div>
         <div>STATUS: AKTIF (MINGGU 6/8)</div>
       </div>
@@ -789,8 +789,8 @@
         <div class="cover-info-value">Geoscience Frontiers 17 (2026), DOI: 10.1016/j.gsf.2025.102242</div>
       </div>
       <div class="cover-info-card">
-        <div class="cover-info-label">Total Anggaran Proyek</div>
-        <div class="cover-info-value">Rp 388.157 (~Rp 64.700/orang, 6 anggota)</div>
+        <div class="cover-info-label">Total Realisasi Lunas</div>
+        <div class="cover-info-value">Rp 395.157 (~Rp 65.860/orang, 6 anggota)</div>
       </div>
       <div class="cover-info-card">
         <div class="cover-info-label">Target Demo Akhir</div>
@@ -801,7 +801,7 @@
     <div class="cover-footer">
       <div>
         <div style="font-size:8.5pt;font-weight:700;color:var(--slate-800);">Tim Pengembang: Jizdan · Haqqi · Kafka · Anisa · Nazriel · Raffael</div>
-        <div style="font-size:7.4pt;color:var(--slate-500);font-family:'JetBrains Mono',monospace;">Kelompok 6 Anggota · Minggu 6 / 8 · Sinkronisasi Data Lab &amp; Diskusi Tim 2 Des 2026</div>
+        <div style="font-size:7.4pt;color:var(--slate-500);font-family:'JetBrains Mono',monospace;">Kelompok 6 Anggota · Minggu 6 / 8 · Sinkronisasi Data Lab &amp; Kerkom 4 Des 2026</div>
       </div>
       <span class="status-badge status-active">
         <span class="status-dot"></span>
@@ -866,8 +866,8 @@
         <div class="metric-label">Sprint (Minggu 6 Aktif)</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">Rp 388K</div>
-        <div class="metric-label">Total (+Box: Rp 388.157)</div>
+        <div class="metric-val">Rp 395K</div>
+        <div class="metric-label">Lunas Nota (Rp 395.157)</div>
       </div>
       <div class="metric-card">
         <div class="metric-val">697</div>
@@ -923,14 +923,14 @@
       <div>
         <h3>Tujuan Utama</h3>
         <ul>
-          <li>Membangun prototipe LEWS berbiaya efisien berbasis ESP32-D 38-Pin dengan total proyek Rp 388.157 (termasuk Custom 2 Box &amp; gantungan), sekitar 74% lebih hemat dari acuan tugas akhir Rp 1.500.000.</li>
+          <li>Membangun prototipe LEWS berbiaya efisien berbasis ESP32-D 38-Pin dengan total realisasi lunas Rp 395.157 (termasuk Custom 2 Box, timah solder, &amp; gantungan), sekitar 74% lebih hemat dari acuan tugas akhir Rp 1.500.000.</li>
           <li>Mengukur 3 parameter utama: kemiringan lereng &amp; getaran 20 Hz (ADXL345 Soft-I2C <code>0x53</code>; MPU-6050 cadangan) serta kelembapan tanah (Soil Moisture PCB Komparator AO).</li>
           <li>Mengirim telemetri terautentikasi ke Firebase RTDB (<code>terra-aphelion-iot</code>) untuk dipantau melalui aplikasi Android Flutter <strong>TERRA</strong> ber-login Google.</li>
           <li>Menyediakan alarm lokal independen (LED Biru/Kuning/Merah, Buzzer 2-pin, LCD 16x2) di Custom Box A yang aktif meskipun Wi-Fi terputus.</li>
         </ul>
       </div>
       <div>
-        <h3>Key Results (Progres 2 Des 2026)</h3>
+        <h3>Key Results (Progres 4 Des 2026)</h3>
         <ul>
           <li><strong>Soil &amp; Getaran (Terkunci 27 Nov):</strong> Soil AO dikalibrasi <code>4000/1550</code> (Waspada &ge; 55%, Bahaya &ge; 78%); ADXL345 20 Hz membedakan diam (0-0,018 g) vs Waspada (&ge; 0,50 g) &amp; Bahaya (&ge; 2,00 g; puncak 5,10 g) dengan peak-hold 1,5 dtk tanpa false trigger.</li>
           <li><strong>Sudut Kemiringan (Target 3 Des):</strong> Uji papan miring &amp; busur derajat pada 0-45 deg menargetkan <code>MAE &le; 2 deg</code> untuk mengunci ambang sementara 20 deg / 35 deg.</li>
@@ -959,7 +959,7 @@
       <div>
         <h4>Dalam Lingkup (In Scope)</h4>
         <ul>
-          <li>Firmware ESP32-D 38-Pin (<code>Sistem_Mitigasi_Longsor_ADXL_Servo_27Nov2026.ino</code> dan cabang produksi tanpa servo) dengan NVS <code>Preferences.h</code>, FreeRTOS Core 0/1, dan WDT.</li>
+          <li>Firmware ESP32-D 38-Pin (<code>Sistem_Mitigasi_Longsor_ADXL_Servo_27Nov2026.ino</code>, sketch CSV offline <code>Uji_Sensor_Tanpa_Firebase.ino</code>, dan cabang produksi tanpa servo) dengan NVS <code>Preferences.h</code>, FreeRTOS Core 0/1, dan WDT.</li>
           <li>Pembacaan 3 parameter aktif: kemiringan &amp; getaran 20 Hz via ADXL345 Soft-I2C <code>0x53</code> (MPU-6050 cadangan) + Soil Moisture AO <code>GPIO 35</code>, ditambah DHT22 informasional &amp; LCD 16x2 <code>0x27</code>.</li>
           <li>Firebase RTDB + Auth perangkat <code>esp32-node01@aphelion-terra.iot</code> (rules privat <code>auth != null</code> + index <code>/history</code>).</li>
           <li>Aplikasi Android Flutter <strong>TERRA</strong> (Login Google, Dashboard, Grafik Tren, Riwayat, eksplorasi model ML dataset 697 sampel).</li>
@@ -1130,8 +1130,8 @@
 
   <div class="section avoid-break" id="sec-06">
     <div class="section-num">§ 06</div>
-    <h2>Spesifikasi Komponen Hardware &amp; Enclosure (Aktual 2 Des 2026)</h2>
-    <p>Daftar komponen perangkat keras terpasang, modul panel mekanis, serta cadangan riset yang seluruh biayanya diselaraskan dengan nota pembelian tim per 2 Desember 2026.</p>
+    <h2>Spesifikasi Komponen Hardware &amp; Enclosure (Aktual 4 Des 2026)</h2>
+    <p>Daftar komponen perangkat keras terpasang, modul panel mekanis, bahan perakitan, serta cadangan riset yang seluruh biayanya diselaraskan dengan nota lunas tim per 4 Desember 2026.</p>
     <div class="table-wrapper">
       <table>
         <thead>
@@ -1190,32 +1190,39 @@
             <td class="td-id">7</td>
             <td><strong>Custom 2 Box Enclosure (Temins)</strong></td>
             <td><strong>Box A</strong> (pelubangan panel LCD, 3 LED, Buzzer, DHT22) + <strong>Box B</strong> (ESP32 Shield &amp; Soil PCB)</td>
-            <td>Proteksi enclosure modular; opsi custom lubang Rp 60rb (estimasi jadi Kam 3 Des) <span class="status-pill-wip">ORDER 1 DES</span></td>
+            <td>Proteksi enclosure modular; opsi custom lubang Rp 60rb (nota 3 Des) <span class="status-pill-ok">LUNAS 3 DES</span></td>
             <td class="td-right">Rp 60.000</td>
           </tr>
           <tr>
             <td class="td-id">8</td>
-            <td><strong>Taffware Gantungan Dinding (6 pcs)</strong></td>
-            <td>Hook tempel dinding/kaca tanpa paku (Anggi Smart Store, SPX Instant Anisa)</td>
-            <td>Pemasangan panel kontrol <strong>Box A</strong> secara rapi pada dinding akuarium <span class="status-pill-wip">ORDER 2 DES</span></td>
-            <td class="td-right">Rp 17.472</td>
+            <td><strong>Timah / Tenol Solder Meteran</strong></td>
+            <td>Bahan habis pakai penyolderan wiring panel Box A &amp; sensor (Temins, 3 Des 14:37)</td>
+            <td>Penyolderan jalur sensor &amp; panel (talangan Haqqi) <span class="status-pill-ok">LUNAS 3 DES</span></td>
+            <td class="td-right">Rp 7.000</td>
           </tr>
           <tr>
             <td class="td-id">9</td>
+            <td><strong>Taffware Gantungan Dinding (6 pcs)</strong></td>
+            <td>Hook tempel dinding/kaca tanpa paku (Anggi Smart Store, SPX Instant Anisa)</td>
+            <td>Pemasangan panel kontrol <strong>Box A</strong> secara rapi pada dinding akuarium <span class="status-pill-ok">DITERIMA</span></td>
+            <td class="td-right">Rp 17.472</td>
+          </tr>
+          <tr>
+            <td class="td-id">10</td>
             <td><strong>Akuarium Akrilik Nikita</strong></td>
             <td>Bak uji transparan ukuran 40 x 25 x 28 cm</td>
             <td>Wadah simulasi lereng tanah &amp; air untuk percobaan TC-09 serta demo dosen <span class="status-pill-ok">DITERIMA</span></td>
             <td class="td-right">Rp 177.700</td>
           </tr>
           <tr>
-            <td class="td-id">10</td>
+            <td class="td-id">11</td>
             <td><strong>2x MG996R Servo + 2x Metal Horn 25T</strong></td>
             <td>Servo torsi tinggi (pinjam kating) + 2x horn panjang metal 25T pada <code>GPIO 19</code></td>
             <td>Aktuator kemiringan uji; kontrol firmware dihapus sementara 1 Des <span class="status-pill-opt">OPSIONAL</span></td>
             <td class="td-right">Rp 41.600</td>
           </tr>
           <tr>
-            <td class="td-id">11</td>
+            <td class="td-id">12</td>
             <td><strong>Vibration Sensor SW-420</strong></td>
             <td>Modul deteksi getaran biner (DO) tahap awal</td>
             <td>Digantikan ADXL345 digital 20 Hz untuk akurasi berjenjang <span class="status-pill-opt">ARSIP</span></td>
@@ -1226,12 +1233,12 @@
     </div>
     <div class="total-bar">
       <div>
-        <div style="font-size:8pt;font-weight:700;color:var(--slate-900);">TOTAL PROYEK TERKALKULASI (Lunas Nota Rp 328.157 + Order Box Temins Rp 60.000)</div>
-        <div style="font-size:7.3pt;color:var(--slate-500);">Catatan: Total bersih menjadi <strong>Rp 383.657</strong> (~Rp 63.950/orang) apabila Buzzer Anisa (Rp 4.500) tidak direimburse.</div>
+        <div style="font-size:8pt;font-weight:700;color:var(--slate-900);">TOTAL REALISASI LUNAS (Seluruh Nota Fisik Lunas per 3 Desember 2026)</div>
+        <div style="font-size:7.3pt;color:var(--slate-500);">Catatan: Total bersih menjadi <strong>Rp 390.657</strong> (~Rp 65.110/orang) apabila Buzzer Anisa (Rp 4.500) tidak direimburse.</div>
       </div>
       <div style="text-align:right;font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;">
-        <div style="font-size:12pt;font-weight:800;color:var(--blue-700);">Rp 388.157</div>
-        <div style="font-size:7.2pt;color:var(--slate-600);">~Rp 64.700 / anggota (6 org)</div>
+        <div style="font-size:12pt;font-weight:800;color:var(--blue-700);">Rp 395.157</div>
+        <div style="font-size:7.2pt;color:var(--slate-600);">~Rp 65.860 / anggota (6 org)</div>
       </div>
     </div>
   </div>
@@ -1325,7 +1332,7 @@
       <li><strong>Kemiringan Lereng (ADXL345 Soft-I2C <code>0x53</code>):</strong> Firmware aktif 27 Nov memakai ADXL345 untuk menghitung sudut Roll &amp; Pitch sekaligus getaran (MPU-6050 di <code>21/22</code> sebagai cadangan). Kalibrasi titik datar melalui perintah Serial <code>'c'</code> <strong>disimpan permanen ke NVS (<code>Preferences.h</code>)</strong> sehingga nol referensi tetap terjaga setelah restart. Batas sementara <code>20 deg / 35 deg</code> (hysteresis 2 deg) akan dikunci final pada TC-09 (Kerkom Kam 3 Des).</li>
       <li><strong>Getaran Tanah (ADXL345 20 Hz Delta-G):</strong> Sampling 50 ms rentang <code>+-2g</code> menghitung selisih vektor <code>vibration_delta = sqrt(dx^2 + dy^2 + dz^2)</code> dengan mekanisme <strong>peak-hold terpisah per level selama 1,5 detik</strong>. Uji lab 27 Nov mengunci batas <strong>WASPADA &ge; 0,50 g</strong> dan <strong>BAHAYA &ge; 2,00 g</strong> (noise diam terukur 0,000-0,018 g; getaran sedang 0,58-1,75 g; puncak kejut 2,06-5,10 g).</li>
       <li><strong>Kelembapan Tanah (Soil Resistif PCB Komparator):</strong> Membaca pin analog <code>AO</code> di <code>GPIO 35</code> dengan oversampling 16x setiap 250 ms dan deteksi fault kabel. Hasil kalibrasi 27 Nov mengunci konstanta <strong><code>SOIL_DRY_ADC = 4000</code></strong> (udara 4095 = 0%), <strong><code>SOIL_WET_ADC = 1550</code></strong> (lumpur/air 1505-1725 = 100%), serta batas <strong>WASPADA &ge; 55%</strong> &amp; <strong>BAHAYA &ge; 78%</strong> (hysteresis 3%).</li>
-      <li><strong>Ketahanan 24/7 &amp; Enclosure 2 Box:</strong> Firmware mengaktifkan state <code>SENSOR FAULT</code> apabila ADXL345 dan Soil terdeteksi putus bersamaan, memisahkan task Wi-Fi/Firebase pada FreeRTOS Core 0 serta Watchdog Timer (WDT), dengan kontrol servo <code>GPIO 19</code> berstatus opsional menunggu keputusan final tim pada Minggu 6.</li>
+      <li><strong>Ketahanan 24/7, Enclosure 2 Box &amp; Sketch CSV:</strong> Firmware mengaktifkan state <code>SENSOR FAULT</code> apabila ADXL345 dan Soil terdeteksi putus bersamaan, memisahkan task Wi-Fi/Firebase pada FreeRTOS Core 0 serta Watchdog Timer (WDT), dan dilengkapi sketch diagnostik <code>Uji_Sensor_Tanpa_Firebase.ino</code> (20 kolom CSV @ 115200 baud) untuk protokol 7 sesi uji ML. Kontrol servo <code>GPIO 19</code> berstatus opsional.</li>
     </ul>
   </div>
 
@@ -1524,7 +1531,7 @@
             <td class="td-id"><code>NFR-07</code></td>
             <td>Efisiensi Anggaran</td>
             <td>Total pengadaan hardware, miniatur akuarium, Custom 2 Box Temins, &amp; gantungan Taffware</td>
-            <td>&le; Rp 400.000 (proyek Rp 388.157; ~74% di bawah acuan Rp 1,5 jt)</td>
+            <td>&le; Rp 400.000 (realisasi lunas Rp 395.157; ~74% di bawah acuan Rp 1,5 jt)</td>
           </tr>
           <tr>
             <td class="td-id"><code>NFR-08</code></td>
@@ -1652,7 +1659,7 @@
       </div>
     </div>
     <ul>
-      <li><strong>Autentikasi &amp; Keamanan Privat:</strong> Provider Email/Password dan Google Sign-In aktif pada project <code>terra-aphelion-iot</code>. Kredensial ESP32 (<code>esp32-node01@aphelion-terra.iot</code>) disimpan lokal pada firmware non-publik sehingga database rules tidak pernah dibuka publik (<code>auth != null</code> tetap aktif).</li>
+      <li><strong>Autentikasi &amp; Akses Tim:</strong> Provider Email/Password dan Google Sign-In aktif pada project <code>terra-aphelion-iot</code>. Kredensial ESP32 (<code>esp32-node01@aphelion-terra.iot</code>) disimpan lokal pada firmware non-publik (rules tetap <code>auth != null</code>), dan akun Kafka (<code>nafisaakafka2610@gmail.com</code>) ditambahkan sebagai <strong>Editor</strong> project per 3 Desember 2026.</li>
       <li><strong>Indeks Query &amp; Latensi Valid:</strong> Indeks <code>.indexOn: ["timestamp"]</code> pada <code>/history</code> sudah dideploy ke Firebase Console untuk query riwayat cepat di Flutter. Firmware memakai library <strong>FirebaseClient</strong> dengan <code>ServerValue.TIMESTAMP</code> agar kalkulasi QoS end-to-end bebas dari selisih jam perangkat.</li>
     </ul>
   </div>
@@ -1766,9 +1773,9 @@
           </tr>
           <tr>
             <td class="td-id"><code>TC-09</code></td>
-            <td>Threshold Miniatur 3 Parameter</td>
-            <td>Uji bertingkat pada akuarium: basahi tanah, beri guncangan, &amp; miringkan papan hingga longsor</td>
-            <td>Soil &amp; Vib selesai 27 Nov; sudut <span class="status-pill-wip">3 Des</span></td>
+            <td>Threshold &amp; Protokol 7 Sesi</td>
+            <td>Rekam CSV <code>Uji_Sensor_Tanpa_Firebase.ino</code> pada 7 sesi: Normal, Kelembapan, Kemiringan, Getaran, Kombinasi, Sensor Terputus, &amp; Pengulangan</td>
+            <td>Soil/Vib OK 27 Nov; uji 3 Des <code>adxl_ok=0</code> dicek <span class="status-pill-wip">Berjalan</span></td>
             <td>Anisa &amp; Haqqi</td>
           </tr>
           <tr>
@@ -1785,7 +1792,7 @@
 
   <div class="section avoid-break" id="sec-14">
     <div class="section-num">§ 14</div>
-    <h2>Roadmap Sprint &amp; Timeline (8 Minggu, Sinkron 2 Des 2026)</h2>
+    <h2>Roadmap Sprint &amp; Timeline (8 Minggu, Sinkron 4 Des 2026)</h2>
     <div class="sprint-grid">
       <div class="sprint-item done">
         <div class="sprint-week done">MINGGU 1</div>
@@ -1837,8 +1844,8 @@
       </div>
     </div>
     <div class="callout callout-green">
-      <div class="callout-title">Rencana Eksekusi Minggu 6 (2 - 8 Desember 2026)</div>
-      <strong>(1)</strong> Ambil <strong>Custom 2 Box Temins</strong> (Rp 60.000, jadi Kamis 3 Des) &amp; terima 6 pcs gantungan Taffware (Anisa) -&gt; <strong>(2)</strong> Kerkom Kamis sore 3 Des: rakit komponen ke <strong>Box A (panel)</strong> &amp; <strong>Box B (controller/soil)</strong> lalu eksekusi uji papan miring TC-01/TC-09 -&gt; <strong>(3)</strong> Integrasi Wi-Fi + login Auth <code>esp32-node01</code> publish <code>/realtime</code> &amp; <code>/history</code> + WDT pada firmware Kafka -&gt; <strong>(4)</strong> Finalisasi UI TERRA + integrasi model ML dataset 697 sampel &amp; kunci keputusan akhir servo <code>GPIO 19</code>.
+      <div class="callout-title">Progres &amp; Rencana Eksekusi Minggu 6 (2 - 8 Desember 2026)</div>
+      <strong>(1) Selesai 3 Des:</strong> Custom 2 Box Temins (Rp 60.000) &amp; timah solder (Rp 7.000) lunas, akun Editor Firebase Kafka aktif, sketch <code>Uji_Sensor_Tanpa_Firebase.ino</code> + protokol 7 sesi uji siap -&gt; <strong>(2) Segera:</strong> perbaiki <code>adxl_ok = 0</code> pasca-rakit Box (cek <code>CS-&gt;3V3</code> &amp; <code>GPIO 13/23</code>) lalu jalankan 7 sesi CSV &amp; TC-01/TC-09 -&gt; <strong>(3)</strong> Integrasi Wi-Fi + Auth <code>esp32-node01</code> publish <code>/realtime</code> &amp; <code>/history</code> + WDT -&gt; <strong>(4)</strong> Finalisasi UI TERRA + model ML &amp; putuskan status final servo.
     </div>
   </div>
 
@@ -1855,7 +1862,7 @@
 
   <div class="section avoid-break" id="sec-15">
     <div class="section-num">§ 15</div>
-    <h2>Pembagian Tugas (Tupoksi) Tim (Diselaraskan 2 Des 2026)</h2>
+    <h2>Pembagian Tugas (Tupoksi) Tim (Diselaraskan 4 Des 2026)</h2>
     <div class="team-grid">
       <div class="team-card">
         <div class="team-name">Jizdan Yuflikh R.</div>
@@ -1922,7 +1929,7 @@
 
   <div class="section avoid-break" id="sec-16">
     <div class="section-num">§ 16</div>
-    <h2>Anggaran &amp; Realisasi Pengadaan (Update 2 Des 2026)</h2>
+    <h2>Anggaran &amp; Realisasi Pengadaan (Update 4 Des 2026)</h2>
     <div class="table-wrapper">
       <table>
         <thead>
@@ -1943,15 +1950,16 @@
           <tr><td class="td-id">5</td><td>Sensor Soil Moisture (Resistif + PCB Komparator)</td><td>1 pcs</td><td class="td-right">Rp 10.000</td><td>Jizdan (Tembalang)</td><td>Diterima</td></tr>
           <tr><td class="td-id">6</td><td>Vibration Sensor SW-420 <em>[diganti ADXL345]</em></td><td>1 pcs</td><td class="td-right">Rp 8.000</td><td>Jizdan (Tembalang)</td><td>Arsip</td></tr>
           <tr><td class="td-id">7</td><td>Active Buzzer Alarm 2-Pin</td><td>1 pcs</td><td class="td-right">Rp 4.500</td><td>Anisa (Tidak direimburse*)</td><td>Tersedia</td></tr>
-          <tr><td class="td-id">8</td><td>Taffware Gantungan Dinding Serbaguna</td><td>1 pack (6)</td><td class="td-right">Rp 17.472</td><td>Anisa (SPX Instant)</td><td>Order 2 Des</td></tr>
-          <tr><td class="td-id">9</td><td>Jasa Custom Lubang 2 Box Enclosure (Box A + Box B)</td><td>2 box</td><td class="td-right">Rp 60.000</td><td>Order via Kafka (Temins)</td><td>Jadi Kam 3 Des</td></tr>
-          <tr><td class="td-id">10</td><td>ESP32-D 38-Pin + Shield, Jumper, DHT22, LCD 16x2, LED</td><td>1 paket</td><td class="td-right">Rp 0</td><td>Milik Tim (Kafka/Raffael/Anisa)</td><td>Tersedia</td></tr>
-          <tr><td class="td-id">11</td><td>Motor Servo MG996R <em>[opsional, ditangguhkan 1 Des]</em></td><td>2 pcs</td><td class="td-right">Rp 0</td><td>Pinjam Kating (Jizdan/Haqqi)</td><td>Cadangan</td></tr>
-          <tr><td class="td-id">12</td><td>Google Firebase RTDB + Auth &amp; Flutter SDK</td><td>1 tenant</td><td class="td-right">Rp 0</td><td>Spark Free Tier</td><td>Aktif</td></tr>
+          <tr><td class="td-id">8</td><td>Taffware Gantungan Dinding Serbaguna</td><td>1 pack (6)</td><td class="td-right">Rp 17.472</td><td>Anisa (SPX Instant)</td><td>Diterima</td></tr>
+          <tr><td class="td-id">9</td><td>Jasa Custom Lubang 2 Box Enclosure (Box A + Box B)</td><td>2 box</td><td class="td-right">Rp 60.000</td><td>Nota via Anisa / Tim</td><td>Lunas 3 Des</td></tr>
+          <tr><td class="td-id">10</td><td>Timah / Tenol Solder Meteran (Temins, 3 Des 14:37)</td><td>1 pcs</td><td class="td-right">Rp 7.000</td><td>Haqqi (Reimburse)</td><td>Lunas 3 Des</td></tr>
+          <tr><td class="td-id">11</td><td>ESP32-D 38-Pin + Shield, Jumper, DHT22, LCD 16x2, LED</td><td>1 paket</td><td class="td-right">Rp 0</td><td>Milik Tim (Kafka/Raffael/Anisa)</td><td>Tersedia</td></tr>
+          <tr><td class="td-id">12</td><td>Motor Servo MG996R <em>[opsional, ditangguhkan 1 Des]</em></td><td>2 pcs</td><td class="td-right">Rp 0</td><td>Pinjam Kating (Jizdan/Haqqi)</td><td>Cadangan</td></tr>
+          <tr><td class="td-id">13</td><td>Google Firebase RTDB + Auth &amp; Flutter SDK</td><td>1 tenant</td><td class="td-right">Rp 0</td><td>Spark Free Tier</td><td>Aktif</td></tr>
           <tr>
-            <td colspan="3" style="text-align:right;font-weight:700;background:var(--slate-100);">TOTAL REALISASI PROYEK (Lunas Rp 328.157 + Order Box Rp 60.000; *Rp 383.657 tanpa Buzzer)</td>
-            <td class="td-right" style="font-weight:800;color:var(--blue-700);background:var(--blue-50);">Rp 388.157</td>
-            <td colspan="2" style="background:var(--blue-50);font-weight:600;color:var(--slate-800);">~Rp 64.000 - Rp 64.700 / anggota (6 org)</td>
+            <td colspan="3" style="text-align:right;font-weight:700;background:var(--slate-100);">TOTAL REALISASI LUNAS (Seluruh Nota per 3 Des; *Rp 390.657 tanpa Buzzer)</td>
+            <td class="td-right" style="font-weight:800;color:var(--blue-700);background:var(--blue-50);">Rp 395.157</td>
+            <td colspan="2" style="background:var(--blue-50);font-weight:600;color:var(--slate-800);">~Rp 65.100 - Rp 65.900 / anggota (6 org)</td>
           </tr>
         </tbody>
       </table>
@@ -2047,7 +2055,7 @@
     <div class="section-num">§ 20</div>
     <h2>Keputusan Terbuka &amp; Changelog (v1.2 -&gt; v1.3)</h2>
     <ul>
-      <li><strong>Diselesaikan pada PRD v1.3 (2 Desember 2026):</strong> (1) Audit struktur DOM HTML, sinkronisasi urutan seksi (<code>§ 04</code> sebelum <code>§ 05</code>), penghapusan toolbar tumpang tindih, dan paginasi tepat 14 halaman A4; (2) Kunci threshold empiris uji lab 27 Nov untuk Soil AO (<code>4000/1550</code>, <code>55%/78%</code>) &amp; Getaran ADXL345 20 Hz (<code>0,50 g / 2,00 g</code>, peak-hold 1,5 s) beserta dataset <strong>697 sampel CSV</strong>; (3) Aktifkan Firebase Auth <code>esp32-node01@aphelion-terra.iot</code> dan indeks <code>/history</code>; (4) Catat pengadaan Custom 2 Box Temins (Rp 60.000) &amp; Taffware Anisa (Rp 17.472) sehingga total proyek menjadi <strong>Rp 388.157</strong>, serta tandai servo <code>GPIO 19</code> sebagai opsional sementara.</li>
+      <li><strong>Diselesaikan pada PRD v1.3 (Update 4 Desember 2026):</strong> (1) Audit struktur DOM HTML, sinkronisasi urutan seksi (<code>§ 04</code> sebelum <code>§ 05</code>), dan paginasi tepat 14 halaman A4; (2) Kunci threshold empiris 27 Nov untuk Soil AO (<code>4000/1550</code>, <code>55%/78%</code>) &amp; Getaran ADXL345 20 Hz (<code>0,50 g / 2,00 g</code>) + dataset <strong>697 sampel CSV</strong>; (3) Aktifkan Firebase Auth <code>esp32-node01@aphelion-terra.iot</code>, indeks <code>/history</code>, dan akses <strong>Editor Firebase</strong> untuk Kafka (3 Des); (4) Pelunasan Custom 2 Box Temins (Rp 60.000) &amp; timah solder Haqqi (Rp 7.000) sehingga total lunas menjadi <strong>Rp 395.157</strong>, rilis <code>Uji_Sensor_Tanpa_Firebase.ino</code> &amp; protokol 7 sesi uji (uji awal 3 Des: Soil <code>4095</code> &amp; DHT22 <code>35,1 C / 62,7%</code> OK, <code>adxl_ok = 0</code> sedang dicek).</li>
       <li><strong>Riwayat Versi Sebelumnya:</strong> <code>v1.0</code> (inisiasi konsep &amp; BOM awal), <code>v1.1</code> (penyelarasan referensi jurnal Kerala 2026 &amp; pemisahan SW-420), <code>v1.2</code> (penambahan <code>§ 05A</code>, <code>§ 07</code> pinout Soft-I2C ADXL345, dan aturan awal <code>§ 07A</code>).</li>
       <li><strong>Keputusan Terbuka (Minggu 6 - 7):</strong> (1) Kunci ambang akhir sudut kemiringan ADXL345 pada uji papan miring TC-09 (Kamis 3 Des); (2) Putuskan status final penggunaan servo MG996R; (3) Selesaikan integrasi Wi-Fi/Auth ESP32 + aplikasi TERRA ML serta hardening rules khusus UID sebelum demo akhir.</li>
     </ul>
@@ -2068,7 +2076,7 @@
         </thead>
         <tbody>
           <tr><td>Ketua Kelompok / Lead Firmware</td><td>Jizdan Yuflikh R.</td><td class="td-id">3.34.25.1.12</td><td>Disetujui (PRD v1.3)</td></tr>
-          <tr><td>Koordinator Mobile / UI &amp; Enclosure</td><td>Kafka Nafisa</td><td class="td-id">3.34.25.1.13</td><td>Sinkronisasi 2 Des 2026</td></tr>
+          <tr><td>Koordinator Mobile / UI &amp; Enclosure</td><td>Kafka Nafisa</td><td class="td-id">3.34.25.1.13</td><td>Sinkronisasi 4 Des 2026 (Editor Firebase)</td></tr>
           <tr><td>Koordinator Hardware &amp; QA</td><td>Haqqi Raya S. &amp; Anisa Aulia</td><td class="td-id">3.34.25.1.11 / .04</td><td>Data Lab 27 Nov Terkunci</td></tr>
           <tr><td>Dosen Pengampu Praktikum IoT</td><td>Mr. Liliek Triyono</td><td class="td-id">POLINES IK-2B</td><td>Target Demo: 16-22 Des 2026</td></tr>
         </tbody>
@@ -2077,7 +2085,7 @@
   </div>
 
   <div class="doc-footer">
-    <span>APHELION · PRD v1.3 · D3 Teknik Informatika POLINES IK-2B · 2 Desember 2026</span>
+    <span>APHELION · PRD v1.3 · D3 Teknik Informatika POLINES IK-2B · 4 Desember 2026</span>
     <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 14 / 14</span>
   </div>
 </div>
