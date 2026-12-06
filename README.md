@@ -10,7 +10,7 @@ Platform monitoring dan peringatan dini bencana tanah longsor berbasis mikrokont
 
 * **Jurnal Rujukan:** *Geoscience Frontiers* (Elsevier 2026, Vol. 17, Article 102242) - Scopus Q1
 * **Live Dashboard:** [https://unnamedpeople-chin.github.io/aphelion-iot-hub/](https://unnamedpeople-chin.github.io/aphelion-iot-hub/)
-* **PRD:** [prd.html](./prd.html) (v1.3, 4 Desember 2026)
+* **PRD:** [prd.html](./prd.html) (v1.3, 6 Desember 2026)
 
 ---
 
