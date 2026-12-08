@@ -1561,9 +1561,9 @@
         <thead>
           <tr>
             <th>Status</th>
-            <th>1. Sudut Patok <code>tilt_med_2s</code> (ADXL345 +-16g)</th>
-            <th>2. Zonasi Soil (K-Means ADC)</th>
-            <th>3. Getaran &amp; Filter</th>
+            <th>1. Sudut (ADXL345)</th>
+            <th>2. Soil (K-Means ADC)</th>
+            <th>3. Getar &amp; Filter</th>
             <th>Aksi Lokal (Box A)</th>
             <th>Firebase</th>
           </tr>
@@ -1571,26 +1571,26 @@
         <tbody>
           <tr>
             <td><strong>AMAN</strong></td>
-            <td><code>&lt; 3,0 deg</code><br><small style="color:#065f46;">Split DT 2,83 deg (0/446 FA)</small></td>
+            <td><code>&lt; 3,0 deg</code><br><small style="color:#065f46;">Split DT 2,83 (0/446 FA)</small></td>
             <td>Kering <code>&ge; 3369</code><br><small style="color:var(--slate-500);">Lembap 1809-3368</small></td>
-            <td>Median 2 dtk tahan ketukan hingga <code>0,67 g</code></td>
-            <td>LED Biru (GPIO 14), buzzer mati</td>
+            <td>Median 2 dtk redam ketukan s/d <code>0,67 g</code></td>
+            <td>LED Biru (14), buzzer mati</td>
             <td class="td-id"><code>"AMAN"</code></td>
           </tr>
           <tr>
             <td><strong>WASPADA</strong></td>
-            <td><code>3,0 - 13,9 deg</code> (Basah)<br><code>3,0 - 15,9 deg</code> (Normal)</td>
-            <td>Basah <code>&lt; 1809</code> menurunkan ambang kritis</td>
-            <td>Transisi melampaui batas diam (Hyst 1,0 deg)</td>
-            <td>LED Kuning (GPIO 26), buzzer bip lambat</td>
+            <td><code>3,0-13,9 deg</code> (Basah)<br><code>3,0-15,9 deg</code> (Normal)</td>
+            <td>Basah <code>&lt; 1809</code> turunkan ambang kritis</td>
+            <td>Transisi di atas batas diam (Hyst 1,0 deg)</td>
+            <td>LED Kuning (26), buzzer bip</td>
             <td class="td-id"><code>"WASPADA"</code></td>
           </tr>
           <tr>
             <td><strong>BAHAYA</strong></td>
-            <td><code>&ge; 14,0 deg</code> (jika Basah)<br><code>&ge; 16,0 deg</code> (Normal)</td>
-            <td>Centroid: <code>975 / 2643 / 4095</code> ADC</td>
-            <td>Range <code>+-16g FULL_RES</code> tangkap <code>2,735 g</code> utuh</td>
-            <td>LED Merah (GPIO 5), buzzer kedip 250 ms</td>
+            <td><code>&ge; 14,0 deg</code> (Basah)<br><code>&ge; 16,0 deg</code> (Normal)</td>
+            <td>Centroid K-Means: <code>975 / 2643 / 4095</code></td>
+            <td><code>+-16g FULL_RES</code> tangkap <code>2,74 g</code> utuh</td>
+            <td>LED Merah (5), kedip 250 ms</td>
             <td class="td-id"><code>"BAHAYA"</code></td>
           </tr>
         </tbody>
