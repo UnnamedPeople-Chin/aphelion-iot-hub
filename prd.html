@@ -743,7 +743,7 @@
       </div>
       <div class="doc-meta">
         <div>DOC-TYPE: PRD v1.3</div>
-        <div>REVISI: 6 Desember 2026</div>
+        <div>REVISI: 8 Desember 2026</div>
         <div>DOSEN: Mr. Liliek Triyono</div>
         <div>STATUS: AKTIF (MINGGU 6/8)</div>
       </div>
@@ -755,18 +755,18 @@
       <div class="cover-divider"></div>
       <p class="cover-subtitle">
         Implementasi telemetri geoteknik real-time pada mikrokontroler <strong>ESP32-D 38-Pin (+ Shield)</strong>
-        menggunakan sensor <strong>ADXL345 Soft-I2C 20 Hz</strong> (kemiringan &amp; getaran; MPU-6050 sebagai cadangan),
-        <strong>Soil Moisture PCB Komparator AO</strong> (kalibrasi empiris 4000/1550), enclosure <strong>Custom 2 Box</strong>,
-        <strong>Firebase Auth + RTDB</strong>, serta aplikasi Android Flutter <strong>TERRA</strong> (integrasi ML dataset 697 sampel).
+        menggunakan sensor <strong>ADXL345 Soft-I2C +-16g</strong> (median 2 dtk &amp; getaran 20 Hz; MPU-6050 untuk validasi akuarium),
+        <strong>Soil Moisture PCB AO</strong> (zonasi K-Means 1809/3369 ADC), enclosure <strong>Custom 2 Box</strong>,
+        <strong>Firebase Auth + RTDB</strong>, serta aplikasi Android Flutter <strong>TERRA</strong> (ML 3.856 baris, 87,5%).
       </p>
 
       <div class="cover-badges">
         <span class="badge">ESP32-D 38-Pin</span>
-        <span class="badge">ADXL345 Soft-I2C 20Hz</span>
-        <span class="badge">Soil AO 4000/1550</span>
+        <span class="badge">ADXL345 +-16g Soft-I2C</span>
+        <span class="badge">Soil K-Means 1809/3369</span>
         <span class="badge">Custom 2 Box Temins</span>
         <span class="badge">Firebase Auth + RTDB</span>
-        <span class="badge">Flutter TERRA + ML (697)</span>
+        <span class="badge">ML Akuarium 3.856 Baris</span>
         <span class="badge">Geoscience Frontiers 2026</span>
       </div>
     </div>
@@ -801,7 +801,7 @@
     <div class="cover-footer">
       <div>
         <div style="font-size:8.5pt;font-weight:700;color:var(--slate-800);">Tim Pengembang: Jizdan · Haqqi · Kafka · Anisa · Nazriel · Raffael</div>
-        <div style="font-size:7.4pt;color:var(--slate-500);font-family:'JetBrains Mono',monospace;">Kelompok 6 Anggota · Minggu 6 / 8 · Sinkronisasi Data Lab &amp; Kerkom 4 Des 2026</div>
+        <div style="font-size:7.4pt;color:var(--slate-500);font-family:'JetBrains Mono',monospace;">Kelompok 6 Anggota · Minggu 6 / 8 · Sinkronisasi Data Akuarium &amp; ML 8 Des 2026</div>
       </div>
       <span class="status-badge status-active">
         <span class="status-dot"></span>
@@ -870,16 +870,16 @@
         <div class="metric-label">Lunas Nota (Rp 395.157)</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">697</div>
-        <div class="metric-label">Sampel Uji Kalibrasi</div>
+        <div class="metric-val">3.856</div>
+        <div class="metric-label">Baris Dataset Akuarium</div>
       </div>
     </div>
 
     <p>
-      <strong>APHELION</strong> adalah prototipe sistem peringatan dini tanah longsor (<em>Landslide Early Warning System / LEWS</em>) berbasis IoT yang dibangun oleh 6 mahasiswa D3 Teknik Informatika POLINES (Kelas IK-2B) untuk proyek akhir Praktikum Internet of Things Semester 3. Perangkat lapangan menggabungkan tiga parameter penentu status bahaya, yaitu <strong>kemiringan lereng dan getaran tanah</strong> pada sensor digital <strong>ADXL345 Soft-I2C 20 Hz</strong> (dengan MPU-6050 disiapkan sebagai cadangan) serta <strong>kelembapan tanah</strong> pada sensor <strong>Soil Moisture PCB Komparator (AO)</strong> terkalibrasi empiris (<code>4000/1550</code>), bersama sensor udara <strong>DHT22</strong> informasional pada kontroler <strong>ESP32-D 38-Pin + Expansion Shield</strong>.
+      <strong>APHELION</strong> adalah prototipe sistem peringatan dini tanah longsor (<em>Landslide Early Warning System / LEWS</em>) berbasis IoT yang dibangun oleh 6 mahasiswa D3 Teknik Informatika POLINES (Kelas IK-2B) untuk proyek akhir Praktikum Internet of Things Semester 3. Perangkat lapangan menggabungkan sensor digital <strong>ADXL345 Soft-I2C (+-16g FULL_RES, 20 Hz)</strong> dengan filter median 2 detik (<code>3 deg / 14 deg / 16 deg</code>) dan sensor <strong>Soil Moisture AO</strong> dengan zonasi K-Means 1D (<code>1809 / 3369 ADC</code>), bersama sensor udara <strong>DHT22</strong> informasional pada kontroler <strong>ESP32-D 38-Pin</strong> (MPU-6050 hanya dipakai sebagai referensi sudut papan selama akuisisi data akuarium).
     </p>
     <p>
-      Perangkat keras dibagi terstruktur menjadi dua modul terproteksi melalui jasa pelubangan <strong>Custom 2 Box (Temins)</strong>: <strong>Box A</strong> untuk antarmuka panel (LCD 16x2 I2C, 3 LED tri-state, Buzzer 2-pin, DHT22 + gantungan dinding Taffware) dan <strong>Box B</strong> untuk inti pemrosesan (ESP32 Shield + PCB Soil Moisture). Data telemetri diunggah terautentikasi melalui akun perangkat Firebase Auth (<code>esp32-node01@aphelion-terra.iot</code>) ke <strong>Google Firebase Realtime Database</strong> (<code>terra-aphelion-iot</code>, region <code>asia-southeast1</code>) dengan aturan privat (<code>auth != null</code>), lalu dipantau melalui aplikasi Android Flutter <strong>TERRA</strong> beserta eksplorasi model Machine Learning dari dataset log 697 sampel uji laboratorium (27 Nov 2026).
+      Perangkat keras dibagi menjadi dua modul melalui jasa <strong>Custom 2 Box (Temins)</strong>: <strong>Box A</strong> (LCD 16x2 I2C, 3 LED tri-state, Buzzer 2-pin, DHT22 + gantungan Taffware) dan <strong>Box B</strong> (ESP32 Shield + PCB Soil Moisture). Telemetri terautentikasi (<code>esp32-node01@aphelion-terra.iot</code>) dikirim lewat HTTPS REST ke <strong>Firebase RTDB</strong> (<code>terra-aphelion-iot</code>, <code>auth != null</code>) untuk dipantau di Flutter <strong>TERRA</strong>, berbekal model ML 11 sesi akuarium 8 Des 2026 (<strong>87,5% akurasi, 9/9 recall, 0% false alarm</strong>).
     </p>
 
     <div class="callout callout-blue">
@@ -1552,44 +1552,44 @@
 
   <div class="section avoid-break" id="sec-10">
     <div class="section-num">§ 10</div>
-    <h2>Logika Peringatan Bahaya (Berbasis Kalibrasi Empiris)</h2>
+    <h2>Logika Peringatan Bahaya (Kalibrasi Empiris &amp; Model ML Akuarium)</h2>
     <p>
-      Penentuan status risiko memakai aturan <strong>highest-level dari tepat 3 parameter inti</strong>: <strong>(1) Kemiringan lereng</strong> (ADXL345 Soft-I2C, kalibrasi offset NVS <code>'c'</code>), <strong>(2) Getaran tanah</strong> (ADXL345 20 Hz delta percepatan dengan peak-hold terpisah 1,5 detik), dan <strong>(3) Kelembapan tanah</strong> (Soil Moisture PCB Komparator <code>AO</code> 16x oversampling). Sensor DHT22 hanya informasional. Untuk mencegah fluktuasi status di perbatasan ambang, diterapkan <strong>hysteresis 2 deg</strong> pada kemiringan dan <strong>3%</strong> pada soil moisture, serta status fallback <code>SENSOR FAULT</code> apabila ADXL345 dan Soil terputus bersamaan.
+      Status bahaya ditentukan oleh model hibrida <strong>Decision Tree + Zonasi Tanah K-Means 1D</strong> pada fitur <code>tilt_med_2s</code> (median 10 sampel sudut 3D ADXL345 pada 5 Hz) dan <code>soil_adc</code> (16x oversampling). Filter median 2 detik meredam ketukan sesaat <code>gangguan-01</code> (spike <code>23,0 deg</code> / <code>0,67 g</code> menjadi maks <code>2,78 deg</code> = <strong>0% false alarm</strong>), hysteresis turun <code>1,0 deg</code> mencegah kedipan, dan DHT22 hanya informasional.
     </p>
     <div class="table-wrapper">
       <table>
         <thead>
           <tr>
             <th>Status</th>
-            <th>1. Kemiringan (ADXL345)</th>
-            <th>2. Getaran (ADXL345 20 Hz)</th>
-            <th>3. Kelembapan (Soil AO)</th>
+            <th>1. Sudut Patok <code>tilt_med_2s</code> (ADXL345 +-16g)</th>
+            <th>2. Zonasi Soil (K-Means ADC)</th>
+            <th>3. Getaran &amp; Filter</th>
             <th>Aksi Lokal (Box A)</th>
-            <th>Nilai Firebase</th>
+            <th>Firebase</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>AMAN</strong></td>
-            <td><code>&lt; 20 deg</code><br><small style="color:var(--slate-500);">Sementara (finalisasi TC-09)</small></td>
-            <td><code>Delta-a &lt; 0,50 g</code><br><small style="color:#065f46;">Terkunci (Uji 27 Nov)</small></td>
-            <td><code>&lt; 55%</code><br><small style="color:#065f46;">Terkunci (Uji 27 Nov)</small></td>
+            <td><code>&lt; 3,0 deg</code><br><small style="color:#065f46;">Split DT 2,83 deg (0/446 FA)</small></td>
+            <td>Kering <code>&ge; 3369</code><br><small style="color:var(--slate-500);">Lembap 1809-3368</small></td>
+            <td>Median 2 dtk tahan ketukan hingga <code>0,67 g</code></td>
             <td>LED Biru (GPIO 14), buzzer mati</td>
             <td class="td-id"><code>"AMAN"</code></td>
           </tr>
           <tr>
             <td><strong>WASPADA</strong></td>
-            <td><code>20 - 34,9 deg</code><br><small style="color:var(--slate-500);">Sementara (Hyst 2 deg)</small></td>
-            <td><code>0,50 - 1,99 g</code><br><small style="color:#065f46;">Terkunci (Peak-Hold 1,5s)</small></td>
-            <td><code>55 - 77,9%</code><br><small style="color:#065f46;">Terkunci (ADC 4000/1550)</small></td>
+            <td><code>3,0 - 13,9 deg</code> (Basah)<br><code>3,0 - 15,9 deg</code> (Normal)</td>
+            <td>Basah <code>&lt; 1809</code> menurunkan ambang kritis</td>
+            <td>Transisi melampaui batas diam (Hyst 1,0 deg)</td>
             <td>LED Kuning (GPIO 26), buzzer bip lambat</td>
             <td class="td-id"><code>"WASPADA"</code></td>
           </tr>
           <tr>
             <td><strong>BAHAYA</strong></td>
-            <td><code>&ge; 35 deg</code><br><small style="color:var(--slate-500);">Sementara (Override cepat)</small></td>
-            <td><code>&ge; 2,00 g</code><br><small style="color:#065f46;">Terkunci (Maks 5,10 g)</small></td>
-            <td><code>&ge; 78%</code><br><small style="color:#065f46;">Terkunci (Hyst 3%)</small></td>
+            <td><code>&ge; 14,0 deg</code> (jika Basah)<br><code>&ge; 16,0 deg</code> (Normal)</td>
+            <td>Centroid: <code>975 / 2643 / 4095</code> ADC</td>
+            <td>Range <code>+-16g FULL_RES</code> tangkap <code>2,735 g</code> utuh</td>
             <td>LED Merah (GPIO 5), buzzer kedip 250 ms</td>
             <td class="td-id"><code>"BAHAYA"</code></td>
           </tr>
@@ -1597,8 +1597,8 @@
       </table>
     </div>
     <div class="callout callout-blue">
-      <div class="callout-title">Protokol &amp; Hasil Uji Lab 27 November 2026 (697 Sampel Dataset)</div>
-      Pada pengujian laboratorium langsung (27 Nov), <strong>Soil Moisture AO</strong> dikunci dari pembacaan udara mentah <code>4095</code> hingga lumpur/air <code>1505-1725</code> memakai konstanta <code>SOIL_DRY_ADC = 4000</code> dan <code>SOIL_WET_ADC = 1550</code> (batas 55% / 78%), sementara <strong>Getaran ADXL345 20 Hz</strong> dikunci di <code>0,50 g / 2,00 g</code> (lantai noise diam 0-0,018 g, getaran sedang 0,58-1,75 g, puncak guncangan kuat 2,06-5,10 g). Ambang sudut kemiringan (20 deg / 35 deg) diverifikasi menggunakan papan miring &amp; busur derajat saat Kerkom 3 Des. Sebanyak <strong>697 sampel</strong> Serial Monitor diekspor menjadi <code>Dataset_ML_Longsor_Aphelion_27Nov2026.csv</code> (AMAN 357, WASPADA 99, BAHAYA 241) untuk eksplorasi ML Kafka.
+      <div class="callout-title">Hasil Uji Akuarium &amp; Model ML 8 Desember 2026 (11 Sesi, 3.856 Baris)</div>
+      Data akuarium dual-sensor (<code>kering</code>, <code>lembap</code>, <code>basah</code>, &amp; <code>gangguan-01</code>) menunjukkan sudut patok ADXL mendahului sudut papan MPU hingga <code>+47,6 deg</code> saat tanah jenuh (<code>basah-02</code>). Evaluasi aturan <code>aphelion_ml_thresholds.h</code> pada 10 sesi bersih (<code>3.498</code> baris, validasi tanpa leakage) mencapai <strong>akurasi frame 87,5%</strong> (Macro-F1 <code>0,782</code>), <strong>9/9 recall sesi longsor</strong>, dan <strong>0/446 false alarm</strong>.
     </div>
   </div>
 
@@ -1659,8 +1659,8 @@
       </div>
     </div>
     <ul>
-      <li><strong>Autentikasi &amp; Akses Tim:</strong> Provider Email/Password dan Google Sign-In aktif pada project <code>terra-aphelion-iot</code>. Kredensial ESP32 (<code>esp32-node01@aphelion-terra.iot</code>) disimpan lokal pada firmware non-publik (rules tetap <code>auth != null</code>), dan akun Kafka (<code>nafisaakafka2610@gmail.com</code>) ditambahkan sebagai <strong>Editor</strong> project per 3 Desember 2026.</li>
-      <li><strong>Indeks Query &amp; Latensi Valid:</strong> Indeks <code>.indexOn: ["timestamp"]</code> pada <code>/history</code> sudah dideploy ke Firebase Console untuk query riwayat cepat di Flutter. Firmware memakai library <strong>FirebaseClient</strong> dengan <code>ServerValue.TIMESTAMP</code> agar kalkulasi QoS end-to-end bebas dari selisih jam perangkat.</li>
+      <li><strong>Autentikasi &amp; Keamanan Kredensial:</strong> Provider Email/Password dan Google Sign-In aktif pada project <code>terra-aphelion-iot</code>. Firmware <code>APHELION_Production_ESP32.ino</code> login via HTTPS REST (<code>firebase_secrets.h</code> di-ignore Git) + rotasi password <code>esp32-node01</code> sebelum demo; akun Kafka (<code>nafisaakafka2610@gmail.com</code>) berstatus <strong>Editor</strong> per 3 Des.</li>
+      <li><strong>Indeks Query &amp; Latensi Valid:</strong> Indeks <code>.indexOn: ["timestamp"]</code> pada <code>/history</code> sudah dideploy ke Firebase Console untuk query riwayat cepat di Flutter. Firmware memakai <code>ServerValue.TIMESTAMP</code> agar kalkulasi QoS end-to-end bebas dari selisih jam perangkat.</li>
     </ul>
   </div>
 
@@ -1674,7 +1674,7 @@
         <div class="kv-row"><span class="kv-key">Framework &amp; Target</span><span class="kv-val">Flutter 3.x, Android SDK</span></div>
         <div class="kv-row"><span class="kv-key">Autentikasi User</span><span class="kv-val"><code>firebase_auth</code> + <code>google_sign_in</code></span></div>
         <div class="kv-row"><span class="kv-key">Sinkronisasi Data</span><span class="kv-val"><code>firebase_database</code> (Stream + Query)</span></div>
-        <div class="kv-row"><span class="kv-key">Analitik &amp; Riset</span><span class="kv-val">Eksplorasi Model ML (Dataset 697)</span></div>
+        <div class="kv-row"><span class="kv-key">Analitik &amp; Riset</span><span class="kv-val">Model ML 11 Sesi Akuarium (87,5% Acc)</span></div>
         <div class="kv-row"><span class="kv-key">Acuan Antarmuka</span><span class="kv-val">Figma TERRA Flutter UI + <code>google-services.json</code></span></div>
       </div>
       <div>
@@ -1717,16 +1717,16 @@
         <tbody>
           <tr>
             <td class="td-id"><code>TC-01</code></td>
-            <td>Akurasi Sudut ADXL345</td>
-            <td>Bandingkan sudut firmware vs busur derajat pada papan miring 0-45 deg interval 5 deg (10 titik)</td>
-            <td>MAE &le; 2 deg, RMSE tercatat <span class="status-pill-wip">3 Des</span></td>
+            <td>Validasi Sudut ADXL vs MPU</td>
+            <td>Bandingkan sudut 3D ADXL345 patok vs MPU-6050 papan miring pada 10 sesi akuarium bersih</td>
+            <td>Patok &amp; papan sinkron <span class="status-pill-ok">8 Des OK</span></td>
             <td>Raffael</td>
           </tr>
           <tr>
             <td class="td-id"><code>TC-02</code></td>
-            <td>Kalibrasi Soil AO</td>
-            <td>Pengukuran titik udara (4095), tanah lembap (~2454), dan lumpur (1505-1725)</td>
-            <td>&ge; 90% benar; 4000/1550 <span class="status-pill-ok">27 Nov OK</span></td>
+            <td>Zonasi Soil K-Means 1D</td>
+            <td>Klastering 3.498 sampel kering (4095), lembap (2186-2905), dan basah (884-1040 ADC)</td>
+            <td>Batas 1809 / 3369 ADC <span class="status-pill-ok">8 Des OK</span></td>
             <td>Anisa</td>
           </tr>
           <tr>
@@ -1773,16 +1773,16 @@
           </tr>
           <tr>
             <td class="td-id"><code>TC-09</code></td>
-            <td>Threshold &amp; Protokol 7 Sesi</td>
-            <td>Rekam CSV <code>Uji_Sensor_Tanpa_Firebase.ino</code> pada 7 sesi: Normal, Kelembapan, Kemiringan, Getaran, Kombinasi, Sensor Terputus, &amp; Pengulangan</td>
-            <td>Soil/Vib OK 27 Nov; uji 3 Des <code>adxl_ok=0</code> dicek <span class="status-pill-wip">Berjalan</span></td>
+            <td>Akuisisi 11 Sesi &amp; Model ML</td>
+            <td>Rekam CSV <code>Logger_Akuarium_ADXL_MPU.ino</code> pada kondisi kering, lembap, basah, &amp; gangguan + LOSO-CV</td>
+            <td>3.856 baris; 87,5% Acc; 9/9 recall <span class="status-pill-ok">8 Des OK</span></td>
             <td>Anisa &amp; Haqqi</td>
           </tr>
           <tr>
             <td class="td-id"><code>TC-10</code></td>
-            <td>Validasi Getaran ADXL345</td>
-            <td>Ukur <code>vibration_delta</code> saat diam (0-0,018 g) vs guncangan terukur + peak-hold 1,5 s</td>
-            <td>0,50 g / 2,00 g; 0 false trigger <span class="status-pill-ok">27 Nov OK</span></td>
+            <td>Uji Anti False-Alarm Ketukan</td>
+            <td>Ketukan meja/akuarium 90 dtk pada tanah basah (<code>gangguan-01</code>, getaran hingga 0,670 g)</td>
+            <td>0/446 false alarm (0,0%) <span class="status-pill-ok">8 Des OK</span></td>
             <td>Haqqi &amp; Jizdan</td>
           </tr>
         </tbody>
@@ -1792,7 +1792,7 @@
 
   <div class="section avoid-break" id="sec-14">
     <div class="section-num">§ 14</div>
-    <h2>Roadmap Sprint &amp; Timeline (8 Minggu, Sinkron 4 Des 2026)</h2>
+    <h2>Roadmap Sprint &amp; Timeline (8 Minggu, Sinkron 8 Des 2026)</h2>
     <div class="sprint-grid">
       <div class="sprint-item done">
         <div class="sprint-week done">MINGGU 1</div>
@@ -1845,7 +1845,7 @@
     </div>
     <div class="callout callout-green">
       <div class="callout-title">Progres &amp; Rencana Eksekusi Minggu 6 (2 - 8 Desember 2026)</div>
-      <strong>(1) Selesai 3 Des:</strong> Custom 2 Box Temins (Rp 60.000) &amp; timah solder (Rp 7.000) lunas, akun Editor Firebase Kafka aktif, sketch <code>Uji_Sensor_Tanpa_Firebase.ino</code> + protokol 7 sesi uji siap -&gt; <strong>(2) Segera:</strong> perbaiki <code>adxl_ok = 0</code> pasca-rakit Box (cek <code>CS-&gt;3V3</code> &amp; <code>GPIO 13/23</code>) lalu jalankan 7 sesi CSV &amp; TC-01/TC-09 -&gt; <strong>(3)</strong> Integrasi Wi-Fi + Auth <code>esp32-node01</code> publish <code>/realtime</code> &amp; <code>/history</code> + WDT -&gt; <strong>(4)</strong> Finalisasi UI TERRA + model ML &amp; putuskan status final servo.
+      <strong>(1) Selesai 8 Des:</strong> 11 sesi akuarium dual-IMU (<code>3.856</code> baris, 0% clipping) rampung; model ML K-Means + DT + median 2 dtk (<code>3/14/16 deg</code>, akurasi <code>87,5%</code>, <code>0%</code> FA) terkunci di <code>APHELION_Production_ESP32.ino</code> (demo tanpa servo/MPU) -&gt; <strong>(2) Berikutnya:</strong> rotasi password <code>esp32-node01</code>, flash firmware produksi, uji QoS RTDB/TERRA, paper &amp; video demo.
     </div>
   </div>
 
@@ -2055,9 +2055,9 @@
     <div class="section-num">§ 20</div>
     <h2>Keputusan Terbuka &amp; Changelog (v1.2 -&gt; v1.3)</h2>
     <ul>
-      <li><strong>Diselesaikan pada PRD v1.3 (Update 6 Desember 2026):</strong> (1) Audit struktur DOM HTML, sinkronisasi urutan seksi (<code>§ 04</code> sebelum <code>§ 05</code>), dan paginasi tepat 14 halaman A4; (2) Kunci threshold empiris 27 Nov untuk Soil AO (<code>4000/1550</code>, <code>55%/78%</code>) &amp; Getaran ADXL345 20 Hz (<code>0,50 g / 2,00 g</code>) + dataset <strong>697 sampel CSV</strong>; (3) Aktifkan Firebase Auth <code>esp32-node01@aphelion-terra.iot</code>, indeks <code>/history</code>, dan akses <strong>Editor Firebase</strong> untuk Kafka (3 Des); (4) Pelunasan Custom 2 Box Temins (Rp 60.000, talangan Kafka) &amp; timah solder Haqqi (Rp 7.000) sehingga total lunas menjadi <strong>Rp 395.157</strong>, rilis <code>Uji_Sensor_Tanpa_Firebase.ino</code> &amp; protokol 7 sesi uji (uji awal 3 Des: Soil <code>4095</code> &amp; DHT22 <code>35,1 C / 62,7%</code> OK, <code>adxl_ok = 0</code> sedang dicek).</li>
-      <li><strong>Riwayat Versi Sebelumnya:</strong> <code>v1.0</code> (inisiasi konsep &amp; BOM awal), <code>v1.1</code> (penyelarasan referensi jurnal Kerala 2026 &amp; pemisahan SW-420), <code>v1.2</code> (penambahan <code>§ 05A</code>, <code>§ 07</code> pinout Soft-I2C ADXL345, dan aturan awal <code>§ 07A</code>).</li>
-      <li><strong>Keputusan Terbuka (Minggu 6 - 7):</strong> (1) Kunci ambang akhir sudut kemiringan ADXL345 pada uji papan miring TC-09 (Kamis 3 Des); (2) Putuskan status final penggunaan servo MG996R; (3) Selesaikan integrasi Wi-Fi/Auth ESP32 + aplikasi TERRA ML serta hardening rules khusus UID sebelum demo akhir.</li>
+      <li><strong>Pembaruan PRD v1.3 (8 Desember 2026):</strong> (1) Akuisisi <strong>11 sesi akuarium dual-IMU (3.856 baris)</strong> pada <code>ADXL345 +-16g</code> tanpa clipping + validasi papan <code>MPU-6050</code>; (2) Turunkan threshold empiris <code>aphelion_ml_thresholds.h</code> via K-Means 1D (<code>1809/3369 ADC</code>) &amp; Decision Tree + median 2 dtk (<code>3/14/16 deg</code>, Hyst <code>1 deg</code>): akurasi <code>87,5%</code>, recall sesi <code>9/9</code>, false alarm <code>gangguan-01</code> <code>0/446</code>; (3) Rilis firmware produksi <code>APHELION_Production_ESP32.ino</code> (Firebase HTTPS REST + Skenario A tanpa servo/MPU); (4) Sinkronisasi anggaran lunas <strong>Rp 395.157</strong> (reimburse Kafka Rp 60.000, Haqqi Rp 7.000).</li>
+      <li><strong>Riwayat Versi:</strong> <code>v1.0</code> (konsep &amp; BOM awal), <code>v1.1</code> (jurnal Kerala 2026), <code>v1.2</code> (pinout Soft-I2C ADXL345).</li>
+      <li><strong>Keputusan Terbuka (Minggu 7):</strong> (1) Rotasi password <code>esp32-node01</code> &amp; flash <code>APHELION_Production_ESP32.ino</code>; (2) Uji QoS latensi RTDB-TERRA, hardening rules UID ESP32, paper, &amp; video demo.</li>
     </ul>
   </div>
 
@@ -2085,7 +2085,7 @@
   </div>
 
   <div class="doc-footer">
-    <span>APHELION · PRD v1.3 · D3 Teknik Informatika POLINES IK-2B · 6 Desember 2026</span>
+    <span>APHELION · PRD v1.3 · D3 Teknik Informatika POLINES IK-2B · 8 Desember 2026</span>
     <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 14 / 14</span>
   </div>
 </div>

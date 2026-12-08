@@ -216,22 +216,22 @@
             <span>•</span>
             <span>DOSEN: MR. LILIEK TRIYONO</span>
             <span>•</span>
-            <span>UPDATE: 6 DES 2026</span>
+            <span>UPDATE: 8 DES 2026</span>
           </div>
           <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
             Sistem Deteksi Dini Tanah Longsor Berbasis ESP32 & Flutter
           </h1>
           <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Implementasi telemetri geoteknik real-time pada ESP32-D 38-Pin (+ Shield) menggunakan ADXL345 Soft-I2C (kemiringan &amp; getaran 20 Hz, MPU-6050 cadangan), Soil Moisture PCB Komparator (AO terkalibrasi 4000/1550), Custom 2-Box Enclosure, Firebase Auth + RTDB, serta aplikasi mobile Flutter <strong>TERRA</strong>. Acuan: <em>Geoscience Frontiers</em> (Elsevier 2026, Q1).
+            Implementasi telemetri geoteknik real-time pada ESP32-D 38-Pin (+ Shield) menggunakan ADXL345 Soft-I2C (+-16g, median 2 dtk: 3 deg / 14 deg / 16 deg), Soil Moisture AO (K-Means 1809/3369 ADC), Custom 2-Box Enclosure, Firebase Auth + RTDB, serta aplikasi mobile Flutter <strong>TERRA</strong>. Acuan: <em>Geoscience Frontiers</em> (Elsevier 2026, Q1).
           </p>
 
           <!-- Core Tech Badges -->
           <div class="mt-4 flex flex-wrap items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
             <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">ESP32-D 38-Pin</span>
-            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">ADXL345 (Soft-I2C)</span>
-            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Soil AO (GPIO 35)</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">ADXL345 (+-16g Soft-I2C)</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Soil AO (1809/3369 ADC)</span>
             <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Firebase Auth + RTDB</span>
-            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Flutter TERRA + ML (697 sampel)</span>
+            <span class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">ML Akuarium (3.856 baris, 87,5%)</span>
           </div>
         </div>
 
@@ -319,36 +319,36 @@
       <section aria-labelledby="recentLogHeading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <h3 id="recentLogHeading" class="text-sm font-bold text-slate-900 dark:text-white">Log Diskusi & Keputusan Tim Terbaru (27 Nov - 3 Des 2026)</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Sinkronisasi kalibrasi lab, akun Firebase ESP32 + Editor Kafka, pelunasan custom box &amp; timah solder, sketch CSV, dan protokol 7 sesi uji.</p>
+            <h3 id="recentLogHeading" class="text-sm font-bold text-slate-900 dark:text-white">Log Diskusi & Keputusan Tim Terbaru (27 Nov - 8 Des 2026)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Kalibrasi lab, Custom 2 Box Temins lunas, akuisisi 11 sesi akuarium (3.856 baris), training ML K-Means + Decision Tree, dan firmware produksi ESP32.</p>
           </div>
           <span class="self-start sm:self-center text-[11px] font-mono px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-            Fokus: Cek ADXL (adxl_ok=0) &amp; 7 Sesi Uji
+            Fokus: Flash Firmware Produksi + Rotasi Auth &amp; Uji QoS
           </span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70">
             <div class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">27-30 NOV · KALIBRASI &amp; AUTH</div>
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-              Uji lab mengunci Soil (<code>4000/1550</code>, <code>55%/78%</code>) &amp; getaran ADXL 20 Hz (<code>0.50g/2.00g</code>) + NVS <code>'c'</code>. Akun Firebase Auth <code>esp32-node01</code> aktif (rules privat <code>auth != null</code>).
+              Uji lab mengunci baseline Soil AO &amp; getaran ADXL 20 Hz + NVS <code>'c'</code>. Akun Firebase Auth <code>esp32-node01</code> aktif dengan rules privat <code>auth != null</code>.
             </p>
           </div>
           <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70">
-            <div class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">1-2 DES · DATASET 697 &amp; ORDER BOX</div>
+            <div class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">1-3 DES · BOX LUNAS &amp; EDITOR</div>
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-              Ekspor dataset <code>697 sampel</code> (AMAN 357, WASPADA 99, BAHAYA 241) untuk ML; servo sementara ditangguhkan. Order custom 2 box Temins (<strong>Rp 60.000</strong>) &amp; 6 pcs gantungan Taffware Anisa (<strong>Rp 17.472</strong>).
+              Custom 2 Box Temins (<strong>Rp 60.000</strong>, Kafka), Taffware (<strong>Rp 17.472</strong>), &amp; timah solder (<strong>Rp 7.000</strong>, Haqqi) lunas. Akun Kafka aktif sebagai <strong>Editor</strong> Firebase.
             </p>
           </div>
           <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70">
-            <div class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">3 DES · BOX LUNAS &amp; EDITOR FIREBASE</div>
+            <div class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 mb-1">8 DES · 11 SESI AKUARIUM (3.856)</div>
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-              Nota Custom Box Temins (<strong>Rp 60.000</strong>, reimburse Kafka) lunas &amp; diterima, plus beli timah/tenol solder (<strong>Rp 7.000</strong>, reimburse Haqqi). Akun <code>nafisaakafka2610@gmail.com</code> aktif sebagai <strong>Editor</strong> Firebase.
+              Kerkom akuarium (<code>ADXL +-16g</code> + <code>MPU-6050</code> validasi papan) merekam <strong>11 sesi CSV (3.856 baris)</strong> lintas kering, lembap, basah, &amp; uji ketukan <code>gangguan-01</code> tanpa clipping.
             </p>
           </div>
           <div class="p-3 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70">
-            <div class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 mb-1">3 DES · UJI CSV &amp; PROTOKOL 7 SESI</div>
+            <div class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 mb-1">8 DES · ML 87,5% &amp; FIRMWARE V2</div>
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-              Kafka rilis <code>Uji_Sensor_Tanpa_Firebase.ino</code> &amp; protokol <strong>7 sesi uji ML</strong>. Uji Raffael sukses baca Soil (<code>4095</code>), DHT22 (<code>35,1 C / 62,7%</code>), &amp; LED Biru; <code>adxl_ok = 0</code> perlu cek kabel/solderan <code>CS-&gt;3V3</code> &amp; <code>GPIO 13/23</code>.
+              Hibrida K-Means + DT + median 2 dtk (<code>3 deg / 14 deg / 16 deg</code>) capai <strong>87,5% akurasi, 9/9 recall, 0% false alarm</strong> &amp; siap di <code>APHELION_Production_ESP32.ino</code> (MPU dilepas pas demo).
             </p>
           </div>
         </div>
@@ -560,16 +560,16 @@
                 <span class="text-slate-700 dark:text-slate-300">Ambil &amp; lunasi custom 2 box Temins (Rp 60rb, 3 Des), beli timah (Rp 7rb) &amp; terima Taffware</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="task-6-2" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Rakit Box A/B, perbaiki ADXL345 (adxl_ok=0) &amp; rekam dataset 7 sesi (Uji_Sensor_Tanpa_Firebase.ino)</span>
+                <input type="checkbox" id="task-6-2" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <span class="text-slate-700 dark:text-slate-300">Rakit media akuarium, rekam 11 sesi dual-IMU (3.856 baris) &amp; uji ketukan anti false-alarm</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-6-3" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Integrasi Wi-Fi + Auth esp32-node01 publish ke /realtime &amp; /history</span>
+                <span class="text-slate-700 dark:text-slate-300">Rotasi password esp32-node01, flash APHELION_Production_ESP32.ino &amp; verifikasi /realtime + /history</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="task-6-4" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Integrasi TERRA Flutter UI + model ML 697 sampel (putuskan servo final/tidak)</span>
+                <input type="checkbox" id="task-6-4" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <span class="text-slate-700 dark:text-slate-300">Latih K-Means + Decision Tree (87,5%, 0% FA) &amp; putuskan skenario demo miring tanpa servo/MPU</span>
               </label>
             </div>
           </div>
@@ -850,7 +850,7 @@
           <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
             <span class="text-[10px] font-mono text-indigo-500 font-bold uppercase">Lapisan 4: Visualisasi</span>
             <h4 class="text-sm font-bold text-slate-900 dark:text-white mt-1">Flutter TERRA + ML</h4>
-            <p class="text-xs text-slate-500 mt-1">Gauge real-time, riwayat status, &amp; klasifikasi berbasis dataset 697 sampel</p>
+            <p class="text-xs text-slate-500 mt-1">Gauge real-time, riwayat status, &amp; klasifikasi berbasis model ML 11 sesi akuarium (87,5%)</p>
           </div>
         </div>
       </div>
@@ -858,7 +858,7 @@
       <!-- PINOUT WIRING TABLE -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tabel Alokasi Pinout ESP32-D 38-Pin (Aktif per 4 Des 2026)</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">Tabel Alokasi Pinout ESP32-D 38-Pin (Aktif per 8 Des 2026)</h3>
           <span class="text-xs font-mono text-slate-400">Tegangan Logika: 3.3V DC</span>
         </div>
         <div class="overflow-x-auto">
@@ -884,22 +884,22 @@
                 <td class="py-2.5 px-4 font-semibold">ADXL345 (0x53) [Aktif]</td>
                 <td class="py-2.5 px-4 font-mono">VCC, GND, SDA, SCL, CS, SDO</td>
                 <td class="py-2.5 px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">3V3, GND, GPIO 13, GPIO 23, 3V3, GND</td>
-                <td class="py-2.5 px-4 font-mono">Soft-I2C (0x53, 20 Hz)</td>
-                <td class="py-2.5 px-4 text-slate-500">Parameter 1 &amp; 2 aktif: kemiringan (20°/35° tmp) + getaran (0.50g/2.00g), NVS offset 'c'</td>
+                <td class="py-2.5 px-4 font-mono">Soft-I2C (+-16g, 20 Hz)</td>
+                <td class="py-2.5 px-4 text-slate-500">Parameter inti (patok): median 2 dtk (3 deg WASPADA, 14 deg Basah / 16 deg Normal BAHAYA, Hyst 1 deg)</td>
               </tr>
               <tr>
-                <td class="py-2.5 px-4 font-semibold">MPU-6050 (0x68) [Cadangan]</td>
+                <td class="py-2.5 px-4 font-semibold">MPU-6050 (0x68) [Riset]</td>
                 <td class="py-2.5 px-4 font-mono">VCC, GND, SDA, SCL</td>
                 <td class="py-2.5 px-4 font-mono text-slate-500 font-semibold">3V3, GND, GPIO 21, GPIO 22</td>
                 <td class="py-2.5 px-4 font-mono">I2C Bus 1 (TwoWire)</td>
-                <td class="py-2.5 px-4 text-slate-500">Dilepas sementara saat uji firmware ADXL-only (tetap disiapkan sebagai cadangan)</td>
+                <td class="py-2.5 px-4 text-slate-500">Dipakai sebagai referensi sudut papan saat ambil data akuarium (8 Des); dilepas saat demo final</td>
               </tr>
               <tr>
                 <td class="py-2.5 px-4 font-semibold">Soil Moisture (PCB Komparator)</td>
                 <td class="py-2.5 px-4 font-mono">VCC, GND, AO (AOUT)</td>
                 <td class="py-2.5 px-4 font-mono text-blue-600 dark:text-blue-400 font-semibold">3V3, GND, GPIO 35 (ADC1)</td>
                 <td class="py-2.5 px-4 font-mono">Analog Input (ADC1_CH7)</td>
-                <td class="py-2.5 px-4 text-slate-500">Parameter 3 (<strong>Box B</strong>): kalibrasi 4000 (0%) s/d 1550 (100%); WASPADA ≥ 55%, BAHAYA ≥ 78%</td>
+                <td class="py-2.5 px-4 text-slate-500">Zonasi K-Means (<strong>Box B</strong>): Basah &lt; 1809, Lembap 1809-3368, Kering &ge; 3369 ADC (menggeser ambang BAHAYA ke 14 deg)</td>
               </tr>
               <tr>
                 <td class="py-2.5 px-4 font-semibold">Sensor DHT22</td>
@@ -927,7 +927,7 @@
                 <td class="py-2.5 px-4 font-mono">Sinyal Servo / Tombol</td>
                 <td class="py-2.5 px-4 font-mono text-amber-600 dark:text-amber-400 font-semibold">GPIO 19 (Cadangan: 16, 17, 25, 27)</td>
                 <td class="py-2.5 px-4 font-mono">PWM LEDC 50 Hz / GPIO</td>
-                <td class="py-2.5 px-4 text-slate-500">Status 1 Des: kontrol servo dihapus sementara di firmware produksi (penggunaan masih opsional); DILARANG: 0, 1, 2, 3, 6-11, 12, 15</td>
+                <td class="py-2.5 px-4 text-slate-500">Demo final menggunakan Skenario A (tarik tali papan miring tanpa servo); GPIO 16, 17, 25, 27 cadangan; DILARANG: 0, 1, 2, 3, 6-11, 12, 15</td>
               </tr>
             </tbody>
           </table>
@@ -1257,13 +1257,13 @@
         if (cb.checked) completed++;
       });
 
-      localStorage.setItem('aphelion_tasks_state_v8', JSON.stringify(state));
+      localStorage.setItem('aphelion_tasks_state_v9', JSON.stringify(state));
       updateProgressUI(completed, checkboxes.length);
       if (window.aphelionInkInvalidate) window.aphelionInkInvalidate();
     }
 
     function loadTaskState() {
-      const saved = localStorage.getItem('aphelion_tasks_state_v8');
+      const saved = localStorage.getItem('aphelion_tasks_state_v9');
       const checkboxes = document.querySelectorAll('input[type="checkbox"]');
       let completed = 0;
 
@@ -1310,7 +1310,7 @@
 
     function resetTasks() {
       if (confirm('Reset status checklist tugas ke awal?')) {
-        localStorage.removeItem('aphelion_tasks_state_v8');
+        localStorage.removeItem('aphelion_tasks_state_v9');
         location.reload();
       }
     }

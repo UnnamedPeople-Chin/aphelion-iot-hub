@@ -6,11 +6,11 @@
 ---
 
 ## Ringkasan Proyek
-Platform monitoring dan peringatan dini bencana tanah longsor berbasis mikrokontroler **ESP32-D 38-Pin (+ Expansion Shield)**, multi-sensor geoteknik (kemiringan lereng, getaran 20 Hz, dan kelembapan tanah terkalibrasi), Custom 2-Box Enclosure (Box A Panel + Box B Board), **Google Firebase Auth + Realtime Database** (`terra-aphelion-iot`), dan aplikasi mobile Flutter **TERRA** (+ model ML berbasis dataset uji 697 sampel).
+Platform monitoring dan peringatan dini bencana tanah longsor berbasis mikrokontroler **ESP32-D 38-Pin (+ Expansion Shield)**, multi-sensor geoteknik (**ADXL345 +-16g Soft-I2C** dengan filter median 2 dtk & **Soil Moisture AO** zonasi K-Means 1D), Custom 2-Box Enclosure (Box A Panel + Box B Board), **Google Firebase Auth + Realtime Database** (`terra-aphelion-iot`), dan aplikasi mobile Flutter **TERRA** (+ model ML 11 sesi akuarium, 3.856 baris).
 
 * **Jurnal Rujukan:** *Geoscience Frontiers* (Elsevier 2026, Vol. 17, Article 102242) - Scopus Q1
 * **Live Dashboard:** [https://unnamedpeople-chin.github.io/aphelion-iot-hub/](https://unnamedpeople-chin.github.io/aphelion-iot-hub/)
-* **PRD:** [prd.html](./prd.html) (v1.3, 6 Desember 2026)
+* **PRD:** [prd.html](./prd.html) (v1.3, 8 Desember 2026)
 
 ---
 
@@ -24,11 +24,11 @@ Platform monitoring dan peringatan dini bencana tanah longsor berbasis mikrokont
 
 ---
 
-## Tech Stack & Pinout Aktual (4 Des 2026)
-* **Microcontroller:** ESP32-D 38-Pin + Expansion Shield (`NodeMCU-32S`)
-* **Kemiringan & Getaran (Aktif):** ADXL345 (`0x53` via Soft-I2C `GPIO 13/23`, `CS -> 3V3`, 20 Hz, getaran `0.50g / 2.00g`, NVS offset `'c'`); MPU-6050 (`GPIO 21/22`) cadangan
-* **Kelembapan Tanah:** Soil Moisture PCB Komparator jalur `AO` via `GPIO 35 (ADC1_CH7)` (kalibrasi `4000 / 1550`; `WASPADA >= 55%`, `BAHAYA >= 78%`)
+## Tech Stack & Pinout Aktual (8 Des 2026)
+* **Microcontroller & Firmware:** ESP32-D 38-Pin + Expansion Shield (`NodeMCU-32S`) -> [`APHELION_Production_ESP32.ino`](../Firmware/APHELION_Production_ESP32/APHELION_Production_ESP32.ino)
+* **Kemiringan & Getaran (Aktif):** ADXL345 (`0x53` via Soft-I2C `GPIO 13/23`, `CS -> 3V3`, `+-16g FULL_RES`, median 2 dtk: `3 deg WASPADA`, `14 deg Basah / 16 deg Normal BAHAYA`, Hyst `1 deg`, NVS `'c'`); MPU-6050 (`GPIO 21/22`) hanya referensi sudut papan saat riset akuarium
+* **Kelembapan Tanah:** Soil Moisture PCB Komparator jalur `AO` via `GPIO 35 (ADC1_CH7)` (K-Means 1D: Basah `< 1809`, Lembap `1809-3368`, Kering `>= 3369 ADC`)
 * **Lingkungan & Display (Box A):** DHT22 (`GPIO 4`, info suhu/kelembapan udara), LCD 16x2 I2C (`0x27`, `GPIO 32/33`, `5V`)
 * **Alarm Lokal (Box A):** Active Buzzer 2-Pin (`GPIO 18`) & Tri-State LED Biru (`GPIO 14`), Kuning (`GPIO 26`), Merah (`GPIO 5`)
-* **Servo (Opsional):** `GPIO 19` (kontrol servo dihapus sementara di branch produksi 1 Des sambil menunggu keputusan final)
-* **Cloud, Auth & App:** Firebase Authentication (`esp32-node01@aphelion-terra.iot` + Google Sign-In; `nafisaakafka2610@gmail.com` Editor) + Firebase RTDB (`auth != null`) + Flutter TERRA (`com.aphelion.terra`) + dataset uji 697 sampel & protokol 7 sesi CSV (`Uji_Sensor_Tanpa_Firebase.ino`)
+* **Skenario Demo Final:** Papan miring tali kuning di akuarium akrilik tanpa servo & tanpa MPU-6050
+* **Cloud, Auth & App:** Firebase Auth (`esp32-node01@aphelion-terra.iot` via HTTPS REST + rotasi password) + Firebase RTDB (`auth != null`) + Flutter TERRA (`com.aphelion.terra`) + ML akuarium `87,5%` akurasi (`0%` false alarm)
