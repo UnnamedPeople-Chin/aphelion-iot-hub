@@ -247,7 +247,7 @@
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-2">
             <span id="taskCompletedCount" class="font-mono tabular-nums">0/29 Subtugas</span>
-            <span class="font-mono text-blue-600 dark:text-blue-400 font-medium">Minggu 6 Sedang Berjalan</span>
+            <span class="font-mono text-blue-600 dark:text-blue-400 font-medium">Minggu 7 Sedang Berjalan</span>
           </div>
           <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center text-xs gap-2">
             <span class="text-slate-500 whitespace-nowrap">Total Realisasi Lunas:</span>
@@ -323,7 +323,7 @@
             <p class="text-xs text-slate-500 dark:text-slate-400">Kalibrasi lab, Custom 2 Box Temins lunas, akuisisi 11 sesi akuarium (3.856 baris), training ML K-Means + Decision Tree, dan firmware produksi ESP32.</p>
           </div>
           <span class="self-start sm:self-center text-[11px] font-mono px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-            Fokus: Flash Firmware Produksi + Rotasi Auth &amp; Uji QoS
+            Fokus: Uji Akurasi Busur, Soak QoS 2 Jam &amp; Paper IEEE
           </span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -346,9 +346,9 @@
             </p>
           </div>
           <div class="p-3 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70">
-            <div class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 mb-1">8 DES · ML 87,5% &amp; FIRMWARE V2</div>
+            <div class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 mb-1">8 DES · LIVE 2 HZ, RULES &amp; QOS</div>
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-              Hibrida K-Means + DT + median 2 dtk (<code>3 deg / 14 deg / 16 deg</code>) capai <strong>87,5% akurasi, 9/9 recall, 0% false alarm</strong> &amp; siap di <code>APHELION_Production_ESP32.ino</code> (MPU dilepas pas demo).
+              Dual-Core Keep-Alive TLS tembus <strong>127 paket/60 dtk (2,12 Hz, 0% loss, RTT 1-way 102,8 ms)</strong>. Rules Firebase terkunci ke UID <code>esp32-node01</code> (5/5 audit PASS) &amp; append-only <code>/history</code>.
             </p>
           </div>
         </div>
@@ -542,13 +542,13 @@
           </div>
         </div>
 
-        <!-- SPRINT 6 (ACTIVE) -->
-        <div class="sprint-card bg-white dark:bg-slate-900 border-2 border-blue-500 dark:border-blue-500 rounded-xl p-4 flex flex-col justify-between shadow-sm" data-pics="Kafka,Jizdan,Anisa,Nazriel,Haqqi">
+        <!-- SPRINT 6 (DONE) -->
+        <div class="sprint-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between" data-pics="Kafka,Jizdan,Anisa,Nazriel,Haqqi">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400">MINGGU 6</span>
-              <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span> Berjalan
+              <span class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">MINGGU 6</span>
+              <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                Selesai
               </span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Enclosure Box, Wi-Fi Cloud & TERRA</h3>
@@ -564,7 +564,7 @@
                 <span class="text-slate-700 dark:text-slate-300">Rakit media akuarium, rekam 11 sesi dual-IMU (3.856 baris) &amp; uji ketukan anti false-alarm</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="task-6-3" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <input type="checkbox" id="task-6-3" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
                 <span class="text-slate-700 dark:text-slate-300">Rotasi password esp32-node01, flash APHELION_Production_ESP32.ino &amp; verifikasi /realtime + /history</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
@@ -575,16 +575,18 @@
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
             <span>PIC: Kafka, Jizdan & Tim</span>
-            <span class="sprint-rate font-mono text-blue-600 font-semibold">0%</span>
+            <span class="sprint-rate font-mono text-emerald-600 font-semibold">100%</span>
           </div>
         </div>
 
-        <!-- SPRINT 7 -->
-        <div class="sprint-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between" data-pics="Anisa,Nazriel,Raffael">
+        <!-- SPRINT 7 (ACTIVE) -->
+        <div class="sprint-card bg-white dark:bg-slate-900 border-2 border-blue-500 dark:border-blue-500 rounded-xl p-4 flex flex-col justify-between shadow-sm" data-pics="Anisa,Nazriel,Raffael">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-mono font-bold text-slate-400">MINGGU 7</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Mendatang</span>
+              <span class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400">MINGGU 7</span>
+              <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span> Berjalan
+              </span>
             </div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Uji QoS, Paper & Video Demo</h3>
             <p class="text-[11px] text-slate-500 font-mono mt-0.5 mb-3">9 Des - 15 Des 2026</p>
@@ -606,7 +608,7 @@
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
             <span>PIC: Raffael, Anisa & Nazriel</span>
-            <span class="sprint-rate font-mono text-slate-400">0%</span>
+            <span class="sprint-rate font-mono text-blue-600 font-semibold">0%</span>
           </div>
         </div>
 
@@ -1257,13 +1259,13 @@
         if (cb.checked) completed++;
       });
 
-      localStorage.setItem('aphelion_tasks_state_v9', JSON.stringify(state));
+      localStorage.setItem('aphelion_tasks_state_v10', JSON.stringify(state));
       updateProgressUI(completed, checkboxes.length);
       if (window.aphelionInkInvalidate) window.aphelionInkInvalidate();
     }
 
     function loadTaskState() {
-      const saved = localStorage.getItem('aphelion_tasks_state_v9');
+      const saved = localStorage.getItem('aphelion_tasks_state_v10');
       const checkboxes = document.querySelectorAll('input[type="checkbox"]');
       let completed = 0;
 
@@ -1310,7 +1312,7 @@
 
     function resetTasks() {
       if (confirm('Reset status checklist tugas ke awal?')) {
-        localStorage.removeItem('aphelion_tasks_state_v9');
+        localStorage.removeItem('aphelion_tasks_state_v10');
         location.reload();
       }
     }

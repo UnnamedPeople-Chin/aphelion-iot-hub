@@ -31,4 +31,4 @@ Platform monitoring dan peringatan dini bencana tanah longsor berbasis mikrokont
 * **Lingkungan & Display (Box A):** DHT22 (`GPIO 4`, info suhu/kelembapan udara), LCD 16x2 I2C (`0x27`, `GPIO 32/33`, `5V`)
 * **Alarm Lokal (Box A):** Active Buzzer 2-Pin (`GPIO 18`) & Tri-State LED Biru (`GPIO 14`), Kuning (`GPIO 26`), Merah (`GPIO 5`)
 * **Skenario Demo Final:** Papan miring tali kuning di akuarium akrilik tanpa servo & tanpa MPU-6050
-* **Cloud, Auth & App:** Firebase Auth (`esp32-node01@aphelion-terra.iot` via HTTPS REST + rotasi password) + Firebase RTDB (`auth != null`) + Flutter TERRA (`com.aphelion.terra`) + ML akuarium `87,5%` akurasi (`0%` false alarm)
+* **Cloud, Auth & App:** Firebase Auth (`esp32-node01@aphelion-terra.iot` via HTTPS REST + Keep-Alive TLS `~500 ms` / 2 Hz) + Firebase RTDB UID-locked rules (`esp32-node01` write-only + append-only `/history`) + Flutter TERRA (`com.aphelion.terra`) + ML akuarium `87,5%` akurasi (`0%` false alarm)
