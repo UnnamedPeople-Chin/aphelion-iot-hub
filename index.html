@@ -216,7 +216,7 @@
             <span>•</span>
             <span>DOSEN: MR. LILIEK TRIYONO</span>
             <span>•</span>
-            <span>UPDATE: 10 DES 2026</span>
+            <span>UPDATE: 11 DES 2026</span>
           </div>
           <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
             Sistem Deteksi Dini Tanah Longsor Berbasis ESP32 & Flutter
@@ -286,9 +286,9 @@
           <label for="picFilter" class="text-slate-400 text-[11px] hidden md:inline">Filter PIC:</label>
           <select id="picFilter" onchange="filterByPic(this.value)" class="cursor-pointer text-xs bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500">
             <option value="all">Semua Anggota</option>
-            <option value="Jizdan">Jizdan (Ketua / Firmware)</option>
-            <option value="Haqqi">Haqqi (Hardware / Liaison)</option>
-            <option value="Kafka">Kafka (Flutter Mobile)</option>
+            <option value="Jizdan">Jizdan (Ketua / Lead Dev)</option>
+            <option value="Haqqi">Haqqi (Hardware / Enclosure)</option>
+            <option value="Kafka">Kafka (Flutter / ML / Liaison)</option>
             <option value="Anisa">Anisa (Geoteknik / QA)</option>
             <option value="Nazriel">Nazriel (Mekanik / Media)</option>
             <option value="Raffael">Raffael (QoS / Report)</option>
@@ -319,11 +319,11 @@
       <section aria-labelledby="recentLogHeading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
-            <h3 id="recentLogHeading" class="text-sm font-bold text-slate-900 dark:text-white">Log Diskusi & Keputusan Tim Terbaru (27 Nov - 8 Des 2026)</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Kalibrasi lab, Custom 2 Box Temins lunas, akuisisi 11 sesi akuarium (3.856 baris), training ML K-Means + Decision Tree, dan firmware produksi ESP32.</p>
+            <h3 id="recentLogHeading" class="text-sm font-bold text-slate-900 dark:text-white">Log Diskusi & Keputusan Tim Terbaru (27 Nov - 11 Des 2026)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Akuisisi 11 sesi akuarium (3.856 baris), firmware dual-core ESP32 2 Hz, TERRA PR #10/#18/#21/#22, Paper Landslide &amp; Ringkasan v3 siap submit Google Form.</p>
           </div>
           <span class="self-start sm:self-center text-[11px] font-mono px-2.5 py-1 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-            Fokus: Uji Akurasi Busur, Soak QoS 2 Jam &amp; Paper IEEE
+            Deadline Form: Jumat, 11 Des 2026 22:00 WIB
           </span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -346,9 +346,9 @@
             </p>
           </div>
           <div class="p-3 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/70">
-            <div class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 mb-1">8 DES · LIVE 2 HZ, RULES &amp; QOS</div>
+            <div class="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 mb-1">8-11 DES · TERRA, PAPER &amp; FORM</div>
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-              Dual-Core Keep-Alive TLS tembus <strong>127 paket/60 dtk (2,12 Hz, 0% loss, RTT 1-way 102,8 ms)</strong>. Rules Firebase terkunci ke UID <code>esp32-node01</code> (5/5 audit PASS) &amp; append-only <code>/history</code>.
+              Live <strong>2,12 Hz (0% loss, 5/5 audit PASS)</strong>. TERRA merge PR #10/#18/#21/#22 (overlay &amp; sirene <code>TerraMonitorService</code>). Paper, Ringkasan v3, Penjelasan Kode, ZIP bersih &amp; kolase siap submit Form sebelum <strong>11 Des 22:00 WIB</strong>.
             </p>
           </div>
         </div>
@@ -597,18 +597,18 @@
                 <span class="text-slate-700 dark:text-slate-300">Uji akurasi kemiringan vs busur &amp; ukur QoS (Latency, Packet Loss 2 jam)</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
-                <input type="checkbox" id="task-7-2" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Penyusunan laporan lengkap &amp; paper ilmiah berstandar IEEE/Q1</span>
+                <input type="checkbox" id="task-7-2" checked onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
+                <span class="text-slate-700 dark:text-slate-300">Paper Landslide, Ringkasan v3, Penjelasan Kode, ZIP bersih &amp; kolase foto (Siap Form 11 Des 22:00)</span>
               </label>
               <label class="flex items-start gap-2 cursor-pointer">
                 <input type="checkbox" id="task-7-3" onchange="saveTaskState()" class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-0">
-                <span class="text-slate-700 dark:text-slate-300">Produksi video demo pengujian alat (YouTube) &amp; review repo GitHub</span>
+                <span class="text-slate-700 dark:text-slate-300">Finalisasi render video demo (&lt; 1 GB untuk Google Form) &amp; sinkron repo GitHub</span>
               </label>
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 flex justify-between items-center">
             <span>PIC: Raffael, Anisa & Nazriel</span>
-            <span class="sprint-rate font-mono text-blue-600 font-semibold">0%</span>
+            <span class="sprint-rate font-mono text-blue-600 font-semibold">33%</span>
           </div>
         </div>
 
@@ -665,7 +665,7 @@
             </div>
           </div>
           <div class="mt-3">
-            <span class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 block mb-1.5">Firmware ESP32 & Cloud Backend</span>
+            <span class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 block mb-1.5">Lead Developer (Firmware ESP32, Firebase &amp; Flutter)</span>
             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
               <li class="flex items-start gap-1.5">
                 <span class="text-blue-500 font-bold">•</span>
@@ -692,7 +692,7 @@
             </div>
           </div>
           <div class="mt-3">
-            <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 block mb-1.5">Hardware Specialist & Alumni Liaison</span>
+            <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 block mb-1.5">Hardware &amp; Enclosure Specialist</span>
             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
               <li class="flex items-start gap-1.5">
                 <span class="text-emerald-500 font-bold">•</span>
@@ -719,19 +719,19 @@
             </div>
           </div>
           <div class="mt-3">
-            <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 block mb-1.5">Flutter Mobile App, ML & Enclosure Temins</span>
+            <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 block mb-1.5">Flutter Mobile, Machine Learning &amp; Liaison</span>
             <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
               <li class="flex items-start gap-1.5">
                 <span class="text-indigo-500 font-bold">•</span>
-                <span>UI/UX Flutter TERRA &amp; integrasi stream Firebase Auth + RTDB</span>
+                <span>UI/UX Flutter TERRA, suara alarm, &amp; integrasi stream Firebase RTDB</span>
               </li>
               <li class="flex items-start gap-1.5">
                 <span class="text-indigo-500 font-bold">•</span>
-                <span>Training model Machine Learning dari dataset uji 697 sampel</span>
+                <span>Kolaborasi ML 11 sesi akuarium (3.856 baris) &amp; Ringkasan Tubes v3</span>
               </li>
               <li class="flex items-start gap-1.5">
                 <span class="text-indigo-500 font-bold">•</span>
-                <span>Perapian wiring &amp; koordinasi order custom 2 box di Temins</span>
+                <span>Liaison koordinasi hardware-aplikasi &amp; custom 2 box Temins</span>
               </li>
             </ul>
           </div>
@@ -1272,13 +1272,13 @@
         if (cb.checked) completed++;
       });
 
-      localStorage.setItem('aphelion_tasks_state_v10', JSON.stringify(state));
+      localStorage.setItem('aphelion_tasks_state_v11', JSON.stringify(state));
       updateProgressUI(completed, checkboxes.length);
       if (window.aphelionInkInvalidate) window.aphelionInkInvalidate();
     }
 
     function loadTaskState() {
-      const saved = localStorage.getItem('aphelion_tasks_state_v10');
+      const saved = localStorage.getItem('aphelion_tasks_state_v11');
       const checkboxes = document.querySelectorAll('input[type="checkbox"]');
       let completed = 0;
 
@@ -1325,7 +1325,7 @@
 
     function resetTasks() {
       if (confirm('Reset status checklist tugas ke awal?')) {
-        localStorage.removeItem('aphelion_tasks_state_v10');
+        localStorage.removeItem('aphelion_tasks_state_v11');
         location.reload();
       }
     }

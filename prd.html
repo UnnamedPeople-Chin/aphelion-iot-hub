@@ -962,7 +962,7 @@
           <li>Firmware ESP32-D 38-Pin (<code>Sistem_Mitigasi_Longsor_ADXL_Servo_27Nov2026.ino</code>, sketch CSV offline <code>Uji_Sensor_Tanpa_Firebase.ino</code>, dan cabang produksi tanpa servo) dengan NVS <code>Preferences.h</code>, FreeRTOS Core 0/1, dan WDT.</li>
           <li>Pembacaan 3 parameter aktif: kemiringan &amp; getaran 20 Hz via ADXL345 Soft-I2C <code>0x53</code> (MPU-6050 cadangan) + Soil Moisture AO <code>GPIO 35</code>, ditambah DHT22 informasional &amp; LCD 16x2 <code>0x27</code>.</li>
           <li>Firebase RTDB + Auth perangkat <code>esp32-node01@aphelion-terra.iot</code> (rules privat <code>auth != null</code> + index <code>/history</code>).</li>
-          <li>Aplikasi Android Flutter <strong>TERRA</strong> (Login Google, Dashboard, Grafik Tren, Riwayat, eksplorasi model ML dataset 697 sampel).</li>
+          <li>Aplikasi Android Flutter <strong>TERRA</strong> (Login Google, Dashboard klinometer, Grafik Tren, Riwayat + Ekspor CSV, layanan latar <code>TerraMonitorService</code>).</li>
           <li>Enclosure Custom 2 Box (Temins Box A + Box B), gantungan Taffware, miniatur akuarium akrilik 40x25x28 cm, uji TC-01 s/d TC-10, laporan akhir, dan video demo (servo <code>GPIO 19</code> berstatus opsional).</li>
         </ul>
       </div>
@@ -970,7 +970,7 @@
         <h4>Di Luar Lingkup (Out of Scope)</h4>
         <ul>
           <li>Instalasi lapangan skala penuh (deployment geoteknik permanen di tebing luar ruangan tanpa suplai listrik grid).</li>
-          <li>Gateway SMS / Telegram atau push notification cloud saat aplikasi tertutup total (memerlukan backend FCM terpisah).</li>
+          <li>Gateway SMS / Telegram atau push cloud berbasis server FCM (notifikasi latar TERRA berjalan via layanan Android <code>TerraMonitorService</code> ke RTDB).</li>
           <li>Penggunaan sensor SW-420 biner pada jalur peringatan utama serta training model ML berat langsung di dalam ESP32 (inference riset berjalan di sisi TERRA / host).</li>
           <li>Penyimpanan buffer offline jangka panjang berbasis SD Card dan sistem catu daya panel surya / baterai LiFePO4 mandiri.</li>
           <li>Aplikasi iOS, dashboard admin web publik, dan pelacakan modul GPS eksternal.</li>
@@ -1688,9 +1688,9 @@
         <h3>Layar &amp; Fitur Utama</h3>
         <ul>
           <li><strong>Autentikasi Pengguna:</strong> Layar Login Google terhubung ke Firebase Auth agar hanya pengguna terdaftar yang dapat mengakses stream RTDB privat.</li>
-          <li><strong>Dashboard Real-Time:</strong> Badge status utama (AMAN / WASPADA / BAHAYA), indikator parameter pemicu aktif, visualisasi sudut Roll/Pitch (ADXL345), delta getaran (g), persentase Soil AO, dan panel suhu/RH DHT22 informasional.</li>
-          <li><strong>Grafik Tren &amp; Prediksi ML:</strong> Grafik perkembangan parameter terkini ditambah eksplorasi klasifikasi/prediksi risiko berbasis model ML hasil pelatihan dataset 697 sampel uji.</li>
-          <li><strong>Riwayat Event &amp; Tentang:</strong> Daftar transisi status terurut dari <code>/history</code> lengkap dengan nilai sensor saat kejadian, plus informasi tim pengembang APHELION &amp; rujukan jurnal.</li>
+          <li><strong>Dashboard Real-Time:</strong> Badge status utama (AMAN / WASPADA / BAHAYA), klinometer penampang tanah Node-01, sudut 3D/Roll/Pitch (ADXL345), delta getaran (g), Soil AO, dan panel DHT22.</li>
+          <li><strong>Grafik Tren &amp; Layanan Latar:</strong> Grafik tren 5 menit plus layanan latar Android <code>TerraMonitorService</code> (tanpa FCM): notifikasi lokal, suara alarm kustom, overlay darurat di atas aplikasi lain, &amp; Asisten AI Geo.</li>
+          <li><strong>Riwayat, CSV &amp; Updater:</strong> Log transisi <code>/history</code> lengkap dengan Ekspor CSV, auto-updater via <code>/app_update</code>, dossier teknis, &amp; profil tim APHELION.</li>
         </ul>
       </div>
     </div>
@@ -1869,36 +1869,36 @@
 
   <div class="section avoid-break" id="sec-15">
     <div class="section-num">§ 15</div>
-    <h2>Pembagian Tugas (Tupoksi) Tim (Diselaraskan 4 Des 2026)</h2>
+    <h2>Pembagian Tugas (Tupoksi) Tim (Diselaraskan 11 Des 2026)</h2>
     <div class="team-grid">
       <div class="team-card">
         <div class="team-name">Jizdan Yuflikh R.</div>
         <div class="team-nim">NIM: 3.34.25.1.12</div>
-        <span class="team-role role-ketua">Ketua / Firmware &amp; Auth</span>
+        <span class="team-role role-ketua">Ketua / Lead Developer</span>
         <ul class="team-tasks">
           <li>Manajemen sprint &amp; integrasi sistem ujung-ke-ujung</li>
-          <li>Pemrograman ESP32, kalibrasi NVS &amp; manajemen PRD</li>
-          <li>Konfigurasi Firebase Auth perangkat &amp; database rules</li>
+          <li>Firmware ESP32, Firebase Auth/Rules &amp; fitur TERRA</li>
+          <li>Manajemen PRD, paket kode &amp; koordinasi demo</li>
         </ul>
       </div>
       <div class="team-card">
         <div class="team-name">Haqqi Raya S.</div>
         <div class="team-nim">NIM: 3.34.25.1.11</div>
-        <span class="team-role role-hardware">Hardware / Sensor</span>
+        <span class="team-role role-hardware">Hardware &amp; Enclosure</span>
         <ul class="team-tasks">
           <li>Riset komponen &amp; komunikasi pinjaman kating</li>
           <li>Perakitan sirkuit ADXL345 Soft-I2C + Soil AO (+MPU)</li>
-          <li>Uji kalibrasi empiris &amp; log Serial Monitor (697 sampel)</li>
+          <li>Kalibrasi empiris &amp; perapian box rangkaian final</li>
         </ul>
       </div>
       <div class="team-card">
         <div class="team-name">Kafka Nafisa</div>
         <div class="team-nim">NIM: 3.34.25.1.13</div>
-        <span class="team-role role-mobile">Flutter Mobile, ML &amp; Box</span>
+        <span class="team-role role-mobile">Flutter, ML &amp; Liaison</span>
         <ul class="team-tasks">
-          <li>Arsitektur aplikasi Flutter TERRA &amp; Firebase stream</li>
-          <li>Eksplorasi model ML menggunakan dataset uji 697 sampel</li>
-          <li>Rapikan wiring &amp; order Custom 2 Box enclosure (Temins)</li>
+          <li>Arsitektur aplikasi Flutter TERRA &amp; suara alarm</li>
+          <li>Kolaborasi ML 11 sesi (3.856 baris) &amp; Ringkasan v3</li>
+          <li>Liaison lintas tim &amp; koordinasi custom 2 box Temins</li>
         </ul>
       </div>
       <div class="team-card">
@@ -2065,7 +2065,7 @@
     <ul>
       <li><strong>Pembaruan PRD v1.3 (8 Desember 2026):</strong> (1) Akuisisi <strong>11 sesi akuarium dual-IMU (3.856 baris)</strong> pada <code>ADXL345 +-16g</code> tanpa clipping + validasi papan <code>MPU-6050</code>; (2) Turunkan threshold empiris <code>aphelion_ml_thresholds.h</code> via K-Means 1D (<code>1809/3369 ADC</code>) &amp; Decision Tree + median 2 dtk (<code>3/14/16 deg</code>, Hyst <code>1 deg</code>): akurasi <code>87,5%</code>, recall sesi <code>9/9</code>, false alarm <code>gangguan-01</code> <code>0/446</code>; (3) Rilis firmware produksi <code>APHELION_Production_ESP32.ino</code> (Firebase HTTPS REST + Skenario A tanpa servo/MPU); (4) Sinkronisasi anggaran lunas <strong>Rp 411.157</strong> (reimburse Kafka Rp 60.000, Haqqi Rp 7.000, Raffael Rp 16.000 per 10 Des).</li>
       <li><strong>Riwayat Versi:</strong> <code>v1.0</code> (konsep &amp; BOM awal), <code>v1.1</code> (jurnal Kerala 2026), <code>v1.2</code> (pinout Soft-I2C ADXL345).</li>
-      <li><strong>Keputusan Terbuka (Minggu 7):</strong> (1) Rotasi password <code>esp32-node01</code> &amp; flash <code>APHELION_Production_ESP32.ino</code>; (2) Uji QoS latensi RTDB-TERRA, hardening rules UID ESP32, paper, &amp; video demo.</li>
+      <li><strong>Pembaruan 10-11 Des 2026:</strong> (1) TERRA merge PR #10/#18/#21/#22 (klinometer, overlay &amp; sirene <code>TerraMonitorService</code> tanpa FCM, Ekspor CSV, updater); (2) QoS live 60 dtk (<code>2,12 Hz, 0% loss, 5/5 audit PASS</code>); (3) <code>Paper Landslide.docx</code>, <code>Ringkasan v3</code>, <code>Penjelasan Kode</code>, ZIP bersih &amp; kolase foto siap Form (deadline <strong>Jumat, 11 Des 2026 22:00 WIB</strong>).</li>
     </ul>
   </div>
 
@@ -2084,16 +2084,16 @@
         </thead>
         <tbody>
           <tr><td>Ketua Kelompok / Lead Firmware</td><td>Jizdan Yuflikh R.</td><td class="td-id">3.34.25.1.12</td><td>Disetujui (PRD v1.3)</td></tr>
-          <tr><td>Koordinator Mobile / UI &amp; Enclosure</td><td>Kafka Nafisa</td><td class="td-id">3.34.25.1.13</td><td>Sinkronisasi 4 Des 2026 (Editor Firebase)</td></tr>
-          <tr><td>Koordinator Hardware &amp; QA</td><td>Haqqi Raya S. &amp; Anisa Aulia</td><td class="td-id">3.34.25.1.11 / .04</td><td>Data Lab 27 Nov Terkunci</td></tr>
-          <tr><td>Dosen Pengampu Praktikum IoT</td><td>Mr. Liliek Triyono</td><td class="td-id">POLINES IK-2B</td><td>Target Demo: 16-22 Des 2026</td></tr>
+          <tr><td>Koordinator Mobile, ML &amp; Liaison</td><td>Kafka Nafisa</td><td class="td-id">3.34.25.1.13</td><td>Sinkronisasi 11 Des 2026 (Editor Firebase)</td></tr>
+          <tr><td>Koordinator Hardware &amp; QA</td><td>Haqqi Raya S. &amp; Anisa Aulia</td><td class="td-id">3.34.25.1.11 / .04</td><td>Paper &amp; Rangkaian Final Siap</td></tr>
+          <tr><td>Dosen Pengampu Praktikum IoT</td><td>Mr. Liliek Triyono</td><td class="td-id">POLINES IK-2B</td><td>Form: 11 Des 22:00 WIB · Demo: M8</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
   <div class="doc-footer">
-    <span>APHELION · PRD v1.3 · D3 Teknik Informatika POLINES IK-2B · 8 Desember 2026</span>
+    <span>APHELION · PRD v1.3 · D3 Teknik Informatika POLINES IK-2B · 11 Desember 2026</span>
     <span><a class="footer-top-link no-print" href="#top">↑ Atas</a><span class="no-print"> · </span>Halaman 14 / 14</span>
   </div>
 </div>
