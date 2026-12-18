@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">APHELION - IoT Landslide Early Warning System Hub</title>
+  <desc id="desc">Animated hero banner for APHELION IoT Landslide Early Warning System Hub by Kelompok Aphelion IK-2B POLINES covering ESP32 hardware, Firebase RTDB, ML calibration, live portal, PRD v1.3, and TERRA Android OTA releases.</desc>
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090F1C"/>
+      <stop offset="52%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1A2538"/>
+    </linearGradient>
+
+    <linearGradient id="topBarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="38%" stop-color="#38BDF8"/>
+      <stop offset="72%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+
+    <linearGradient id="shimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="markBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+
+    <linearGradient id="hudBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0B1324" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#09101E" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <radialGradient id="glowLeft" cx="16%" cy="24%" r="48%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowRight" cx="84%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="gridPattern" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#94A3B8" stroke-width="0.8"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="280" rx="20"/>
+    </clipPath>
+
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+      @keyframes shimmerSweep {
+        0% { transform: translateX(-280px); }
+        100% { transform: translateX(1320px); }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.35; transform: scale(0.82); }
+      }
+      .shimmer { animation: shimmerSweep 3.8s ease-in-out infinite; }
+      .live-dot { transform-box: fill-box; transform-origin: center; animation: pulseDot 1.8s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Canvas, subtle grid &amp; ambient radial glows -->
+    <rect x="0" y="0" width="1200" height="280" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="1200" height="280" fill="url(#gridPattern)" opacity="0.07"/>
+    <rect x="0" y="0" width="1200" height="280" fill="url(#glowLeft)"/>
+    <rect x="0" y="0" width="1200" height="280" fill="url(#glowRight)"/>
+
+    <!-- Top 4px gradient accent bar with sweeping shimmer -->
+    <rect x="0" y="0" width="1200" height="4" fill="url(#topBarGrad)"/>
+    <rect class="shimmer" x="0" y="0" width="220" height="4" fill="url(#shimmerGrad)"/>
+
+    <!-- Outer hairline border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="19.5" fill="none" stroke="#334155" stroke-opacity="0.65" stroke-width="1.5"/>
+
+    <!-- LEFT COLUMN: Status Pills (max 2) -->
+    <g transform="translate(38, 30)">
+      <rect x="0" y="0" width="218" height="26" rx="13" fill="#064E3B" fill-opacity="0.45" stroke="#10B981" stroke-opacity="0.55" stroke-width="1"/>
+      <circle class="live-dot" cx="14" cy="13" r="4" fill="#34D399"/>
+      <text x="26" y="17" class="mono" font-size="11" font-weight="700" fill="#6EE7B7" letter-spacing="0.3">LIVE PORTAL · 100% COMPLETE</text>
+
+      <rect x="228" y="0" width="194" height="26" rx="13" fill="#1E293B" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="325" y="17" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#7DD3FC" letter-spacing="0.3">ESP32 · FIREBASE · FLUTTER</text>
+    </g>
+
+    <!-- LEFT COLUMN: Vector Mark + Headline + 1-line Subtitle -->
+    <g transform="translate(38, 76)">
+      <rect x="0" y="0" width="58" height="58" rx="15" fill="url(#markBg)" stroke="#60A5FA" stroke-opacity="0.55" stroke-width="1.2"/>
+      <!-- Lightning bolt + seismic wave mark -->
+      <path d="M 31 12 L 17 31 L 28 31 L 25 46 L 41 26 L 30 26 Z" fill="#F8FAFC"/>
+
+      <text x="74" y="34" class="sans" font-size="38" font-weight="800" fill="#F8FAFC" letter-spacing="1.2">APHELION</text>
+      <rect x="300" y="11" width="108" height="22" rx="6" fill="#1E293B" stroke="#475569" stroke-opacity="0.6" stroke-width="1"/>
+      <text x="354" y="26" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#CBD5E1" letter-spacing="0.5">IOT LEWS HUB</text>
+
+      <text x="74" y="55" class="sans" font-size="14.5" font-weight="500" fill="#94A3B8">Landslide Early Warning Ecosystem · Portal, PRD v1.3 &amp; TERRA OTA Releases</text>
+    </g>
+
+    <!-- LEFT COLUMN: 4 Verified Ecosystem &amp; QA Chips -->
+    <g transform="translate(38, 162)">
+      <rect x="0" y="0" width="152" height="30" rx="8" fill="#131D31" stroke="#334155" stroke-width="1"/>
+      <text x="76" y="19" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#E2E8F0">30/30 Sprints Done</text>
+
+      <rect x="164" y="0" width="156" height="30" rx="8" fill="#131D31" stroke="#334155" stroke-width="1"/>
+      <text x="242" y="19" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#7DD3FC">ML 6 Models · 88.1%</text>
+
+      <rect x="332" y="0" width="168" height="30" rx="8" fill="#131D31" stroke="#334155" stroke-width="1"/>
+      <text x="416" y="19" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#FCD34D">QoS 2.12 Hz · 0% Loss</text>
+
+      <rect x="512" y="0" width="176" height="30" rx="8" fill="#064E3B" fill-opacity="0.4" stroke="#10B981" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="600" y="19" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#6EE7B7">TERRA v1.7.4 · 261/261</text>
+    </g>
+
+    <!-- LEFT COLUMN: Footer Repo &amp; Release Ticker -->
+    <line x1="38" y1="214" x2="726" y2="214" stroke="#334155" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="38" y="240" class="mono" font-size="11.5" fill="#94A3B8">UnnamedPeople-Chin/aphelion-iot-hub · IK-2B POLINES · 11 TERRA APK Releases</text>
+
+    <!-- RIGHT COLUMN: Animated Ecosystem Pipeline &amp; Sprint Tracker HUD -->
+    <g>
+      <rect x="756" y="28" width="408" height="224" rx="16" fill="url(#hudBg)" stroke="#334155" stroke-opacity="0.85" stroke-width="1.2"/>
+
+      <!-- HUD Header -->
+      <text x="776" y="54" class="mono" font-size="10.5" font-weight="700" fill="#94A3B8" letter-spacing="0.8">APHELION · ECOSYSTEM TELEMETRY</text>
+      <rect x="1064" y="40" width="82" height="20" rx="10" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-opacity="0.6" stroke-width="1"/>
+      <circle class="live-dot" cx="1076" cy="50" r="3.2" fill="#34D399"/>
+      <text x="1085" y="54" class="mono" font-size="10" font-weight="700" fill="#6EE7B7">7/7 FINAL</text>
+
+      <!-- Top Sub-Panel: 4-Stage End-to-End Animated Flow + 8-Week Tracker -->
+      <rect x="774" y="72" width="372" height="104" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="788" y="89" class="mono" font-size="9" font-weight="600" fill="#64748B">END-TO-END SYSTEM ARCHITECTURE</text>
+
+      <!-- 4 Stage Nodes -->
+      <rect x="788" y="99" width="76" height="24" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="826" y="114.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#7DD3FC">ESP32-D</text>
+
+      <rect x="878" y="99" width="76" height="24" rx="6" fill="#1E293B" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="916" y="114.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#FCD34D">RTDB SG</text>
+
+      <rect x="968" y="99" width="76" height="24" rx="6" fill="#1E293B" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="1006" y="114.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#C4B5FD">ML 6-MOD</text>
+
+      <rect x="1058" y="99" width="74" height="24" rx="6" fill="#064E3B" fill-opacity="0.45" stroke="#10B981" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="1095" y="114.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#6EE7B7">TERRA</text>
+
+      <!-- Animated Telemetry Bus Line -->
+      <path d="M 826 134 L 1095 134" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <circle r="3.6" fill="#38BDF8">
+        <animateMotion dur="2.6s" repeatCount="indefinite" path="M 826 134 L 1095 134"/>
+      </circle>
+      <circle r="2.8" fill="#34D399" opacity="0.9">
+        <animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M 826 134 L 1095 134"/>
+      </circle>
+
+      <!-- 8-Week Sprint Completion Strip -->
+      <text x="788" y="158" class="mono" font-size="8.5" font-weight="600" fill="#64748B">SPRINT W1-W8</text>
+      <g transform="translate(868, 150)">
+        <rect x="0" y="0" width="22" height="10" rx="3" fill="#10B981"/>
+        <rect x="26" y="0" width="22" height="10" rx="3" fill="#10B981"/>
+        <rect x="52" y="0" width="22" height="10" rx="3" fill="#10B981"/>
+        <rect x="78" y="0" width="22" height="10" rx="3" fill="#10B981"/>
+        <rect x="104" y="0" width="22" height="10" rx="3" fill="#10B981"/>
+        <rect x="130" y="0" width="22" height="10" rx="3" fill="#10B981"/>
+        <rect x="156" y="0" width="22" height="10" rx="3" fill="#10B981"/>
+        <rect x="182" y="0" width="22" height="10" rx="3" fill="#34D399"/>
+        <text x="214" y="8.5" class="mono" font-size="9.5" font-weight="700" fill="#6EE7B7">100%</text>
+      </g>
+
+      <!-- Bottom 4-Metric Readout Strip -->
+      <rect x="774" y="188" width="372" height="48" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+      <text x="788" y="206" class="mono" font-size="8.5" fill="#64748B">DATASET</text>
+      <text x="788" y="224" class="mono" font-size="13" font-weight="700" fill="#F8FAFC">3,856</text>
+
+      <line x1="864" y1="196" x2="864" y2="228" stroke="#1E293B" stroke-width="1"/>
+      <text x="876" y="206" class="mono" font-size="8.5" fill="#64748B">BEST ML</text>
+      <text x="876" y="224" class="mono" font-size="13" font-weight="700" fill="#38BDF8">88.1%</text>
+
+      <line x1="956" y1="196" x2="956" y2="228" stroke="#1E293B" stroke-width="1"/>
+      <text x="968" y="206" class="mono" font-size="8.5" fill="#64748B">LIVE QOS</text>
+      <text x="968" y="224" class="mono" font-size="13" font-weight="700" fill="#FCD34D">2.12 Hz</text>
+
+      <line x1="1056" y1="196" x2="1056" y2="228" stroke="#1E293B" stroke-width="1"/>
+      <text x="1068" y="206" class="mono" font-size="8.5" fill="#64748B">REVISI</text>
+      <text x="1068" y="224" class="mono" font-size="13" font-weight="700" fill="#34D399">7/7 OK</text>
+    </g>
+  </g>
+</svg>
